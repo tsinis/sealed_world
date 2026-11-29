@@ -224,7 +224,7 @@ BenchmarkConfig _applyOverrides(BenchmarkConfig config, ArgResults results) {
   final flutterExecutable = maybeOption("flutter");
   final flashlightExecutable = maybeOption("flashlight");
   final maestroExecutable = maybeOption("maestro");
-  final adbExecutable = maybeOption("adb");
+  final adbExecutable = _maybeAbsolutePath(maybeOption("adb"));
   final fontScale = maybeOption("font-scale");
   final testCommand = maybeOption("test-command");
   final beforeEach = maybeOption("before-each");
@@ -260,6 +260,14 @@ BenchmarkConfig _applyOverrides(BenchmarkConfig config, ArgResults results) {
         flashlightArgs ?? updated.additionalFlashlightArguments,
   );
 }
+
+/// Resolves a relative [executable] path (e.g. `./adb`) against the invocation
+/// directory, since the runner calls it from other directories too. Bare names
+/// stay as they are for the PATH lookup, absolute paths don't change.
+String? _maybeAbsolutePath(String? executable) =>
+    executable != null && p.split(executable).length > 1
+    ? p.absolute(executable)
+    : executable;
 
 /// The largest font scale Android offers (Android 14+), a larger value is most
 /// likely a typo (e.g. `13` for `1.3`).

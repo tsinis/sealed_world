@@ -39,6 +39,9 @@ final class BenchmarkRunner {
   /// `adb` commands that failed to put a pinned setting back.
   List<String> _unrestored = const [];
 
+  /// The child process [_runCommand] waits for, an interrupt is forwarded to.
+  Process? _activeProcess;
+
   Future<void> run() async {
     _stopwatch.start();
     _logStep("Starting benchmark workflow!");
@@ -231,16 +234,15 @@ final class BenchmarkRunner {
     Future<void> Function() benchmark,
   ) async {
     _logStep("Pinning device settings on $deviceId...");
-    // Ctrl+C would end the VM without the `finally` below. The child processes
-    // (Flashlight, Maestro, adb) get it from the terminal too and stop, so the
-    // run gets to the `finally` on its own.
+    // Ctrl+C would end the VM without the `finally` below. The signal goes on
+    // to the running child process (Flashlight, adb), a `kill` of this process
+    // alone wouldn't reach it, so the run gets to the `finally` once it stops.
     final signals = [
       ProcessSignal.sigint,
       if (!Platform.isWindows) ProcessSignal.sigterm,
     ];
     final subscriptions = [
-      for (final signal in signals)
-        signal.watch().listen((received) => _interrupt = received),
+      for (final signal in signals) signal.watch().listen(_onInterrupt),
     ];
 
     final previous = <_DeviceSetting>[];
@@ -251,13 +253,19 @@ final class BenchmarkRunner {
         if (pinned != null) previous.add(pinned);
       }
       if (_interrupt == null) await benchmark();
-      if (_interrupt case final interrupt?) {
-        throw Exception("Interrupted: $interrupt");
-      }
     } finally {
       _unrestored = await _restoreSettings(deviceId, previous);
       await Future.wait(subscriptions.map((sub) => sub.cancel()));
     }
+    // After the restore, so an interrupt during it fails the run as well.
+    if (_interrupt case final interrupt?) {
+      throw Exception("Interrupted: $interrupt");
+    }
+  }
+
+  void _onInterrupt(ProcessSignal signal) {
+    _interrupt = signal;
+    _activeProcess?.kill(signal);
   }
 
   /// Pins the [setting] and returns its previous value to put back, `null`
@@ -466,7 +474,9 @@ final class BenchmarkRunner {
       mode: ProcessStartMode.inheritStdio,
     );
 
+    _activeProcess = process;
     final exitCode = await process.exitCode;
+    _activeProcess = null;
     if (exitCode != 0) {
       throw Exception(
         "$executable ${arguments.join(' ')} exited with: $exitCode",
