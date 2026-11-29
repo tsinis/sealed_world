@@ -11,5 +11,5 @@ appId: world.countries.world_countries_example
     element:
       id: "ISO-ZWE"
     speed: 90
-    timeout: 30000
+    timeout: 60000
     waitToSettleTimeoutMs: 100

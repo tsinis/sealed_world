@@ -69,6 +69,7 @@ Future<void> main(List<String> args) async {
   }
 
   config = _applyOverrides(config, results);
+  if (!_hasValidFontScale(config, parser)) return;
   final allowEmulator = results["allow-emulator"] as bool;
   config = config.copyWith(requirePhysicalDevice: !allowEmulator);
 
@@ -159,7 +160,16 @@ ArgParser _buildParser() => ArgParser()
   ..addOption("flashlight", help: "Flashlight CLI executable name.")
   ..addOption(
     "maestro",
-    help: "Maestro CLI executable name used inside Flashlight commands.",
+    help:
+        "Maestro CLI executable whose version goes to the metadata when "
+        "--test-command doesn't start with maestro.",
+  )
+  ..addOption("adb", help: "ADB executable used to pin device settings.")
+  ..addOption(
+    "font-scale",
+    help:
+        "Android font_scale pinned during the local run (default 1.0, up to "
+        "2.0), empty string keeps the device setting.",
   )
   ..addMultiOption(
     "build-arg",
@@ -214,6 +224,8 @@ BenchmarkConfig _applyOverrides(BenchmarkConfig config, ArgResults results) {
   final flutterExecutable = maybeOption("flutter");
   final flashlightExecutable = maybeOption("flashlight");
   final maestroExecutable = maybeOption("maestro");
+  final adbExecutable = maybeOption("adb");
+  final fontScale = maybeOption("font-scale");
   final testCommand = maybeOption("test-command");
   final beforeEach = maybeOption("before-each");
   final reportPattern = maybeOption("report-pattern");
@@ -236,6 +248,8 @@ BenchmarkConfig _applyOverrides(BenchmarkConfig config, ArgResults results) {
     flutterExecutable: flutterExecutable ?? updated.flutterExecutable,
     flashlightExecutable: flashlightExecutable ?? updated.flashlightExecutable,
     maestroExecutable: maestroExecutable ?? updated.maestroExecutable,
+    adbExecutable: adbExecutable ?? updated.adbExecutable,
+    fontScale: fontScale ?? updated.fontScale,
     testCommand: testCommand ?? updated.testCommand,
     beforeEachCommand: beforeEach ?? updated.beforeEachCommand,
     reportPattern: reportPattern ?? updated.reportPattern,
@@ -245,6 +259,30 @@ BenchmarkConfig _applyOverrides(BenchmarkConfig config, ArgResults results) {
     additionalFlashlightArguments:
         flashlightArgs ?? updated.additionalFlashlightArguments,
   );
+}
+
+/// The largest font scale Android offers (Android 14+), a larger value is most
+/// likely a typo (e.g. `13` for `1.3`).
+const _maxFontScale = 2.0;
+
+/// Whether the pinned font scale is above 0 and up to [_maxFontScale], prints
+/// the usage and sets the [exitCode] otherwise.
+bool _hasValidFontScale(BenchmarkConfig config, ArgParser parser) {
+  final fontScale = config.fontScale;
+  final scale = fontScale == null ? null : double.tryParse(fontScale);
+  // NaN fails both comparisons, infinity the second one.
+  if (fontScale == null ||
+      (scale != null && scale > 0 && scale <= _maxFontScale)) {
+    return true;
+  }
+
+  _printError(
+    "--font-scale must be above 0 and up to $_maxFontScale, got '$fontScale'.",
+  );
+  _printUsage(parser);
+  exitCode = 64;
+
+  return false;
 }
 
 void _printUsage(ArgParser parser) {

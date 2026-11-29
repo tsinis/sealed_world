@@ -36,8 +36,8 @@ By storing structured metrics for every version we enable:
    - gradleVersion
    - compileSdk / minSdk / targetSdk / ndkVersion
    - minifyEnabled / shrinkResources
-4. Script copies and timestamps metadata: `metadata_{version}_{timestamp}.json`.
-5. Flashlight test runs automated flows using Maestro:
+4. Script adds `maestroVersion` / `flashlightVersion` / `fontScale`, then copies and timestamps metadata: `metadata_{version}_{timestamp}.json`.
+5. Flashlight test runs automated flows using Maestro, with device settings pinned (restored afterwards, also on Ctrl+C; a setting the device rejects is skipped with a warning): `font_scale` `1.0`, no bold text, animation scales `1.0`, battery saver off, screen kept on while charging, portrait:
    - `setup.yaml` before each test iteration.
    - `test.yaml` main benchmark scenario.
 6. Raw result JSON renamed to `result_{version}_{timestamp}.json`.
@@ -92,6 +92,7 @@ To obtain consistent metrics:
 - Close background apps.
 - Keep screen brightness constant.
 - Avoid thermal throttling (cool device if hot).
+- Keep the pinned `font_scale` (`--font-scale`, default `1.0`): a larger text makes the picker tiles taller, so `test.yaml` scrolls further and has a larger share of scroll frames in the averages.
 
 Record device model + OS for long-term tracking if publishing externally.
 
