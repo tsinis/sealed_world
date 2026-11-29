@@ -17,6 +17,8 @@ final class BenchmarkConfig {
     this.flutterExecutable = "flutter",
     this.flashlightExecutable = "flashlight",
     this.maestroExecutable = "maestro",
+    this.adbExecutable = "adb",
+    this.fontScale = "1.0",
     this.buildArguments = const [
       "build",
       "apk",
@@ -72,8 +74,20 @@ final class BenchmarkConfig {
   /// Flashlight CLI executable name.
   final String flashlightExecutable;
 
-  /// Maestro CLI executable name.
+  /// Maestro CLI executable whose version goes to the metadata, when the
+  /// [testCommand] doesn't start with a `maestro` executable itself.
   final String maestroExecutable;
+
+  /// ADB executable name, used to pin device settings during the benchmark.
+  final String adbExecutable;
+
+  /// Android `font_scale` pinned on the device while Flashlight runs, `null`
+  /// keeps the device setting as it is.
+  ///
+  /// The text scale changes the height of list items (two-line tiles are
+  /// taller than their minimum from a scale of about 1.3), so the test has to
+  /// scroll further and the results can't be compared between devices or runs.
+  final String? fontScale;
 
   /// Arguments passed to `flutter` for the build step.
   final List<String> buildArguments;
@@ -124,6 +138,8 @@ final class BenchmarkConfig {
     String? flutterExecutable,
     String? flashlightExecutable,
     String? maestroExecutable,
+    String? adbExecutable,
+    String? fontScale,
     List<String>? buildArguments,
     List<String>? cleanArguments,
     List<String>? installArgumentsPrefix,
@@ -150,6 +166,12 @@ final class BenchmarkConfig {
     flutterExecutable: flutterExecutable ?? this.flutterExecutable,
     flashlightExecutable: flashlightExecutable ?? this.flashlightExecutable,
     maestroExecutable: maestroExecutable ?? this.maestroExecutable,
+    adbExecutable: adbExecutable ?? this.adbExecutable,
+    fontScale: fontScale == null
+        ? this.fontScale
+        : fontScale.isEmpty
+        ? null
+        : fontScale,
     buildArguments: buildArguments ?? this.buildArguments,
     cleanArguments: cleanArguments ?? this.cleanArguments,
     installArgumentsPrefix:

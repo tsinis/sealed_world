@@ -23,8 +23,8 @@ Capturing structured metrics per version ensures regressions are detected early 
 
 1. Connect a physical **low-end Android ARM64** device.
 2. Build a profile APK via `fvm flutter build apk --profile --target-platform=android-arm64 --split-per-abi`.
-3. Copy augmented Gradle metadata (from `output-metadata.json`) with bundle size and tooling versions.
-4. Execute the automated Maestro flow with Flashlight:
+3. Copy augmented Gradle metadata (from `output-metadata.json`) with bundle size and tooling versions, plus the `maestroVersion`, `flashlightVersion` and `fontScale` used.
+4. Execute the automated Maestro flow with Flashlight, with device settings pinned (restored afterwards, also on Ctrl+C; a setting the device rejects is skipped with a warning): `font_scale` `1.0`, no bold text, animation scales `1.0`, battery saver off, screen kept on while charging, portrait:
    - `setup.yaml` launches the example, waits for stabilization, and confirms the main list.
    - `test.yaml` opens the first flag settings page and scrolls through shader controls.
    - `list.yaml` scrolls the flag list itself, six swipes down and six back up. Use it when the
@@ -87,6 +87,7 @@ This sequence exercises the shader preview, configuration sliders, and general l
 - Close background applications before running the benchmark.
 - Maintain consistent brightness and network conditions.
 - Use the same physical device model for longitudinal comparisons.
+- Keep the pinned `font_scale` (`--font-scale`, default `1.0`): a larger text changes the layout of the scrolled lists and controls.
 
 ## 8. Inspecting Results
 
