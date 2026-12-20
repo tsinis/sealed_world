@@ -69,7 +69,7 @@ jobs:
 
       - name: 🐦 Setup Flutter
         if: ${{ matrix.is_flutter }}
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@v2.24.0
         with:
           cache: true
           channel: "stable"
