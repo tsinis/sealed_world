@@ -5,7 +5,7 @@ title: "docs: "
 labels: documentation
 ---
 
-#### Target Package(s)
+## Target Package(s)
 
 <!-- Please check the package(s) that need documentation updates -->
 
@@ -19,13 +19,13 @@ labels: documentation
 - [ ] world_countries
 - [ ] Repository root/general
 
-#### Package(s) & Environment Versions
+## Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-#### Documentation Type
+## Documentation Type
 
 <!-- Check all that apply -->
 
@@ -37,11 +37,11 @@ labels: documentation
 - [ ] Installation instructions
 - [ ] Other: <!-- specify -->
 
-#### Description
+## Description
 
 Clearly describe what documentation you are looking to add or improve.
 
-#### Target Audience
+## Target Audience
 
 <!-- Check all that apply -->
 
@@ -50,7 +50,7 @@ Clearly describe what documentation you are looking to add or improve.
 - [ ] Maintainers
 - [ ] Other: <!-- specify -->
 
-#### Requirements
+## Requirements
 
 - [ ] Documentation follows project style guide
 - [ ] Code examples are tested and working

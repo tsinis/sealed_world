@@ -1,3 +1,5 @@
+# world_countries
+
 [![CodeFactor](https://www.codefactor.io/repository/github/tsinis/sealed_world/badge)](https://www.codefactor.io/repository/github/tsinis/sealed_world)
 [![Codecov](https://codecov.io/github/tsinis/sealed_world/branch/main/graph/badge.svg)](https://app.codecov.io/github/tsinis/sealed_world/flags)
 [![CodeRabbit](https://img.shields.io/coderabbit/prs/github/tsinis/sealed_world?logo=vowpalwabbit&logoColor=orange&color=dark-green)](https://coderabbit.ai)
@@ -17,7 +19,7 @@
 
 This ISO-driven and fully tested package provides information about world countries, currencies, languages, etc. in the form of compile-time, tree-shakable constant classes with a sealed origin and customizable pickers. This is a Flutter wrapper on top of the [sealed_countries](https://pub.dev/packages/sealed_countries) package, that extends all the [country](https://github.com/tsinis/sealed_world/tree/main/packages/sealed_countries)/[currency](https://github.com/tsinis/sealed_world/tree/main/packages/sealed_currencies)/[language](https://github.com/tsinis/sealed_world/tree/main/packages/sealed_languages) data, like codes, names, translations, etc. (for example different flag look) and provides ready-to-use material-based widgets for showing countries, languages, currencies lists and pickers. Country flags are created with optimized CustomPainters with a help of underlying [world_flags](https://pub.dev/packages/world_flags) package.
 
-### Table of Contents
+## Table of Contents
 
 - [Features](#features)
 - [Demo](#demo)
@@ -30,7 +32,7 @@ This ISO-driven and fully tested package provides information about world countr
 - [References and credits](#references-and-credits)
 - [FAQ](#faq)
 
-### Features
+## Features
 
 This package provides the following ready-to-use widgets and classes:
 
@@ -45,7 +47,7 @@ Or you can just create your own pickers by extending `BasicPicker`.
 
 - `PickersThemeData`, `FlagThemeData`, `CountryTileThemeData`, `CurrencyTileThemeData` and `LanguageTileThemeData` are [theme extensions](https://api.flutter.dev/flutter/material/ThemeExtension-class.html) that you can use in your `ThemeData` to specify global theme to your pickers, themes of your tiles (for example country flag adjustments or builders).
 
-### Demo
+## Demo
 
 To preview the demo from the example, you can visit [this web page](https://tsin.is/sealed_world) using the **Chrome** or **Firefox** browser (version **120** or higher). Please allow up 10 seconds for initial fonts and data caching.
 
@@ -55,7 +57,7 @@ To preview the demo from the example, you can visit [this web page](https://tsin
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tsinis/sealed_world?hide_repo_select=true&ref=main)
 [![Open in Firebase Studio](https://cdn.firebasestudio.dev/btn/open_dark_32.svg)](https://studio.firebase.google.com/new?template=https://github.com/tsinis/sealed_world/tree/main/packages/world_countries/example/.idx)
 
-### Getting started
+## Getting started
 
 To use this package, you will need a stable Flutter SDK (3.50 or newer). Add `world_countries` as a dependency in your `pubspec.yaml` file. The examples below also use [material_ui](https://pub.dev/packages/material_ui), as Material is no longer a part of Flutter SDK.
 
@@ -65,7 +67,7 @@ dependencies:
   world_countries: any
 ```
 
-### Usage
+## Usage
 
 You can use provided widgets directly, or just use their methods:
 
@@ -74,7 +76,7 @@ You can use provided widgets directly, or just use their methods:
 - showInSearch
 - showInDialog
 
-### L10N
+## L10N
 
 > [!WARNING]
 > Adding `TypedLocaleDelegate` to your app is essential for both proper localization AND optimized search functionality in pickers. It automatically caches translations based on the user's locale, significantly improving search performance.
@@ -90,7 +92,7 @@ Then you can also extract this delegate data from the context via `context.maybe
 > [!TIP]
 > The package also provides access to the `TypedLocale` class, allowing you to work with type-safe versions of default [Locale](https://api.flutter.dev/flutter/dart-ui/Locale-class.html). These `maybeCommonNameFor()` and `commonNameFor()` methods can also be used with country, currency, or language data.
 
-### Example
+## Example
 
 ```dart
 import "dart:async" show unawaited;
@@ -210,7 +212,7 @@ For more usage examples, please see the `/example` folder.
 > [!TIP]
 > Pickers are showing country flags by default. For example, they automatically show the most relevant flag based on the user's device locale, like showing the Austrian flag 🇦🇹 for the German language or Euro (currency), if the user's region is Austria. You can adjust those mappings (and their sorting) with `TypedLocaleDelegate` and maps parameter in theme or picker.
 
-### Data
+## Data
 
 Pickers are providing a lot of info about the countries/languages/currencies:
 
@@ -218,22 +220,20 @@ Pickers are providing a lot of info about the countries/languages/currencies:
 - `LanguagePicker` - works with [NaturalLanguage](https://pub.dev/packages/sealed_languages) and Script data.
 - `CurrencyPicker` - works with [FiatCurrency](https://pub.dev/packages/sealed_currencies) data.
 
-### Additional information
+## Additional information
 
 For more information on using this package, check out the API documentation.
 If you have any issues or suggestions for the package, please file them in the GitHub repository. **PRs or ideas are always welcome**. If you like this package, please give it a star or like.
 
-### References and credits
+## References and credits
 
 This package is licensed under the MIT license (see [LICENSE](./LICENSE) for details). Its dependencies are under their respective licenses, which can be found in the corresponding `LICENSE` and `NOTICE` files.
 
 - [Project Roadmap](https://github.com/users/tsinis/projects/1)
 
----
+## FAQ
 
-### FAQ
-
-#### I don't like default tiles UI in the pickers
+### I don't like default tiles UI in the pickers
 
 Answer: Every picker (and also its theme) has a `itemBuilder` parameter, providing access to specific list item properties, for example this is how you can show dual flags in the `LanguagePicker`:
 
@@ -251,7 +251,7 @@ LanguagePicker(
 > [!TIP]
 > For language and currency pickers, you can also use `LanguageFlag` and `CurrencyFlag` widgets from the `world_flags` package to display **dual flags** — a split flag showing both the primary and secondary country (e.g. English: UK/US, EUR: Germany/EU). They work out of the box with built-in default maps: `LanguageFlag.fromFlagMap(LangEng())` or `CurrencyFlag.fromFlagMap(.eur())`.
 
-#### How to format/adjust automatic global translations of ISO objects in my app?
+### How to format/adjust automatic global translations of ISO objects in my app?
 
 For instance, you may want to capitalize all French currency names in auto-translations. You enhance the `TypedLocaleDelegate` with a custom `l10nFormatter` as follows:
 
@@ -264,7 +264,7 @@ TypedLocaleDelegate(
 )
 ```
 
-#### How to use locale-aware sorting with proper diacritics handling?
+### How to use locale-aware sorting with proper diacritics handling?
 
 By default, translations are sorted using simple Unicode code-point comparison (`String.compareTo`), which doesn't handle diacritics correctly for many languages. You can provide a custom `l10nSorter` factory to use locale-sensitive collation, for example with the [`intl4x`](https://pub.dev/packages/intl4x) package:
 
@@ -286,7 +286,7 @@ The factory pattern ensures the locale and collator are constructed only once pe
 
 This ensures that characters like `ä`, `ö`, `ü` in German or `č`, `š`, `ž` in Czech are sorted according to their respective language rules, not by their Unicode code points.
 
-#### How to use fuzzy or similar search functionality?
+### How to use fuzzy or similar search functionality?
 
 By default, a picker shows the items with a search term (localized, native, international or alternative name, code, etc.) that contains the query, ignoring the case. Diacritics are not ignored, so `Cesko` doesn't find `Česko`. For a different search (accent-insensitive, fuzzy, weighted, etc.), provide own matching via `onSearchResultsBuilder`, where you can fold both the query and the search terms. Adding folded variants of the terms via `searchIn` only helps partially: the query itself is not folded, so a query typed with only some of its diacritics still matches neither the original nor the folded term.
 
@@ -318,7 +318,7 @@ onSearchResultsBuilder: (query, map) {
     },
 ```
 
-#### How does the benchmark & regression verification system work?
+### How does the benchmark & regression verification system work?
 
 This package includes an automated benchmark system that runs on every release to detect performance regressions. Each version produces immutable JSON artifacts containing build metadata (APK size, toolchain versions, Android configuration) and runtime metrics (startup time, frame performance, memory and CPU usage, etc.).
 
@@ -327,7 +327,7 @@ This package includes an automated benchmark system that runs on every release t
 
 To run benchmarks locally or learn more about the system, see the [benchmarks documentation](example/benchmarks/README.md). Execute the shared CLI via `dart run tools/bin/benchmarks.dart world_countries` (or `cd tools && dart run :benchmarks world_countries`). All benchmark data is immutable and versioned, ensuring full auditability and regression traceability.
 
-#### Why should I use this package over any other country/currency/language picker package?
+### Why should I use this package over any other country/currency/language picker package?
 
 - **Every flag is a Widget**: This package doesn't use heavy SVG or any other assets to show country flags in the pickers. All flags are declarative-style optimized `CustomPainter`s. That means that you don't have to worry about pre-caching, increased app size, platform-dependent look of the flags, etc. And since it's a widget - you can always change its look - shape, decoration, aspect ratio, etc. Just ask yourself for example - how you can easily change the aspect ratio of asset-based flags without stretching/shrinking them.
 - **Fully accessible**: All pickers are meticulously crafted with accessibility in mind, ensuring seamless integration with screen readers and assistive technologies.
@@ -345,7 +345,7 @@ To run benchmarks locally or learn more about the system, see the [benchmarks do
 - **MIT license**: This package and sources are released under the MIT license, which is a permissive license that allows users to use, modify, and distribute the code with minimal restrictions. The MIT license is considered better than most other open-source licenses because it provides flexibility and allows users to incorporate the code into their projects without worrying about legal implications.
 - **Customizability**: It also allows you to provide your own search algorithm and custom l10n formatter, etc., offering a fully tailored picker experience.
 
-#### Do you have AI agent instructions or skills?
+### Do you have AI agent instructions or skills?
 
 Yes. This package bundles an official agent skill compliant with the [Agent Skills specification](https://agentskills.io).
 

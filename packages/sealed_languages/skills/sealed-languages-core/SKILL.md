@@ -60,8 +60,6 @@ The package exposes `NaturalLanguage`, `Script`, `LanguageFamily`, `BasicLocale`
 - **Retrieve localized names**: Use `language.commonNameFor(const BasicLocale(LangDeu()))` to get localized language names directly.
 - **Advanced L10N & Tree-Shaking**: `sealed_languages` bundles `l10n_languages` under the hood. For direct batch translation mappers (`LanguagesLocaleMapper`), custom translation injection, or compile-time tree-shaking flags (`--dart-define=l10n-<locale>=true`), install the companion skill `l10n-languages-localization` via `dart run skills@ get`.
 
----
-
 ## Examples
 
 ### 1. Safe Parsing and Code Lookups

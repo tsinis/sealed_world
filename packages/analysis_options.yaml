@@ -567,7 +567,6 @@ linter:
     specify_nonobvious_local_variable_types: false # Conflicts with: avoid-explicit-type-declaration.
     unnecessary_final: false # Conflicts with: prefer_final_locals.
     unnecessary_library_name: false # To prevent breaking changes for those who use this libs.
-    use_primary_constructors: false # TODO(tsinis)? adopt in the next major release.
 
     # Enabled:
     always_declare_return_types: true
@@ -775,6 +774,7 @@ linter:
     use_late_for_private_fields_and_variables: true
     use_named_constants: true
     use_null_aware_elements: true
+    use_primary_constructors: true
     use_raw_strings: true
     use_rethrow_when_possible: true
     use_setters_to_change_properties: true

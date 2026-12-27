@@ -5,7 +5,7 @@ title: "build: "
 labels: build
 ---
 
-#### Target Package(s)
+## Target Package(s)
 
 <!-- Please check the package(s) affected by build changes -->
 
@@ -19,13 +19,13 @@ labels: build
 - [ ] world_countries
 - [ ] All packages
 
-#### Package(s) & Environment Versions
+## Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-#### Build Components
+## Build Components
 
 <!-- Check all that apply -->
 
@@ -36,11 +36,11 @@ labels: build
 - [ ] Code generation
 - [ ] Other: <!-- specify -->
 
-#### Description
+## Description
 
 Describe what changes need to be done to the build system and why.
 
-#### Impact Assessment
+## Impact Assessment
 
 <!-- Describe the impact on -->
 
@@ -48,7 +48,7 @@ Describe what changes need to be done to the build system and why.
 - Package size: <!-- e.g. "Reduced by ~2MB" -->
 - Dependencies: <!-- e.g. "Upgrading to latest stable versions" -->
 
-#### Requirements
+## Requirements
 
 - [ ] The build system is passing for all affected packages
 - [ ] No regression in build times

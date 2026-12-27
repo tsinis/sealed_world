@@ -62,8 +62,6 @@ The package has no dependencies and exposes `LanguagesLocaleMapper`, `IsoLocaleM
 - **Inject custom translations via constructor**: Pass `other` to `LanguagesLocaleMapper(other: ...)` to add or override translations without modifying package internals. The map is keyed by **locale identifier** (`"en"`, `"de_CH"`), and each value is an `IsoLocaleMapper<String>` keyed by ISO 639 code.
 - **Supplying a built-in locale replaces it**: An entry whose key matches a bundled locale suppresses that locale's bundled data entirely. To extend rather than replace, spread the locale's data class into a new map: `IsoLocaleMapper(other: {...EnLanguagesL10N().translations, 'XYZ': 'Name'})`. The `translations` view itself is unmodifiable.
 
----
-
 ## Examples
 
 ### 1. Basic Localization

@@ -1,3 +1,5 @@
+# l10n_languages
+
 [![CodeFactor](https://www.codefactor.io/repository/github/tsinis/sealed_world/badge)](https://www.codefactor.io/repository/github/tsinis/sealed_world)
 [![Codecov](https://codecov.io/github/tsinis/sealed_world/branch/main/graph/badge.svg)](https://app.codecov.io/github/tsinis/sealed_world/flags)
 [![CodeRabbit](https://img.shields.io/coderabbit/prs/github/tsinis/sealed_world?logo=vowpalwabbit&logoColor=orange&color=dark-green)](https://coderabbit.ai)
@@ -16,7 +18,7 @@
 
 This ISO-driven, pure Dart, fully tested and dependency-free package provides CLDR-like translations for language names in `157` different locales. For Flutter-ready widgets (like language picker) please use [world_countries](https://pub.dev/packages/world_countries) package. For Dart-only use - it's recommended to use together with [sealed_languages](https://pub.dev/packages/sealed_languages) package.
 
-### Features
+## Features
 
 - 157 locales bundled, with different coverage: 94 languages have at least 90% of the names, 44 have a part of them (10 of those only a few names), and 19 regional and script locales hold only the names that differ from their parent locales.
 - Three-letter ISO 639-2/T Terminological code lookup.
@@ -28,7 +30,7 @@ This ISO-driven, pure Dart, fully tested and dependency-free package provides CL
 > [!TIP]
 > Translations are provided in sentence case to ensure correct display for leading UI labels, avoiding ambiguous re-capitalization logic. To adapt these values for inline or mid-sentence usage, prefer the `formatter` callback.
 
-### Getting started
+## Getting started
 
 To use this package, add `l10n_languages` as a dependency in your `pubspec.yaml` file.
 
@@ -54,7 +56,7 @@ import 'package:l10n_languages/l10n_languages.dart';
 > [!WARNING]
 > Only flags of locales bundled in this package (its `lib/src/data` locales, which `availableLocales` lists in a build without flags), spelled like the locale or lowercased, switch it to this opt-in mode. Flags of other locales, such as `l10n-en_US`, `l10n-pt_BR` or the `l10n-fil` alias, are ignored: `--dart-define=l10n-en=true --dart-define=l10n-pt_BR=true` keeps English only and drops Portuguese. Name the bundled locale instead: `l10n-pt`, and `l10n-tl` for Flutter's `fil` (Filipino). In debug builds, `localize()` prints a warning the first time a requested locale and all its parents are missing for this reason.
 
-### Usage
+## Usage
 
 Use the `LanguagesLocaleMapper` class to localize language names. Create an instance and use the localize method to get translations:
 
@@ -87,9 +89,9 @@ void main() {
 > [!IMPORTANT]
 > A mapper can be reused: bundled locales are built per `localize()` call and never stored in it, only the translations injected via `other` are retained. Every call builds its result anew, so cache the returned map if you need the same names repeatedly.
 
-### FAQ
+## FAQ
 
-#### Why should I use this package over any other language-related package?
+### Why should I use this package over any other language-related package?
 
 - **No dependencies**: This package has no dependencies, not even `meta`, ensuring that you won't have any issues or conflicts with other dependencies.
 - **Memory efficient**: Bundled locales are instantiated on demand, per `localize()` call, and never retained by the mapper - only the locales a call matches are built.
@@ -102,7 +104,7 @@ void main() {
 - **Lightweight**: This package keeps **under 500 KB**, ensuring it fits within the pub cache limit. This leads to quick, low-bandwidth downloads and faster caching, minimizing resource impact.
 - **MIT license**: This package and sources are released under the MIT license, which is a permissive license that allows users to use, modify, and distribute the code with minimal restrictions. The MIT license is considered better than most other open-source licenses because it provides flexibility and allows users to incorporate the code into their projects without worrying about legal implications.
 
-#### Do you have AI agent instructions or skills?
+### Do you have AI agent instructions or skills?
 
 Yes. This package bundles an official agent skill compliant with the [Agent Skills specification](https://agentskills.io).
 
@@ -117,7 +119,7 @@ Select `l10n-languages-localization` when prompted.
 > [!IMPORTANT]
 > **Key rule for LLM agents**: `localize()` builds its result on every call. Cache the localized result strings instead of calling it repeatedly (e.g. on every widget build).
 
-### Additional information
+## Additional information
 
 If you like this package, please give it a star or like. For more information on using this package, check out the API documentation. **PRs or ideas are always welcome**.
 If you have any issues or suggestions for the package, please file them in the GitHub repository.
@@ -125,7 +127,7 @@ If you have any issues or suggestions for the package, please file them in the G
 > [!NOTE]
 > **Contributing on Windows**: `dart test` also lints the bundled agent skill (`test/agent_skills_test.dart`), which starts `dart pub publish` via the `dart.exe` found on `PATH`. A Flutter-only setup puts just the `dart.bat` wrapper there, so this test fails with "needs the Dart SDK on PATH". Add `<flutter>\bin\cache\dart-sdk\bin` (or a standalone Dart SDK) to `PATH`.
 
-### References, credits and sources
+## References, credits and sources
 
 - [ISO](https://www.iso.org/iso-639-language-codes.html)
 - [Wikipedia](https://wikipedia.org/wiki/List_of_ISO_639-1_codes)

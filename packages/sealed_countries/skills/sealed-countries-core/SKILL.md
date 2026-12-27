@@ -72,8 +72,6 @@ The package exposes `WorldCountry`, `CountryName`, `BasicTypedLocale`, `Continen
 - **Sentence-cased translations**: Localized names return in sentence case, ready for standalone display labels. Pass a formatter if inline, mid-sentence casing is required.
 - **Advanced L10N & Tree-Shaking**: `sealed_countries` bundles `l10n_countries` under the hood. For direct batch translation mappers (`CountriesLocaleMapper`), custom translation injection, or compile-time tree-shaking flags (`--dart-define=l10n-<locale>=true`), install the companion skill `l10n-countries-localization` via `dart run skills@ get`. For currencies and languages data, install `sealed-currencies-core` and `sealed-languages-core`.
 
----
-
 ## Examples
 
 ### 1. Safe Parsing and Code Lookups

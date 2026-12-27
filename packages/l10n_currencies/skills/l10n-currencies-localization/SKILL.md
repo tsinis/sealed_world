@@ -62,8 +62,6 @@ The package has no dependencies and exposes `CurrenciesLocaleMapper`, `IsoLocale
 - **Supplying a built-in locale replaces it**: An entry whose key matches a bundled locale suppresses that locale's bundled data entirely. To extend rather than replace, spread the locale's data class into a new map: `IsoLocaleMapper(other: {...EnCurrenciesL10N().translations, 'XYZ': 'Name'})`. The `translations` view itself is unmodifiable.
 - **Alternative names come only from `other`**: Alternative names are entries keyed `"<CODE>+"` (e.g. `"USD+"`). The bundled translations ship none, so bundled locales are looked up without the alternative name symbol automatically, and there is no need to pass `altSymbol: ""` for performance. The default `"+"` still applies to translations injected via `other`.
 
----
-
 ## Examples
 
 ### 1. Basic Localization

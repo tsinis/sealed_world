@@ -5,7 +5,7 @@ title: "style: "
 labels: style
 ---
 
-#### Target Package(s)
+## Target Package(s)
 
 <!-- Please check the package(s) that need style updates -->
 
@@ -18,17 +18,17 @@ labels: style
 - [ ] world_flags
 - [ ] world_countries
 
-#### Package(s) & Environment Versions
+## Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-#### Description
+## Description
 
 Clearly describe what you are looking to change and why.
 
-#### Scope of Changes
+## Scope of Changes
 
 <!-- Check all that apply -->
 
@@ -38,11 +38,11 @@ Clearly describe what you are looking to change and why.
 - [ ] Naming conventions
 - [ ] Other style guide compliance
 
-#### Style Guide Reference
+## Style Guide Reference
 
 If applicable, reference the specific style guide rule or convention being addressed.
 
-#### Requirements
+## Requirements
 
 - [ ] Changes follow project style guidelines
 - [ ] No functional changes introduced

@@ -1,3 +1,5 @@
+# sealed_currencies
+
 [![CodeFactor](https://www.codefactor.io/repository/github/tsinis/sealed_world/badge)](https://www.codefactor.io/repository/github/tsinis/sealed_world)
 [![Codecov](https://codecov.io/github/tsinis/sealed_world/branch/main/graph/badge.svg)](https://app.codecov.io/github/tsinis/sealed_world/flags)
 [![CodeRabbit](https://img.shields.io/coderabbit/prs/github/tsinis/sealed_world?logo=vowpalwabbit&logoColor=orange&color=dark-green)](https://coderabbit.ai)
@@ -14,13 +16,13 @@
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Ftsinis%2Fsealed_world.svg?type=shield&issueType=security)](https://app.fossa.com/projects/git%2Bgithub.com%2Ftsinis%2Fsealed_world?ref=badge_shield&issueType=security)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Ftsinis%2Fsealed_world.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Ftsinis%2Fsealed_world?ref=badge_shield&issueType=license)
 
-This ISO-driven, pure Dart, fully tested and 3rd-party dependency-free package provides information about world currencies in the form of compile-time, tree-shakable constant classes with a sealed origin. Contains all 155 actively used<sup>1</sup> currencies with ISO letter 4217 codes (or 165 via `FiatCurrency.listExtended`, which additionally covers non-spendable codes: precious metals, bond market units, IMF special drawing rights and the reserved test code), also provides ISO 4217 numeric codes, their English, native names, units, subunits, currency name translations, etc. For Flutter ready widgets (like currency picker) please use [world_countries](https://pub.dev/packages/world_countries) package.
+This ISO-driven, pure Dart, fully tested and 3rd-party dependency-free package provides information about world currencies in the form of compile-time, tree-shakable constant classes with a sealed origin. Contains all 155 actively used¹ currencies with ISO letter 4217 codes (or 165 via `FiatCurrency.listExtended`, which additionally covers non-spendable codes: precious metals, bond market units, IMF special drawing rights and the reserved test code), also provides ISO 4217 numeric codes, their English, native names, units, subunits, currency name translations, etc. For Flutter ready widgets (like currency picker) please use [world_countries](https://pub.dev/packages/world_countries) package.
 
-### Features
+## Features
 
 **FiatCurrency** class provides the following information about currencies:
 
-| **Field**            | **Required**                | **Description**                                                                           | **Example for FiatEur**                        |
+| Field                | Required                    | Description                                                                               | Example for FiatEur                            |
 | -------------------- | --------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | code                 | **Yes**                     | The international 3-letter non-empty alphabetic code as defined by the ISO 4217 standard. | "EUR"                                          |
 | name                 | **Yes**                     | The English name of the currency.                                                         | "Euro"                                         |
@@ -55,7 +57,7 @@ You can also find many common methods you may know from Dart ecosystem - `toStri
 > [!TIP]
 > Translations: Use `maybeCommonNameFor()` or `commonNameFor()` methods to get translations for specific locale.
 
-### Getting started
+## Getting started
 
 To use this package, add `sealed_currencies` as a dependency in your `pubspec.yaml` file.
 
@@ -70,7 +72,7 @@ Then import the package in your Dart code:
 import 'package:sealed_currencies/sealed_currencies.dart';
 ```
 
-### Usage
+## Usage
 
 To get information about currencies, use the `FiatCurrency` class. Use the class's factory constructors or static methods, or select a currency from the `FiatCurrency.list` constant.
 
@@ -119,9 +121,9 @@ print(<FiatCurrency>[.eur(), .usd(), .czk(), .zwg(), .scr()].length); // 5.
 
 For more usage examples, please see the `/example` folder.
 
-### FAQ
+## FAQ
 
-#### Why should I use this package over any other currency-related package?
+### Why should I use this package over any other currency-related package?
 
 - **Sealed classes**: Every ISO object is a compile-time constant with a single canonical instance (`FiatUsd()` is always identical to `const FiatUsd()`), so you get the identity, immutability and `switch` support of enums. Unlike enums, you can still create your own instances (`FiatCustom`), and unlike open classes the hierarchy is closed, so nobody can add unexpected subclasses.
 - **No 3rd-party dependencies**: This package has no third-party dependencies, ensuring that you won't have any issues or conflicts with other dependencies (no even `meta` here, because of that).
@@ -135,7 +137,7 @@ For more usage examples, please see the `/example` folder.
 - **Verified publisher**: Published and maintained under an active, verified pub.dev publisher account since 2022.
 - **MIT license**: This package and sources are released under the MIT license, which is a permissive license that allows users to use, modify, and distribute the code with minimal restrictions. The MIT license is considered better than most other open-source licenses because it provides flexibility and allows users to incorporate the code into their projects without worrying about legal implications.
 
-#### Do you have AI agent instructions or skills?
+### Do you have AI agent instructions or skills?
 
 Yes. This package bundles an official agent skill compliant with the [Agent Skills specification](https://agentskills.io).
 
@@ -150,7 +152,7 @@ Select `sealed-currencies-core` when prompted. For advanced raw translation tabl
 > [!TIP]
 > **Key rule for LLM agents**: Prefer non-throwing `maybeFrom*` methods (such as `maybeFromAnyCode` or `maybeFromCodeNumeric`) over throwing variants when parsing untrusted input. Sealed classes give compile-time exhaustiveness checks on `switch`, so a missing case is an error rather than a silent fallthrough — with 165 currencies a `_` wildcard for the remainder is still the normal choice.
 
-### Additional information
+## Additional information
 
 If you like this package, please give it a star or like. For more information on using this package, check out the API documentation. **PRs or ideas are always welcome**.
 If you have any issues or suggestions for the package, please file them in the GitHub repository.
@@ -158,13 +160,13 @@ If you have any issues or suggestions for the package, please file them in the G
 > [!NOTE]
 > **Contributing on Windows**: `dart test` also lints the bundled agent skill (`test/agent_skills_test.dart`), which starts `dart pub publish` via the `dart.exe` found on `PATH`. A Flutter-only setup puts just the `dart.bat` wrapper there, so this test fails with "needs the Dart SDK on PATH". Add `<flutter>\bin\cache\dart-sdk\bin` (or a standalone Dart SDK) to `PATH`.
 
-### References, credits and sources
+## References, credits and sources
 
 - [ISO](https://www.iso.org/iso-4217-currency-codes.html)
 - [Wikipedia](https://wikipedia.org/wiki/ISO_4217)
-- [Data Source](https://github.com/RubyMoney/money)<sup>2</sup>
+- [Data Source](https://github.com/RubyMoney/money)²
 - [Project Roadmap](https://github.com/users/tsinis/projects/1)
 
-<sup>1</sup> Doesn't contain complementary funds, etc. currency codes: BOV, CHE, CHW, COU, MXV, USN, UYI, UYW, VED, XSU, XUA, XXX.
+¹ Doesn't contain complementary funds, etc. currency codes: BOV, CHE, CHW, COU, MXV, USN, UYI, UYW, VED, XSU, XUA, XXX.
 
-<sup>2</sup> Translated JSON data to Dart language (following Effective Dart: Style guidelines), modified, added additional data and functionality.
+² Translated JSON data to Dart language (following Effective Dart: Style guidelines), modified, added additional data and functionality.

@@ -429,7 +429,6 @@ NEW FEATURES
 REFACTOR
 
 - Renamed `isIsoCode` to `isIsoAlphaRegularCode`.
-
 - Named classes now has boolean flag (`short`, defaults to `true`).
 - `TranslatedName` class by default returns `.name` value on `toString()`.
 - Refactored dollar symbols in `toString()` methods.
