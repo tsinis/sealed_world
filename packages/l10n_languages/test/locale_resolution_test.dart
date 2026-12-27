@@ -2,7 +2,8 @@
 // tools/lib/l10n/templates/locale_resolution_test.tmpl - DO NOT EDIT MANUALLY.
 
 // Reads the `l10n-de` define to skip bundled lookups on a shaken build.
-// ignore_for_file: do_not_use_environment
+// ignore_for_file: do_not_use_environment, avoid-non-ascii-symbols
+// ignore_for_file: avoid-collection-mutating-methods
 import "dart:async";
 
 import "package:l10n_languages/l10n_languages.dart";
@@ -138,17 +139,26 @@ void main() {
         final result = mapper.localize(const {"AAA"}, mainLocale: "zz");
         expect(result.values, ["Shared"], reason: "call #${i + 1}");
       }
-      expect(shared.map, {"AAA": "Shared"});
+      expect(shared.translations, {"AAA": "Shared"});
     });
 
-    test("are copied, so consuming the mapper keeps the given map", () {
+    test("are kept, so a mapper can be reused", () {
       final other = {
+        "en": IsoLocaleMapper(other: {"AAA": "Override"}),
         "zz": IsoLocaleMapper(other: {"AAA": "Kept"}),
       };
-      LanguagesLocaleMapper(other: other)
-          .localize(const {"AAA"}, mainLocale: "zz");
+      final mapper = LanguagesLocaleMapper(other: other);
 
-      expect(other.keys, ["zz"]);
+      for (final MapEntry(key: locale, value: expected) in const {
+        "en": "Override",
+        "en_US": "Override",
+        "zz": "Kept",
+        "zz_ZZ": "Kept",
+      }.entries) {
+        final result = mapper.localize(const {"AAA"}, mainLocale: locale);
+        expect(result.values, [expected], reason: locale);
+      }
+      expect(other.keys, ["en", "zz"]);
     });
 
     test("get their alternative names next to a bundled locale", () {
@@ -211,35 +221,114 @@ void main() {
     });
   });
 
-  group("$IsoLocaleMapper extract", () {
-    final translations = IsoLocaleMapper(
-      other: const {"AAA": "Name", "AAA+": "Full name", "BBB": "Other"},
-    );
+  group("$IsoLocaleMapper translations", () {
+    test("cannot be modified", () {
+      final injected = IsoLocaleMapper(other: {"AAA": "Name"});
+      final mapper = LanguagesLocaleMapper(other: {"zz": injected});
 
-    test("returns the given keys, each followed by its alternative one", () {
       expect(
-        translations.extract(const ["AAA", "CCC", "AAA"], altSymbol: "+"),
-        {"AAA": "Name", "AAA+": "Full name"},
+        () => injected.translations["AAA"] = "New",
+        throwsUnsupportedError,
+      );
+      expect(injected.translations.clear, throwsUnsupportedError);
+      expect(mapper.translations.clear, throwsUnsupportedError);
+      expect(
+        () => IsoLocaleMapper<String>().translations.clear(),
+        throwsUnsupportedError,
       );
     });
 
-    test("skips the alternative keys with an empty symbol", () {
-      expect(translations.extract(const {"AAA", "BBB"}), {
-        "AAA": "Name",
-        "BBB": "Other",
-      });
+    test("can be read by key", () {
+      final injected = IsoLocaleMapper(other: {"AAA": "Name"});
+
+      expect(injected["AAA"], "Name");
+      expect(injected["BBB"], isNull);
     });
 
-    test("returns all or nothing without keys", () {
-      expect(translations.extract(null), translations.map);
-      expect(IsoLocaleMapper<String>().extract(null), isEmpty);
+    test("can be overridden by a subclass", () {
+      final mapper = LanguagesLocaleMapper(other: {"zz": _Overridden()});
+
+      expect(mapper.localize(const {"AAA"}, mainLocale: "zz").values, [
+        "Overridden",
+      ]);
+    });
+
+    test("can be spread to extend a data class", () {
+      final extended = IsoLocaleMapper(
+        other: {...DeLanguagesL10N().translations, "AAA": "Neu"},
+      );
+      final result = LanguagesLocaleMapper(other: {"de": extended})
+          .localize(const {"AAA", "ENG"}, mainLocale: "de");
+
+      expect(result[(isoCode: "AAA", locale: "de")], "Neu");
+      expect(result[(isoCode: "ENG", locale: "de")], DeLanguagesL10N()["ENG"]);
+    });
+  });
+
+  group("$LanguagesLocaleMapper locale assertion", () {
+    const codes = {"AAA"};
+    const identifiers = [
+      "C",
+      "123_locale",
+      " en_US ",
+      "ca_ES.UTF-8@valencia",
+      "en-US-u-ca-gregory",
+      "en_US@calendar=gregorian;currency=EUR",
+      "en_US@timezone=America/Los_Angeles",
+      "en_US@timezone=Etc/GMT+8",
+    ];
+    final throwsAssertion = throwsA(isA<AssertionError>());
+    final unsuitable = ["", " ", "Locale(en, US)", "en US", "日本語", Object()];
+
+    for (final locale in identifiers) {
+      test('accepts "$locale"', () {
+        final mapper = _customMapper();
+
+        expect(
+          () => mapper.localize(codes, mainLocale: locale),
+          returnsNormally,
+        );
+        expect(
+          () => mapper.localize(codes, fallbackLocale: locale),
+          returnsNormally,
+        );
+      });
+    }
+
+    for (final locale in unsuitable) {
+      test('rejects "$locale"', () {
+        final mapper = _customMapper();
+
+        expect(
+          () => mapper.localize(codes, mainLocale: locale),
+          throwsAssertion,
+        );
+        expect(
+          () => mapper.localize(codes, fallbackLocale: locale),
+          throwsAssertion,
+        );
+      });
+    }
+
+    test("accepts any key of the injected translations", () {
+      final mapper = LanguagesLocaleMapper(
+        other: {
+          "my locale!": IsoLocaleMapper(other: {"AAA": "Custom"}),
+        },
+      );
+
+      expect(mapper.localize(const {"AAA"}, mainLocale: "my locale!").values, [
+        "Custom",
+      ]);
     });
   });
 
   group("$LanguagesLocaleMapper bundled locales", skip: isShaken, () {
     test("prefers a script locale over its language", () {
-      final language = BsLanguagesL10N().map;
-      final MapEntry(key: iso, value: name) = BsCyrlLanguagesL10N().map.entries
+      final language = BsLanguagesL10N().translations;
+      final MapEntry(key: iso, value: name) = BsCyrlLanguagesL10N()
+          .translations
+          .entries
           .firstWhere((entry) => entry.value != language[entry.key]);
 
       final result = LanguagesLocaleMapper().localize(
@@ -297,3 +386,9 @@ LanguagesLocaleMapper _customMapper() => LanguagesLocaleMapper(
 
 IsoLocaleMapper<String> _withAltName() =>
     IsoLocaleMapper(other: {"AAA": "Name", "AAA+": "Full name"});
+
+// ignore: prefer-match-file-name, it's a test helper.
+class _Overridden() extends IsoLocaleMapper<String> {
+  @override
+  Map<String, String> get translations => const {"AAA": "Overridden"};
+}

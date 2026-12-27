@@ -1,0 +1,17 @@
+import "package:l10n_languages/l10n_languages.dart";
+
+class CustomLanguages extends IsoLocaleMapper<String> {
+  int get count => translations.length;
+}
+
+void main() {
+  final names = IsoLocaleMapper(other: {"AAA": "Name"});
+  final mapper = LanguagesLocaleMapper(other: {"zz": names});
+
+  print(names.translations["AAA"]);
+  print(mapper.translations.keys);
+  print(mapper.translations["zz"]?.translations);
+  print(DeLanguagesL10N().translations.length);
+  print({...BsCyrlLanguagesL10N().translations});
+  print(CustomLanguages().count);
+}

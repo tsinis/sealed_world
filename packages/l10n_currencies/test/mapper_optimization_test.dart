@@ -37,7 +37,7 @@ void main() {
 
         final constructOnly = Stopwatch()..start();
         for (int i = 0; i < iterations; i += 1) {
-          sink += CurrenciesLocaleMapper().map.length;
+          sink += CurrenciesLocaleMapper().translations.length;
         }
         constructOnly.stop();
 
@@ -53,8 +53,8 @@ void main() {
           greaterThan(constructOnly.elapsedMicroseconds * 5),
           reason:
               "Building the $_bundledLocales-locale set must happen on first "
-              "read, not in the constructor, since every localize() call "
-              "needs a new mapper",
+              "read, not in the constructor, since most mappers are created "
+              "for a single localize() call",
         );
       });
 
@@ -69,8 +69,8 @@ void main() {
           base.availableLocales,
           locales,
           reason:
-              "the mapper overrides it with a lazy field, so the base "
-              "getter is only reachable through IsoLocaleMapper itself",
+              "the mapper overrides it, so the base getter is only reachable "
+              "through IsoLocaleMapper itself",
         );
         expect(IsoLocaleMapper<String>().availableLocales, isEmpty);
       });
@@ -91,16 +91,21 @@ void main() {
         expect(custom.availableLocales, contains("custom"));
       });
 
-      test("survives consumption of the mapper", () {
+      test("follows later changes of the injected map", () {
+        final other = {"custom": AfCurrenciesL10N()};
+        final custom = CurrenciesLocaleMapper(other: other);
+        expect(custom.availableLocales, isNot(contains("later")));
+
+        other["later"] = AfCurrenciesL10N();
+        expect(custom.availableLocales, contains("later"));
+      });
+
+      test("stays the same after localize()", () {
         final custom = CurrenciesLocaleMapper(
           other: {"custom": AfCurrenciesL10N()},
         )..localize(const {_isoCode}, mainLocale: "en");
 
-        expect(
-          custom.availableLocales,
-          contains("custom"),
-          reason: "localize() drops the injected map, not its locale keys",
-        );
+        expect(custom.availableLocales, contains("custom"));
         expect(custom.availableLocales.length, _bundledLocales + 1);
       });
     });
@@ -183,28 +188,20 @@ void main() {
     });
 
     group("empty results", () {
-      test("does not consume the mapper, so a miss can be retried", () {
+      test("do not prevent a retry with another locale", () {
         final mapper = CurrenciesLocaleMapper();
 
         expect(mapper.localize(const {_isoCode}, mainLocale: "zz"), isEmpty);
-        expect(
-          mapper.localize(const {_isoCode}, mainLocale: "en"),
-          isNotEmpty,
-          reason: "the single-use contract starts at the first actual hit",
-        );
+        expect(mapper.localize(const {_isoCode}, mainLocale: "en"), isNotEmpty);
       });
 
-      test("retains injected translations so a retry can still use them", () {
+      test("retain the injected translations", () {
         final custom = CurrenciesLocaleMapper(
           other: {"custom": AfCurrenciesL10N()},
         );
 
         expect(custom.localize(const {_isoCode}, mainLocale: "zz"), isEmpty);
-        expect(
-          custom.map,
-          isNotEmpty,
-          reason: "retained on purpose: clearing here would break the retry",
-        );
+        expect(custom.translations.keys, ["custom"]);
         expect(
           custom.localize(const {_isoCode}, mainLocale: "custom"),
           isNotEmpty,

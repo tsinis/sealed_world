@@ -18,7 +18,7 @@ Guidelines and examples for displaying, searching, and selecting countries, phon
 Add the package to the Flutter project:
 
 ```console
-$ flutter pub add world_countries material_ui
+flutter pub add world_countries material_ui
 ```
 
 Then import the library:

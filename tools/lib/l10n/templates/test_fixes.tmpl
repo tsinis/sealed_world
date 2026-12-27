@@ -1,0 +1,17 @@
+import "package:{{package}}/{{package}}.dart";
+
+class Custom{{prefix}} extends IsoLocaleMapper<String> {
+  int get count => {{field}}.length;
+}
+
+void main() {
+  final names = IsoLocaleMapper(other: {"AAA": "Name"});
+  final mapper = {{mapper}}(other: {"zz": names});
+
+  print(names.{{field}}["AAA"]);
+  print(mapper.{{field}}.keys);
+  print(mapper.{{field}}["zz"]?.{{field}});
+  print(De{{prefix}}L10N().{{field}}.length);
+  print({...BsCyrl{{prefix}}L10N().{{field}}});
+  print(Custom{{prefix}}().count);
+}

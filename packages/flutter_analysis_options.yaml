@@ -79,7 +79,6 @@ dart_code_metrics:
     - prefer-icon-button-tooltip: true
     - prefer-merge-semantics-composite: true
     - prefer-padding-over-container: true
-    - prefer-private-named-parameters: true
     - prefer-semantics-header: true
     - prefer-single-setstate: true
     - prefer-single-widget-per-file: true
@@ -88,7 +87,6 @@ dart_code_metrics:
     - prefer-spacing: true
     - prefer-text-rich: true
     - prefer-transform-over-container: true
-    - prefer-unmodifiable-of: true
     - prefer-using-list-view: true
     - prefer-void-callback: true
     - proper-super-calls: true
@@ -107,7 +105,6 @@ linter:
     avoid_unnecessary_containers: true
     avoid_web_libraries_in_flutter: true
     diagnostic_describe_all_properties: true
-    future_sync_value: true # TODO(tsinis)! adopt in Dart only packages too.
     migrate_design_widgets: true
     no_logic_in_create_state: true
     sized_box_for_whitespace: true

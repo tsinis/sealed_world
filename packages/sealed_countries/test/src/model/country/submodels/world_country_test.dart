@@ -11,7 +11,7 @@ enum _WorldCountryTest { de, rus }
 
 void main() => group("$WorldCountry", () {
   final value = WorldCountry.list.first;
-  final officialList = List<WorldCountry>.unmodifiable(
+  final officialList = List<WorldCountry>.unmodifiableOf(
     WorldCountry.list.take(WorldCountry.list.length - 1),
   );
   final array = {officialList.last, value};

@@ -74,6 +74,6 @@ extension WorldCountryDateTime on WorldCountry {
       elements.add((duration: duration, toAdd: toAddDuration));
     }
 
-    return List<UtcDurationDifference>.unmodifiable(elements);
+    return List<UtcDurationDifference>.unmodifiableOf(elements);
   }
 }

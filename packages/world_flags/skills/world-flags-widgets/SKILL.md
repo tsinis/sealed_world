@@ -17,7 +17,7 @@ Guidelines and examples for displaying and styling declaratively drawn, asset-fr
 Add the package to the Flutter project:
 
 ```console
-$ flutter pub add world_flags material_ui
+flutter pub add world_flags material_ui
 ```
 
 Then import the library:

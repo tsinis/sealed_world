@@ -1,4 +1,7 @@
 analyzer:
+  exclude: # Written against the old API on purpose, see lib/fix_data.yaml.
+    - test_fixes/**
+
   language: # `strict-casts` and `strict-raw-types` are now the lints below.
     strict-inference: true
 
@@ -244,13 +247,13 @@ dart_code_metrics:
     - prefer-explicit-parameter-names: false # This will be dev. defined.
     - prefer-prefixed-global-constants: false # This will be a breaking change.
     - prefer-test-matchers: false # Matter of style + introduces coupling in tests.
-    - prefer-unmodifiable-of: false # TODO(tsinis)! adopt in Dart only packages too.
-    - prefer-private-named-parameters: false # TODO(tsinis)! adopt in Dart only packages too.
     - prefer-block-in-switch-case: false # Against avoid-block-in-switch-case.
     - prefer-primary-constructors: false # A lot of false positives - not supported in older SDKs.
     - prefer-test-body-last: false # Same thing, a lot of false positives.
 
     # Enabled:
+    - prefer-unmodifiable-of: true
+    - prefer-private-named-parameters: true
     - add-static-field: true
     - prefer-initializing-in-declaration: true
     - avoid-unnecessary-declaring-parameters: true
@@ -634,6 +637,7 @@ linter:
     eol_at_end_of_file: true
     exhaustive_cases: true
     file_names: true
+    future_sync_value: true
     hash_and_equals: true
     implementation_imports: true
     implicit_call_tearoffs: true

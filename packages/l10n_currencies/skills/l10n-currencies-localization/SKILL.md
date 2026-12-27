@@ -31,10 +31,9 @@ The package has no dependencies and exposes `CurrenciesLocaleMapper`, `IsoLocale
 
 ### Mapper Lifecycle & Memory Optimization
 
-- **Single-use only**: Always instantiate a new `CurrenciesLocaleMapper` for every localization request. Bundled locales are built per `localize()` call and never stored in the mapper; once it returns names, the mapper drops the translations injected via `other`. Reuse is guarded only by an assertion: it throws in assertion-enabled builds (`dart test`, Flutter debug), but release builds strip that assertion and silently re-materialize **bundled** locale data from the factories. Reuse in release is therefore wrong, not merely wasteful — translations injected via `other` are never restored, so a custom-only locale returns an empty map on the second call, and a custom override of a bundled locale silently reverts to the bundled values.
-- **Never cache mapper instances**: Do not store `CurrenciesLocaleMapper` in static variables, long-lived services, dependency injection containers, or state objects.
-- **Cache results, not mappers**: If localized names are accessed repeatedly, cache the returned `LocaleMap` or extracted `String` values.
-- **Always pass a locale**: Specify `mainLocale` or `fallbackLocale` (or provide translations via `other`). `localize()` returns an empty map when given none — it does not throw, so a missing locale fails silently.
+- **Cache results**: `localize()` builds its result on every call. If localized names are accessed repeatedly, cache the returned `LocaleMap` or extracted `String` values instead of calling it again.
+- **Mappers are reusable and cheap**: Bundled locales are built per `localize()` call and never stored in the `CurrenciesLocaleMapper`, only the translations injected via `other` are retained. An instance can be reused or created on demand.
+- **Always pass a locale**: Specify `mainLocale` or `fallbackLocale` (or provide translations via `other`). `localize()` returns an empty map when given none — it does not throw, so a missing locale fails silently. A value whose `toString()` is not a locale identifier fails an assertion in debug builds.
 
 ### Locales and Fallbacks
 
@@ -60,7 +59,7 @@ The package has no dependencies and exposes `CurrenciesLocaleMapper`, `IsoLocale
 ### Custom Translations
 
 - **Inject custom translations via constructor**: Pass `other` to `CurrenciesLocaleMapper(other: ...)` to add or override translations without modifying package internals. The map is keyed by **locale identifier** (`"en"`, `"de_CH"`), and each value is an `IsoLocaleMapper<String>` keyed by ISO 4217 code.
-- **Supplying a built-in locale replaces it**: An entry whose key matches a bundled locale suppresses that locale's bundled data entirely. To extend rather than replace, start from the locale's data class (e.g. `EnCurrenciesL10N()`) and add entries to its `map`.
+- **Supplying a built-in locale replaces it**: An entry whose key matches a bundled locale suppresses that locale's bundled data entirely. To extend rather than replace, spread the locale's data class into a new map: `IsoLocaleMapper(other: {...EnCurrenciesL10N().translations, 'XYZ': 'Name'})`. The `translations` view itself is unmodifiable.
 - **Alternative names come only from `other`**: Alternative names are entries keyed `"<CODE>+"` (e.g. `"USD+"`). The bundled translations ship none, so bundled locales are looked up without the alternative name symbol automatically, and there is no need to pass `altSymbol: ""` for performance. The default `"+"` still applies to translations injected via `other`.
 
 ---
@@ -73,7 +72,6 @@ The package has no dependencies and exposes `CurrenciesLocaleMapper`, `IsoLocale
 import 'package:l10n_currencies/l10n_currencies.dart';
 
 void main() {
-  // Always create a fresh instance for single-use localization
   final mapper = CurrenciesLocaleMapper();
 
   final isoCodes = {'USD', 'EUR', 'GBP'};
@@ -95,7 +93,7 @@ void main() {
 import 'package:l10n_currencies/l10n_currencies.dart';
 
 class CurrencyDisplayService {
-  // Cache the translated strings, NEVER the mapper instance
+  // Cache the translated strings, localize() builds them on every call
   final Map<String, String> _cache = {};
 
   String getLocalizedName(String isoCode, {String locale = 'en'}) {
@@ -103,7 +101,6 @@ class CurrencyDisplayService {
     final cached = _cache[cacheKey];
     if (cached != null) return cached;
 
-    // Create a new single-use instance on demand
     final mapper = CurrenciesLocaleMapper();
     final results = mapper.localize({isoCode}, mainLocale: locale, fallbackLocale: 'en');
 
@@ -142,8 +139,13 @@ import 'package:l10n_currencies/l10n_currencies.dart';
 void main() {
   final mapper = CurrenciesLocaleMapper(
     other: {
-      // Extend a bundled locale: start from its data class, then add entries.
-      'en': EnCurrenciesL10N()..map.addAll({'XBT': 'Bitcoin'}),
+      // Extend a bundled locale: spread its data class, then add entries.
+      'en': IsoLocaleMapper(
+        other: {
+          ...EnCurrenciesL10N().translations,
+          'XBT': 'Bitcoin',
+        },
+      ),
       // Register a locale the package does not bundle.
       'tlh': IsoLocaleMapper(other: {'USD': 'DarSeq'}),
     },
@@ -161,11 +163,11 @@ Compile-time tree-shaking reduces application binary size by stripping unused lo
 **Flutter build:**
 
 ```console
-$ flutter build apk --dart-define=l10n-en=true --dart-define=l10n-de=true --dart-define=l10n-sw_cd=true
+flutter build apk --dart-define=l10n-en=true --dart-define=l10n-de=true --dart-define=l10n-sw_cd=true
 ```
 
 **Dart CLI / Server:**
 
 ```console
-$ dart run -Dl10n-en=true -Dl10n-de=true bin/server.dart
+dart run -Dl10n-en=true -Dl10n-de=true bin/server.dart
 ```

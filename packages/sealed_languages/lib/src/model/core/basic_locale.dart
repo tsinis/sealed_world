@@ -11,13 +11,12 @@ class BasicLocale implements JsonEncodable<BasicLocale> {
   ///
   /// The [language] parameter is required.
   /// The [countryCode] and [script] parameters are optional.
-  const new(this.language, {String? countryCode, this.script})
+  const new(this.language, {this._countryCode, this.script})
     : assert(
-        countryCode == null ||
-            countryCode.length >= IsoStandardized.codeShortLength,
+        _countryCode == null ||
+            _countryCode.length >= IsoStandardized.codeShortLength,
         """`countryCode` have to be at least ${IsoStandardized.codeShortLength} characters long!""",
-      ),
-      _countryCode = countryCode;
+      );
 
   /// The [NaturalLanguage] representing the language of the locale.
   final NaturalLanguage language;

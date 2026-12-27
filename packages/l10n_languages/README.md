@@ -85,7 +85,7 @@ void main() {
 ```
 
 > [!IMPORTANT]
-> Mapper instances are designed for single-use only. Bundled locales are built per `localize()` call and never stored in the mapper. Once `localize()` returns names, the mapper drops the translations injected via `other` and cannot be reused. Create a new instance if you need to localize again.
+> A mapper can be reused: bundled locales are built per `localize()` call and never stored in it, only the translations injected via `other` are retained. Every call builds its result anew, so cache the returned map if you need the same names repeatedly.
 
 ### FAQ
 
@@ -115,7 +115,7 @@ dart run skills@ get -p l10n_languages
 Select `l10n-languages-localization` when prompted.
 
 > [!IMPORTANT]
-> **Key rule for LLM agents**: `LanguagesLocaleMapper` instances are designed for **single-use only**. They drop the translations injected via `other` once `localize()` returns names. Never cache or reuse mapper instances—always instantiate a new mapper per request and cache the localized result strings instead.
+> **Key rule for LLM agents**: `localize()` builds its result on every call. Cache the localized result strings instead of calling it repeatedly (e.g. on every widget build).
 
 ### Additional information
 

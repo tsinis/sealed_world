@@ -65,6 +65,6 @@ extension IterableByCountryPopulationExtension<T extends IsoStandardized>
       map[item] = {...?unofficialMap[item], ...official}.toList();
     }
 
-    return Map.unmodifiable(map);
+    return Map.unmodifiableOf(map);
   }
 }
