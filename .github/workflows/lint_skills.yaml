@@ -78,8 +78,6 @@ jobs:
       - name: 📦 Install dependencies
         run: dart pub upgrade
 
-      # Writes the SARIF report, and on violations also prints readable findings
-      # and fails here. The upload below still runs, as it is not cancelled.
       - name: 🧠 Lint skills
         id: lint
         run: |
@@ -95,8 +93,7 @@ jobs:
             fi
           done
 
-          dart run skills_lint "${args[@]}" --format=sarif > skills-lint.sarif ||
-            { dart run skills_lint "${args[@]}"; exit 1; }
+          dart run skills_lint "${args[@]}" --format=sarif > skills-lint.sarif
 
       # Pull requests from forks cannot write security events.
       - name: 🛡️ Upload SARIF report
