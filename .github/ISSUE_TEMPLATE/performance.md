@@ -5,7 +5,7 @@ title: "perf: "
 labels: performance
 ---
 
-## Target Package(s)
+#### Target Package(s)
 
 <!-- Please check the package(s) that will be optimized -->
 
@@ -18,13 +18,13 @@ labels: performance
 - [ ] world_flags
 - [ ] world_countries
 
-## Package(s) & Environment Versions
+#### Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-## Current Metrics
+#### Current Metrics
 
 <!-- Please provide current performance metrics if available -->
 
@@ -32,23 +32,23 @@ labels: performance
 - Target performance: <!-- e.g. 200ms loading time -->
 - Environment: <!-- e.g. Dart 3.6.0, Release mode -->
 
-## Description
+#### Description
 
 Clearly describe what code needs to be changed and what the performance impact is going to be. Bonus points if you can tie this directly to user experience.
 
-## Bottleneck Analysis
+#### Bottleneck Analysis
 
 Describe where and why the performance bottleneck exists.
 
-## Proposed Optimization
+#### Proposed Optimization
 
 Outline the proposed changes and expected improvements.
 
-## Benchmarks
+#### Benchmarks
 
 <!-- If available, include benchmark results or profiling data -->
 
-## Requirements
+#### Requirements
 
 - [ ] Performance improvement can be measured
 - [ ] No regression in existing functionality

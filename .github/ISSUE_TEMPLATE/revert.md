@@ -5,7 +5,7 @@ title: "revert: "
 labels: revert
 ---
 
-## Target Package(s)
+#### Target Package(s)
 
 <!-- Please check the package(s) affected by this revert -->
 
@@ -18,17 +18,17 @@ labels: revert
 - [ ] world_flags
 - [ ] world_countries
 
-## Package(s) & Environment Versions
+#### Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-## Description
+#### Description
 
 Provide a link to a PR/Commit that you are looking to revert and why.
 
-## Impact Assessment
+#### Impact Assessment
 
 <!-- Describe the impact of this revert -->
 
@@ -36,7 +36,7 @@ Provide a link to a PR/Commit that you are looking to revert and why.
 - Dependent packages: <!-- list any packages that depend on the affected ones -->
 - User impact: <!-- describe how users might be affected -->
 
-## Requirements
+#### Requirements
 
 - [ ] Change has been reverted
 - [ ] No change in unit/widget test coverage has happened
