@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Afrikaans language
 /// locale.
-class AfCurrenciesL10N extends IsoLocaleMapper<String> {
+class AfCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `af` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Verenigde Arabiese Emirate dirham",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Assamese language
 /// locale.
-class AsCurrenciesL10N extends IsoLocaleMapper<String> {
+class AsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `as` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "সংযুক্ত আৰব আমিৰাত ডিৰহেম",

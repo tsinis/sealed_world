@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Lao language
 /// locale.
-class LoLanguagesL10N extends IsoLocaleMapper<String> {
+class LoLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `lo` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "ອະຟາ",

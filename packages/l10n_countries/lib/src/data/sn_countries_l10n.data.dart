@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 224 translation(s).
 /// Provides translations for the Shona language
 /// locale.
-class SnCountriesL10N extends IsoLocaleMapper<String> {
+class SnCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sn` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arubha",

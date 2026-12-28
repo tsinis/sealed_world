@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Somali language
 /// locale.
-class SoCountriesL10N extends IsoLocaleMapper<String> {
+class SoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `so` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

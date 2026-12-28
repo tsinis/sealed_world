@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Sinhalese (Sinhala) language
 /// locale.
-class SiCurrenciesL10N extends IsoLocaleMapper<String> {
+class SiCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `si` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "එක්සත් අරාබි එමිරේට්ස් ඩිරාම්",

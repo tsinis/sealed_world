@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 5 translation(s).
 /// Provides translations for the Sindhi language
 /// locale.
-class SdCurrenciesL10N extends IsoLocaleMapper<String> {
+class SdCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sd` locale.
-  new()
+  this
     : super(
         other: {
           "KRW": "ڏکڻ ڪوريائي ون",

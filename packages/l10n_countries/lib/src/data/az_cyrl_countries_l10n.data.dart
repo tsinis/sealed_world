@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 245 translation(s).
 /// Provides translations for the Azerbaijani language
 /// and Cyrillic script locale.
-class AzCyrlCountriesL10N extends IsoLocaleMapper<String> {
+class AzCyrlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `az_Cyrl` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Аруба",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Latvian language
 /// locale.
-class LvCountriesL10N extends IsoLocaleMapper<String> {
+class LvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `lv` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

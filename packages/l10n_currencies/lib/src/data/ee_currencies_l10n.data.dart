@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 165 translation(s).
 /// Provides translations for the Ewe language
 /// locale.
-class EeCurrenciesL10N extends IsoLocaleMapper<String> {
+class EeCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ee` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "United Arab Emiratesga dirham",

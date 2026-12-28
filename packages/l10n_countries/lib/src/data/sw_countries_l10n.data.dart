@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Swahili language
 /// locale.
-class SwCountriesL10N extends IsoLocaleMapper<String> {
+class SwCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sw` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

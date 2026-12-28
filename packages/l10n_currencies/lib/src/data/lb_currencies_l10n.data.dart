@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Luxembourgish (Letzeburgesch) language
 /// locale.
-class LbCurrenciesL10N extends IsoLocaleMapper<String> {
+class LbCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `lb` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "VAE-Dirham",

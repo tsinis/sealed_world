@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Oriya language
 /// locale.
-class OrCurrenciesL10N extends IsoLocaleMapper<String> {
+class OrCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `or` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "ଯୁକ୍ତ ଆରବ ଏମିରେଟସ୍ ଦିରହାମ୍",

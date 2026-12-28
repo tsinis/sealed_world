@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 214 translation(s).
 /// Provides translations for the Kurdish language
 /// locale.
-class KuCountriesL10N extends IsoLocaleMapper<String> {
+class KuCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ku` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arûba",

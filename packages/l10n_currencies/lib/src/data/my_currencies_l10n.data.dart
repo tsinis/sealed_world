@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 167 translation(s).
 /// Provides translations for the Burmese language
 /// locale.
-class MyCurrenciesL10N extends IsoLocaleMapper<String> {
+class MyCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `my` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "အာရပ်ဒူဟမ်း",

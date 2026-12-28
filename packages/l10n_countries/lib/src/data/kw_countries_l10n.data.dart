@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 146 translation(s).
 /// Provides translations for the Cornish language
 /// locale.
-class KwCountriesL10N extends IsoLocaleMapper<String> {
+class KwCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `kw` locale.
-  new()
+  this
     : super(
         other: {
           "AIA": "Angwilla",

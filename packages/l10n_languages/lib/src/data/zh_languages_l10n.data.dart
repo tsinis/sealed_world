@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Chinese language
 /// locale.
-class ZhLanguagesL10N extends IsoLocaleMapper<String> {
+class ZhLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `zh` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "阿法文",

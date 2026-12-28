@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 60 translation(s).
 /// Provides translations for the Uyghur language
 /// and Arabic script locale.
-class UgArabCountriesL10N extends IsoLocaleMapper<String> {
+class UgArabCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ug_Arab` locale.
-  new()
+  this
     : super(
         other: {
           "ASM": "ئامېرىكا تەۋەلىكىدىكى ساموئا",

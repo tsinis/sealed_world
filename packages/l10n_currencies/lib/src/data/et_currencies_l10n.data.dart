@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Estonian language
 /// locale.
-class EtCurrenciesL10N extends IsoLocaleMapper<String> {
+class EtCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `et` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Araabia Ühendemiraatide dirhem",

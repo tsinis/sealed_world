@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 49 translation(s).
 /// Provides translations for the Spanish language
 /// and `MX` country/region code locale.
-class EsMxCurrenciesL10N extends IsoLocaleMapper<String> {
+class EsMxCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `es_MX` locale.
-  new()
+  this
     : super(
         other: {
           "AFN": "Afgani afgano",

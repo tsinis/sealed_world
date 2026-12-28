@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 16 translation(s).
 /// Provides translations for the Tigrinya language
 /// locale.
-class TiCurrenciesL10N extends IsoLocaleMapper<String> {
+class TiCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ti` locale.
-  new()
+  this
     : super(
         other: {
           "BRL": "የብራዚል ሪል",

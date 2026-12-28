@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Uzbek language
 /// locale.
-class UzCurrenciesL10N extends IsoLocaleMapper<String> {
+class UzCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `uz` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Birlashgan Arab Amirliklari dirhami",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Russian language
 /// locale.
-class RuCountriesL10N extends IsoLocaleMapper<String> {
+class RuCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ru` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Аруба",

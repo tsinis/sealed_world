@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 119 translation(s).
 /// Provides translations for the Western Frisian language
 /// locale.
-class FyLanguagesL10N extends IsoLocaleMapper<String> {
+class FyLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `fy` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Abchazysk",

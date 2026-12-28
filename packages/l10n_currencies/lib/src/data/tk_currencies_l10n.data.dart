@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 142 translation(s).
 /// Provides translations for the Turkmen language
 /// locale.
-class TkCurrenciesL10N extends IsoLocaleMapper<String> {
+class TkCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `tk` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "BAE dirhemi",

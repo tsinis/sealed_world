@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 53 translation(s).
 /// Provides translations for the Chinese language
 /// and `HK` country/region code locale.
-class ZhHkCurrenciesL10N extends IsoLocaleMapper<String> {
+class ZhHkCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `zh_HK` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "阿拉伯聯合酋長國迪爾汗",

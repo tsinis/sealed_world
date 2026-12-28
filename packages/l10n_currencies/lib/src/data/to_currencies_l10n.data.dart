@@ -3,7 +3,7 @@ import "../iso_locale_mapper.dart";
 /// Contains 2 translation(s).
 /// Provides translations for the Tonga (Tonga Islands) language
 /// locale.
-class ToCurrenciesL10N extends IsoLocaleMapper<String> {
+class ToCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `to` locale.
-  new() : super(other: {"TOP": "Paʻanga fakatonga", "WST": "Tala fakahaʻamoa"});
+  this : super(other: {"TOP": "Paʻanga fakatonga", "WST": "Tala fakahaʻamoa"});
 }

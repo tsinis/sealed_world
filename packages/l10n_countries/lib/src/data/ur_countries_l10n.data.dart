@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Urdu language
 /// locale.
-class UrCountriesL10N extends IsoLocaleMapper<String> {
+class UrCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ur` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "اروبا",

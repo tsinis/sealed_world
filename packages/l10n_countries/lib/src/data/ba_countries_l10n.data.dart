@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 155 translation(s).
 /// Provides translations for the Bashkir language
 /// locale.
-class BaCountriesL10N extends IsoLocaleMapper<String> {
+class BaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ba` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Афғанстан",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 172 translation(s).
 /// Provides translations for the Chechen language
 /// locale.
-class CeLanguagesL10N extends IsoLocaleMapper<String> {
+class CeLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ce` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Афарийн",

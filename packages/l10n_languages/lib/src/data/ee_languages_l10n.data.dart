@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 132 translation(s).
 /// Provides translations for the Ewe language
 /// locale.
-class EeLanguagesL10N extends IsoLocaleMapper<String> {
+class EeLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ee` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Abkhaziagbe",

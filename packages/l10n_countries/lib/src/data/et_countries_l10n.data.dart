@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Estonian language
 /// locale.
-class EtCountriesL10N extends IsoLocaleMapper<String> {
+class EtCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `et` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

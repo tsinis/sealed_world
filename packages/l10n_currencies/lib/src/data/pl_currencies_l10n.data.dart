@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 169 translation(s).
 /// Provides translations for the Polish language
 /// locale.
-class PlCurrenciesL10N extends IsoLocaleMapper<String> {
+class PlCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `pl` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham arabski",

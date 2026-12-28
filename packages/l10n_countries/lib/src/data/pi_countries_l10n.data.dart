@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 32 translation(s).
 /// Provides translations for the Pāli language
 /// locale.
-class PiCountriesL10N extends IsoLocaleMapper<String> {
+class PiCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `pi` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "अफगानस्थान",

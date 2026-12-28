@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Fula (Fulah/Pulaar/Pular) language
 /// locale.
-class FfCountriesL10N extends IsoLocaleMapper<String> {
+class FfCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ff` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruuba",

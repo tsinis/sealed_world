@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 45 translation(s).
 /// Provides translations for the Samoan language
 /// locale.
-class SmCountriesL10N extends IsoLocaleMapper<String> {
+class SmCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sm` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Afakanisitana",

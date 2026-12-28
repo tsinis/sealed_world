@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Hausa language
 /// locale.
-class HaCountriesL10N extends IsoLocaleMapper<String> {
+class HaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ha` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

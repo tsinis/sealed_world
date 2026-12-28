@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 44 translation(s).
 /// Provides translations for the Sango language
 /// locale.
-class SgLanguagesL10N extends IsoLocaleMapper<String> {
+class SgLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `sg` locale.
-  new()
+  this
     : super(
         other: {
           "AKA": "Akâan",

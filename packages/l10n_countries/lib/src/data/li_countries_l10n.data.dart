@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 119 translation(s).
 /// Provides translations for the Limburgish (Limburgan/Limburger) language
 /// locale.
-class LiCountriesL10N extends IsoLocaleMapper<String> {
+class LiCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `li` locale.
-  new()
+  this
     : super(
         other: {
           "ALB": "Albanië",

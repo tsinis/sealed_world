@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 8 translation(s).
 /// Provides translations for the English language
 /// and `AU` country/region code locale.
-class EnAuCurrenciesL10N extends IsoLocaleMapper<String> {
+class EnAuCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `en_AU` locale.
-  new()
+  this
     : super(
         other: {
           "BAM": "Bosnia-Herzegovina Convertible Mark",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 173 translation(s).
 /// Provides translations for the Tigrinya language
 /// locale.
-class TiLanguagesL10N extends IsoLocaleMapper<String> {
+class TiLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ti` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "ኣብካዝኛ",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 6 translation(s).
 /// Provides translations for the Fijian language
 /// locale.
-class FjCountriesL10N extends IsoLocaleMapper<String> {
+class FjCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `fj` locale.
-  new()
+  this
     : super(
         other: {
           "CHN": "Jaina",

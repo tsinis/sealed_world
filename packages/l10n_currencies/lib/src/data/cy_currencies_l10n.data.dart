@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 167 translation(s).
 /// Provides translations for the Welsh language
 /// locale.
-class CyCurrenciesL10N extends IsoLocaleMapper<String> {
+class CyCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `cy` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Yr Emiradau Arabaidd Unedig",

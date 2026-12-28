@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Swedish language
 /// locale.
-class SvCountriesL10N extends IsoLocaleMapper<String> {
+class SvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sv` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

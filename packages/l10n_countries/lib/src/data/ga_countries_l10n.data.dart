@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Irish language
 /// locale.
-class GaCountriesL10N extends IsoLocaleMapper<String> {
+class GaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ga` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arúba",

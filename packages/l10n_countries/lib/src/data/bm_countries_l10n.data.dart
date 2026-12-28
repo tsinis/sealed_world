@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 223 translation(s).
 /// Provides translations for the Bambara language
 /// locale.
-class BmCountriesL10N extends IsoLocaleMapper<String> {
+class BmCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `bm` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

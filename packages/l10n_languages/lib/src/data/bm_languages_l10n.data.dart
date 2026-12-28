@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 45 translation(s).
 /// Provides translations for the Bambara language
 /// locale.
-class BmLanguagesL10N extends IsoLocaleMapper<String> {
+class BmLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `bm` locale.
-  new()
+  this
     : super(
         other: {
           "AKA": "Akankan",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Finnish language
 /// locale.
-class FiCurrenciesL10N extends IsoLocaleMapper<String> {
+class FiCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `fi` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Arabiemiirikuntien dirhami",

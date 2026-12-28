@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 38 translation(s).
 /// Provides translations for the Akan language
 /// locale.
-class AkLanguagesL10N extends IsoLocaleMapper<String> {
+class AkLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ak` locale.
-  new()
+  this
     : super(
         other: {
           "AMH": "Amarik",

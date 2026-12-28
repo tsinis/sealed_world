@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Western Frisian language
 /// locale.
-class FyCountriesL10N extends IsoLocaleMapper<String> {
+class FyCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `fy` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

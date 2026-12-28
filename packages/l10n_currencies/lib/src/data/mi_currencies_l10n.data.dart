@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 139 translation(s).
 /// Provides translations for the Māori language
 /// locale.
-class MiCurrenciesL10N extends IsoLocaleMapper<String> {
+class MiCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `mi` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham UAE",

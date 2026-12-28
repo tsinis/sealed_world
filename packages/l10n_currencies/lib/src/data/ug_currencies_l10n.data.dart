@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Uyghur language
 /// locale.
-class UgCurrenciesL10N extends IsoLocaleMapper<String> {
+class UgCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ug` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "ئەرەب بىرلەشمە خەلىپىلىكى دەرھەمى",

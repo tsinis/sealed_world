@@ -3,7 +3,7 @@ import "../iso_locale_mapper.dart";
 /// Contains 2 translation(s).
 /// Provides translations for the Zhuang (Chuang) language
 /// locale.
-class ZaLanguagesL10N extends IsoLocaleMapper<String> {
+class ZaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `za` locale.
-  new() : super(other: {"ENG": "Yinghyij", "ZHA": "Vahcuengh"});
+  this : super(other: {"ENG": "Yinghyij", "ZHA": "Vahcuengh"});
 }

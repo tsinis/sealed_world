@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Igbo language
 /// locale.
-class IgCountriesL10N extends IsoLocaleMapper<String> {
+class IgCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ig` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

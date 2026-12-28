@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 99 translation(s).
 /// Provides translations for the Kinyarwanda language
 /// locale.
-class RwLanguagesL10N extends IsoLocaleMapper<String> {
+class RwLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `rw` locale.
-  new()
+  this
     : super(
         other: {
           "AFR": "Ikinyafurikaneri",

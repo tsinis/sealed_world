@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 42 translation(s).
 /// Provides translations for the Swahili language
 /// and `KE` country/region code locale.
-class SwKeCountriesL10N extends IsoLocaleMapper<String> {
+class SwKeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sw_KE` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Afghanistani",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Luba-Katanga language
 /// locale.
-class LuCurrenciesL10N extends IsoLocaleMapper<String> {
+class LuCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `lu` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Ndiriha wa Lemila alabu",

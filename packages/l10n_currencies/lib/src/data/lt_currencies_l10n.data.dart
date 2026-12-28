@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Lithuanian language
 /// locale.
-class LtCurrenciesL10N extends IsoLocaleMapper<String> {
+class LtCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `lt` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Jungtinių Arabų Emyratų dirhamas",

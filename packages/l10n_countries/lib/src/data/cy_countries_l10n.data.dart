@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Welsh language
 /// locale.
-class CyCountriesL10N extends IsoLocaleMapper<String> {
+class CyCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `cy` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

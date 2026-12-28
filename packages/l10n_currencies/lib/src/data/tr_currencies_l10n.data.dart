@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Turkish language
 /// locale.
-class TrCurrenciesL10N extends IsoLocaleMapper<String> {
+class TrCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `tr` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Birleşik Arap Emirlikleri Dirhemi",

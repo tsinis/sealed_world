@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 10 translation(s).
 /// Provides translations for the Venda language
 /// locale.
-class VeCountriesL10N extends IsoLocaleMapper<String> {
+class VeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ve` locale.
-  new()
+  this
     : super(
         other: {
           "BWA": "Vhu-Tswana",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 121 translation(s).
 /// Provides translations for the (Scottish) Gaelic language
 /// locale.
-class GdLanguagesL10N extends IsoLocaleMapper<String> {
+class GdLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `gd` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Abchasais",

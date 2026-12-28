@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 18 translation(s).
 /// Provides translations for the Persian (Farsi) language
 /// and `AF` country/region code locale.
-class FaAfLanguagesL10N extends IsoLocaleMapper<String> {
+class FaAfLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `fa_AF` locale.
-  new()
+  this
     : super(
         other: {
           "FIN": "فنلندی",

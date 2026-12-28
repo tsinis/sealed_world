@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 13 translation(s).
 /// Provides translations for the Yiddish language
 /// locale.
-class YiCurrenciesL10N extends IsoLocaleMapper<String> {
+class YiCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `yi` locale.
-  new()
+  this
     : super(
         other: {
           "BRL": "בראזיל רעאל",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Tagalog language
 /// locale.
-class TlCountriesL10N extends IsoLocaleMapper<String> {
+class TlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `tl` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

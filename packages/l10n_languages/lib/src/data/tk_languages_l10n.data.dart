@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 173 translation(s).
 /// Provides translations for the Turkmen language
 /// locale.
-class TkLanguagesL10N extends IsoLocaleMapper<String> {
+class TkLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `tk` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar dili",

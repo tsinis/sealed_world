@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Russian language
 /// locale.
-class RuCurrenciesL10N extends IsoLocaleMapper<String> {
+class RuCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ru` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Дирхам ОАЭ",

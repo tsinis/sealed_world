@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 7 translation(s).
 /// Provides translations for the Inupiaq language
 /// locale.
-class IkCountriesL10N extends IsoLocaleMapper<String> {
+class IkCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ik` locale.
-  new()
+  this
     : super(
         other: {
           "CAN": "Kanada",

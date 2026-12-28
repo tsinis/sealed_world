@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 247 translation(s).
 /// Provides translations for the Wolof language
 /// locale.
-class WoCountriesL10N extends IsoLocaleMapper<String> {
+class WoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `wo` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

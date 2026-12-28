@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Croatian language
 /// locale.
-class HrCurrenciesL10N extends IsoLocaleMapper<String> {
+class HrCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `hr` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "UAE dirham",

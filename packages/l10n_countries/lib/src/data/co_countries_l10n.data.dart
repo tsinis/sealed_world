@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 66 translation(s).
 /// Provides translations for the Corsican language
 /// locale.
-class CoCountriesL10N extends IsoLocaleMapper<String> {
+class CoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `co` locale.
-  new()
+  this
     : super(
         other: {
           "ATA": "Antarticu",

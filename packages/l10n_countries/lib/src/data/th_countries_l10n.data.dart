@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Thai language
 /// locale.
-class ThCountriesL10N extends IsoLocaleMapper<String> {
+class ThCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `th` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "อารูบา",

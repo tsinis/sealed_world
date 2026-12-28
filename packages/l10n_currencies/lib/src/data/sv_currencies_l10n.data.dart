@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Swedish language
 /// locale.
-class SvCurrenciesL10N extends IsoLocaleMapper<String> {
+class SvCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sv` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Förenade Arabemiratens dirham",

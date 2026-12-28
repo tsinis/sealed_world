@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the (Scottish) Gaelic language
 /// locale.
-class GdCurrenciesL10N extends IsoLocaleMapper<String> {
+class GdCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `gd` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham nan Iomaratan Arabach Aonaichte",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 17 translation(s).
 /// Provides translations for the Hausa language
 /// and Latin script locale.
-class HaLatnCountriesL10N extends IsoLocaleMapper<String> {
+class HaLatnCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ha_Latn` locale.
-  new()
+  this
     : super(
         other: {
           "CHN": "Caina",

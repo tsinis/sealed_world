@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 204 translation(s).
 /// Provides translations for the Bosnian language
 /// locale.
-class BsCountriesL10N extends IsoLocaleMapper<String> {
+class BsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `bs` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Nepali language
 /// locale.
-class NeCurrenciesL10N extends IsoLocaleMapper<String> {
+class NeCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ne` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "संयुक्त अरब एमिराट्स डिर्हाम",

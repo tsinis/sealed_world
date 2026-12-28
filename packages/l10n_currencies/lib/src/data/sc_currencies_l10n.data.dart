@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 152 translation(s).
 /// Provides translations for the Sardinian language
 /// locale.
-class ScCurrenciesL10N extends IsoLocaleMapper<String> {
+class ScCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sc` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham de sos Emirados Àrabos Unidos",

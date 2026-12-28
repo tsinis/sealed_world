@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Malayalam language
 /// locale.
-class MlCountriesL10N extends IsoLocaleMapper<String> {
+class MlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ml` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "അറൂബ",

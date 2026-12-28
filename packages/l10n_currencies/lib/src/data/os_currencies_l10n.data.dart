@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 6 translation(s).
 /// Provides translations for the Ossetian (Ossetic) language
 /// locale.
-class OsCurrenciesL10N extends IsoLocaleMapper<String> {
+class OsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `os` locale.
-  new()
+  this
     : super(
         other: {
           "BRL": "Бразилиаг реал",

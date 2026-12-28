@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 21 translation(s).
 /// Provides translations for the Portuguese language
 /// and `PT` country/region code locale.
-class PtPtLanguagesL10N extends IsoLocaleMapper<String> {
+class PtPtLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `pt_PT` locale.
-  new()
+  this
     : super(
         other: {
           "AFR": "Africânder",

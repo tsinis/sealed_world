@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Galician language
 /// locale.
-class GlLanguagesL10N extends IsoLocaleMapper<String> {
+class GlLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `gl` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Afrikaans language
 /// locale.
-class AfLanguagesL10N extends IsoLocaleMapper<String> {
+class AfLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `af` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

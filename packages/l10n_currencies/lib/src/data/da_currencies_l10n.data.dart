@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 168 translation(s).
 /// Provides translations for the Danish language
 /// locale.
-class DaCurrenciesL10N extends IsoLocaleMapper<String> {
+class DaCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `da` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham fra de Forenede Arabiske Emirater",

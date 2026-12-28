@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 203 translation(s).
 /// Provides translations for the Tibetan Standard language
 /// locale.
-class BoCountriesL10N extends IsoLocaleMapper<String> {
+class BoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `bo` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "ཨ་རུ་བ།",

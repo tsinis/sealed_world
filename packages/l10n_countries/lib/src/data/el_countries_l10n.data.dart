@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Greek (modern) language
 /// locale.
-class ElCountriesL10N extends IsoLocaleMapper<String> {
+class ElCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `el` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Αρούμπα",

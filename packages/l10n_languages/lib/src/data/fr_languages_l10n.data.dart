@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the French language
 /// locale.
-class FrLanguagesL10N extends IsoLocaleMapper<String> {
+class FrLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `fr` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

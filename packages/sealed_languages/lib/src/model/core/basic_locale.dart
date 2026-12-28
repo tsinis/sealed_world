@@ -6,25 +6,24 @@ import "../language/submodels/natural_language.dart";
 import "../script/submodels/script.dart";
 
 /// A basic representation of a locale.
-class BasicLocale implements JsonEncodable<BasicLocale> {
+class const BasicLocale(
+  /// The [NaturalLanguage] representing the language of the locale.
+  final NaturalLanguage language, {
+  final String? _countryCode,
+
+  /// The optional script information of type [Script].
+  final Script? script,
+}) implements JsonEncodable<BasicLocale> {
   /// Creates an instance of [BasicLocale].
   ///
   /// The [language] parameter is required.
   /// The [countryCode] and [script] parameters are optional.
-  const new(this.language, {this._countryCode, this.script})
+  this
     : assert(
         _countryCode == null ||
             _countryCode.length >= IsoStandardized.codeShortLength,
         """`countryCode` have to be at least ${IsoStandardized.codeShortLength} characters long!""",
       );
-
-  /// The [NaturalLanguage] representing the language of the locale.
-  final NaturalLanguage language;
-
-  /// The optional script information of type [Script].
-  final Script? script;
-
-  final String? _countryCode;
 
   /// The region subtag for the locale.
   ///

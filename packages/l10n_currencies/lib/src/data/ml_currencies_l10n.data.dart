@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Malayalam language
 /// locale.
-class MlCurrenciesL10N extends IsoLocaleMapper<String> {
+class MlCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ml` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "യുണൈറ്റഡ് അറബ് എമിറേറ്റ്സ് ദിർഹം",

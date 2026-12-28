@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Abkhaz language
 /// locale.
-class AbCountriesL10N extends IsoLocaleMapper<String> {
+class AbCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ab` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Аруба",

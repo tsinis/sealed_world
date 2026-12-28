@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 170 translation(s).
 /// Provides translations for the Irish language
 /// locale.
-class GaCurrenciesL10N extends IsoLocaleMapper<String> {
+class GaCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ga` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Aontas na nÉimíríochtaí Arabacha",

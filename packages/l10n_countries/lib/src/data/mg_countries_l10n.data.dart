@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 224 translation(s).
 /// Provides translations for the Malagasy language
 /// locale.
-class MgCountriesL10N extends IsoLocaleMapper<String> {
+class MgCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `mg` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arobà",

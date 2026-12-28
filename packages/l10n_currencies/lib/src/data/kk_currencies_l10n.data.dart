@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Kazakh language
 /// locale.
-class KkCurrenciesL10N extends IsoLocaleMapper<String> {
+class KkCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `kk` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Біріккен Араб Әмірліктерінің дирхамы",

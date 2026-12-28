@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Ewe language
 /// locale.
-class EeCountriesL10N extends IsoLocaleMapper<String> {
+class EeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ee` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba nutome",

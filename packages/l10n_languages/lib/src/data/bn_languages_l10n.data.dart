@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Bengali (Bangla) language
 /// locale.
-class BnLanguagesL10N extends IsoLocaleMapper<String> {
+class BnLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `bn` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "আফার",

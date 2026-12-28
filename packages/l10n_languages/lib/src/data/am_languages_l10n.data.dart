@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Amharic language
 /// locale.
-class AmLanguagesL10N extends IsoLocaleMapper<String> {
+class AmLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `am` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "አፋርኛ",

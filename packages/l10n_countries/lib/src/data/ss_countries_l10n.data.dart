@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 150 translation(s).
 /// Provides translations for the Swati language
 /// locale.
-class SsCountriesL10N extends IsoLocaleMapper<String> {
+class SsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ss` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "I-Afugani",

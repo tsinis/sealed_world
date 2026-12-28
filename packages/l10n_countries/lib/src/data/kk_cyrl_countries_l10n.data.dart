@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 35 translation(s).
 /// Provides translations for the Kazakh language
 /// and Cyrillic script locale.
-class KkCyrlCountriesL10N extends IsoLocaleMapper<String> {
+class KkCyrlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `kk_Cyrl` locale.
-  new()
+  this
     : super(
         other: {
           "ARE": "Біріккен Араб Эмираттары",

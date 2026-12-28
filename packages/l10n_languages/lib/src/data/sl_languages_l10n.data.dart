@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Slovene language
 /// locale.
-class SlLanguagesL10N extends IsoLocaleMapper<String> {
+class SlLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `sl` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afarščina",

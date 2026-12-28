@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 148 translation(s).
 /// Provides translations for the Yoruba language
 /// locale.
-class YoCurrenciesL10N extends IsoLocaleMapper<String> {
+class YoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `yo` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Diami ti Awon Orílẹ́ède Arabu",

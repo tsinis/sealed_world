@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 114 translation(s).
 /// Provides translations for the Ido language
 /// locale.
-class IoCountriesL10N extends IsoLocaleMapper<String> {
+class IoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `io` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Afganistan",

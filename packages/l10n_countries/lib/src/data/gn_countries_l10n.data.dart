@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 101 translation(s).
 /// Provides translations for the Guaraní language
 /// locale.
-class GnCountriesL10N extends IsoLocaleMapper<String> {
+class GnCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `gn` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Ahyganitã",

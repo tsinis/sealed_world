@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 19 translation(s).
 /// Provides translations for the Chuvash language
 /// locale.
-class CvLanguagesL10N extends IsoLocaleMapper<String> {
+class CvLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `cv` locale.
-  new()
+  this
     : super(
         other: {
           "ARA": "Арап",

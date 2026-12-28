@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Georgian language
 /// locale.
-class KaLanguagesL10N extends IsoLocaleMapper<String> {
+class KaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ka` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "აფარი",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 224 translation(s).
 /// Provides translations for the Ganda language
 /// locale.
-class LgCountriesL10N extends IsoLocaleMapper<String> {
+class LgCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `lg` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 138 translation(s).
 /// Provides translations for the Xhosa language
 /// locale.
-class XhCurrenciesL10N extends IsoLocaleMapper<String> {
+class XhCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `xh` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "I-Dirham yase-UAE",

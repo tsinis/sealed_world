@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Icelandic language
 /// locale.
-class IsCountriesL10N extends IsoLocaleMapper<String> {
+class IsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `is` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arúba",

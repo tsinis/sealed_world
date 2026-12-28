@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Hebrew (modern) language
 /// locale.
-class HeCountriesL10N extends IsoLocaleMapper<String> {
+class HeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `he` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "ארובה",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 105 translation(s).
 /// Provides translations for the Northern Ndebele language
 /// locale.
-class NdCountriesL10N extends IsoLocaleMapper<String> {
+class NdCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `nd` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arubha",

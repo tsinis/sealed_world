@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 247 translation(s).
 /// Provides translations for the Northern Sami language
 /// locale.
-class SeCountriesL10N extends IsoLocaleMapper<String> {
+class SeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `se` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

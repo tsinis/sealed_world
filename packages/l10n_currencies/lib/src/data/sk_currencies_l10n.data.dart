@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Slovak language
 /// locale.
-class SkCurrenciesL10N extends IsoLocaleMapper<String> {
+class SkCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sk` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "SAE dirham",

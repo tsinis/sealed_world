@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Slovak language
 /// locale.
-class SkCountriesL10N extends IsoLocaleMapper<String> {
+class SkCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sk` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

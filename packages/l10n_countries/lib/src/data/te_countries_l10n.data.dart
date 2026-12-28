@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Telugu language
 /// locale.
-class TeCountriesL10N extends IsoLocaleMapper<String> {
+class TeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `te` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "అరుబా",

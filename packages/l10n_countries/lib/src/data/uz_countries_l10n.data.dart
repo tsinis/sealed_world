@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 211 translation(s).
 /// Provides translations for the Uzbek language
 /// locale.
-class UzCountriesL10N extends IsoLocaleMapper<String> {
+class UzCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `uz` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

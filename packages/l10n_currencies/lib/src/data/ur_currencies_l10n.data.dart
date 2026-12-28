@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Urdu language
 /// locale.
-class UrCurrenciesL10N extends IsoLocaleMapper<String> {
+class UrCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ur` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "متحدہ عرب اماراتی درہم",

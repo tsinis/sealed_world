@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Slovene language
 /// locale.
-class SlCurrenciesL10N extends IsoLocaleMapper<String> {
+class SlCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sl` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Združenih arabskih emiratov",

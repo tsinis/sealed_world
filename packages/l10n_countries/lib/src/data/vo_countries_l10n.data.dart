@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 194 translation(s).
 /// Provides translations for the Volapük language
 /// locale.
-class VoCountriesL10N extends IsoLocaleMapper<String> {
+class VoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `vo` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Lafganistän",

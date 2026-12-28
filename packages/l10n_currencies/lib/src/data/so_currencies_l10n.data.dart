@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 140 translation(s).
 /// Provides translations for the Somali language
 /// locale.
-class SoCurrenciesL10N extends IsoLocaleMapper<String> {
+class SoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `so` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirhamka Isutaga Imaaraatka Carabta",

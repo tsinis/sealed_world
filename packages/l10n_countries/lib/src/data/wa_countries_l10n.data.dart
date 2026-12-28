@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 58 translation(s).
 /// Provides translations for the Walloon language
 /// locale.
-class WaCountriesL10N extends IsoLocaleMapper<String> {
+class WaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `wa` locale.
-  new()
+  this
     : super(
         other: {
           "ALB": "Albaneye",

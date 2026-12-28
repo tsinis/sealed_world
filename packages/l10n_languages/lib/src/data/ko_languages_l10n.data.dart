@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Korean language
 /// locale.
-class KoLanguagesL10N extends IsoLocaleMapper<String> {
+class KoLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ko` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "아파르어",

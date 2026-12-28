@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Armenian language
 /// locale.
-class HyCurrenciesL10N extends IsoLocaleMapper<String> {
+class HyCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `hy` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Արաբական Միացյալ Էմիրությունների դիրհամ",

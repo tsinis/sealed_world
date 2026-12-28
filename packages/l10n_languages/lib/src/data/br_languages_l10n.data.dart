@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Breton language
 /// locale.
-class BrLanguagesL10N extends IsoLocaleMapper<String> {
+class BrLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `br` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

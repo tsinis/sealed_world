@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 8 translation(s).
 /// Provides translations for the Yoruba language
 /// and `BJ` country/region code locale.
-class YoBjLanguagesL10N extends IsoLocaleMapper<String> {
+class YoBjLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `yo_BJ` locale.
-  new()
+  this
     : super(
         other: {
           "DAN": "Èdè Ilɛ̀ Denmark",

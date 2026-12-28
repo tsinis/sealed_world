@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 145 translation(s).
 /// Provides translations for the Maltese language
 /// locale.
-class MtLanguagesL10N extends IsoLocaleMapper<String> {
+class MtLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `mt` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Abkażjan",

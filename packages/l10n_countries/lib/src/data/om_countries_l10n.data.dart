@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 50 translation(s).
 /// Provides translations for the Oromo language
 /// locale.
-class OmCountriesL10N extends IsoLocaleMapper<String> {
+class OmCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `om` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Afgaanistaan",

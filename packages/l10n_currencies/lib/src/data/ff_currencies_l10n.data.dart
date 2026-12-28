@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 145 translation(s).
 /// Provides translations for the Fula (Fulah/Pulaar/Pular) language
 /// locale.
-class FfCurrenciesL10N extends IsoLocaleMapper<String> {
+class FfCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ff` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Emiraati Araab Dentuɗi",

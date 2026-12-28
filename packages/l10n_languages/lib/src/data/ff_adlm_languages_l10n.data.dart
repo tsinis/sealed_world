@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 130 translation(s).
 /// Provides translations for the Fula (Fulah/Pulaar/Pular) language
 /// and Adlam script locale.
-class FfAdlmLanguagesL10N extends IsoLocaleMapper<String> {
+class FfAdlmLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ff_Adlm` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "𞤀𞤬𞤢𞥄𞤪𞤫",

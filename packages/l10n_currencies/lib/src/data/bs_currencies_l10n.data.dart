@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Bosnian language
 /// locale.
-class BsCurrenciesL10N extends IsoLocaleMapper<String> {
+class BsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `bs` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Ujedinjenih Arapskih Emirata",

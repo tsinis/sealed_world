@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Nepali language
 /// locale.
-class NeCountriesL10N extends IsoLocaleMapper<String> {
+class NeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ne` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "अरुबा",

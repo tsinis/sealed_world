@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Gujarati language
 /// locale.
-class GuCurrenciesL10N extends IsoLocaleMapper<String> {
+class GuCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `gu` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "યુનાઈટેડ આરબ અમિરાત દિરહામ",

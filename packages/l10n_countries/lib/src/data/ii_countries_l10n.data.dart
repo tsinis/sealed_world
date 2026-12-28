@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 10 translation(s).
 /// Provides translations for the Nuosu language
 /// locale.
-class IiCountriesL10N extends IsoLocaleMapper<String> {
+class IiCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ii` locale.
-  new()
+  this
     : super(
         other: {
           "BRA": "ꀠꑭ",

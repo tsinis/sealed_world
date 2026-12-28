@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Pashto (Pushto) language
 /// locale.
-class PsCountriesL10N extends IsoLocaleMapper<String> {
+class PsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ps` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "آروبا",

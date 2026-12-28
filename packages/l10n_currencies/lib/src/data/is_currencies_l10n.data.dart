@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 162 translation(s).
 /// Provides translations for the Icelandic language
 /// locale.
-class IsCurrenciesL10N extends IsoLocaleMapper<String> {
+class IsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `is` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Arabískt dírham",
