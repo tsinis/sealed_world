@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Sango language
 /// locale.
-class SgCurrenciesL10N extends IsoLocaleMapper<String> {
+class SgCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sg` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirâm tî âEmirâti tî Arâbo Ôko",

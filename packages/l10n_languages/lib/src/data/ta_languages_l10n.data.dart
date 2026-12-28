@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Tamil language
 /// locale.
-class TaLanguagesL10N extends IsoLocaleMapper<String> {
+class TaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ta` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "அஃபார்",

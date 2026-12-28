@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Esperanto language
 /// locale.
-class EoCountriesL10N extends IsoLocaleMapper<String> {
+class EoCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `eo` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Arubo",

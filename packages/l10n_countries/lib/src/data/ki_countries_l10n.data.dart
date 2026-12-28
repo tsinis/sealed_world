@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 224 translation(s).
 /// Provides translations for the Kikuyu (Gikuyu) language
 /// locale.
-class KiCountriesL10N extends IsoLocaleMapper<String> {
+class KiCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ki` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

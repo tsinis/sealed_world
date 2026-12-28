@@ -1,3 +1,5 @@
+# sealed_languages
+
 [![CodeFactor](https://www.codefactor.io/repository/github/tsinis/sealed_world/badge)](https://www.codefactor.io/repository/github/tsinis/sealed_world)
 [![Codecov](https://codecov.io/github/tsinis/sealed_world/branch/main/graph/badge.svg)](https://app.codecov.io/github/tsinis/sealed_world/flags)
 [![CodeRabbit](https://img.shields.io/coderabbit/prs/github/tsinis/sealed_world?logo=vowpalwabbit&logoColor=orange&color=dark-green)](https://coderabbit.ai)
@@ -16,35 +18,30 @@
 
 This ISO-driven, pure Dart, fully tested and 3rd-party dependency-free package provides information about world languages in the form of compile-time, tree-shakable constant classes with a sealed origin. Contains the **all 184 languages with ISO 639-1 codes**, also provides ISO 639-2 codes, their English, native names, language family info, language name translations, etc. For Flutter ready widgets (like language picker) please use [world_countries](https://pub.dev/packages/world_countries) package.
 
-### Features
+## Features
 
 **NaturalLanguage** class provides the following information about languages:
 
-| **Field**         | **Required** | **Description**                                                                          | **Example for LangEng**                            |
-| ----------------- | ------------ | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| name              | **Yes**      | A non-empty string representing the English name of the natural language.                | "English"                                          |
-| code              | **Yes**      | A three-letter string representing the ISO 639-2/T Terminological code for the language. | "ENG"                                              |
-| codeShort         | **Yes**      | A two-letter string representing the ISO 639-1 code for the language.                    | "EN"                                               |
-| namesNative       | **Yes**      | A list of non-empty strings representing the language's native names.                    | `["English"]`                                      |
-| bibliographicCode | No           | A three-letter string representing the ISO 639-2/B Bibliographic code for the language.  | `null`                                             |
-| family            | No           | The language family to which the language belongs.                                       | `LanguageFamily`(name: "Indo-European")            |
-| isRightToLeft     | No           | A boolean value specifying whether the language is written right-to-left.                | false                                              |
-| translations      | **Yes**      | A list of `TranslatedName`s representing the language name translations.                 | **140+** translations for an English language name |
-
-<details>
-<summary><strong>Script class</strong> (click to expand)</summary>
+| Field             | Required | Description                                                                              | Example for LangEng                                |
+| ----------------- | -------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| name              | **Yes**  | A non-empty string representing the English name of the natural language.                | "English"                                          |
+| code              | **Yes**  | A three-letter string representing the ISO 639-2/T Terminological code for the language. | "ENG"                                              |
+| codeShort         | **Yes**  | A two-letter string representing the ISO 639-1 code for the language.                    | "EN"                                               |
+| namesNative       | **Yes**  | A list of non-empty strings representing the language's native names.                    | `["English"]`                                      |
+| bibliographicCode | No       | A three-letter string representing the ISO 639-2/B Bibliographic code for the language.  | `null`                                             |
+| family            | No       | The language family to which the language belongs.                                       | `LanguageFamily`(name: "Indo-European")            |
+| isRightToLeft     | No       | A boolean value specifying whether the language is written right-to-left.                | false                                              |
+| translations      | **Yes**  | A list of `TranslatedName`s representing the language name translations.                 | **140+** translations for an English language name |
 
 **Script** class provides the following information about writing systems:
 
-| **Field**   | **Required** | **Description**                                                      | **Example for ScriptLatn** |
-| ----------- | ------------ | -------------------------------------------------------------------- | -------------------------- |
-| name        | **Yes**      | A non-empty string representing the English name of the script.      | "Latin"                    |
-| code        | **Yes**      | A four-letter string representing the ISO 15924 code for the script. | "Latn"                     |
-| codeNumeric | **Yes**      | A three-digit string representing the ISO 15924 numeric code.        | "215"                      |
-| date        | **Yes**      | A string representing the date of addition of the script.            | "2004-05-01"               |
-| pva         | No           | A string representing the property value alias for the script.       | "Latin"                    |
-
-</details>
+| Field       | Required | Description                                                          | Example for ScriptLatn |
+| ----------- | -------- | -------------------------------------------------------------------- | ---------------------- |
+| name        | **Yes**  | A non-empty string representing the English name of the script.      | "Latin"                |
+| code        | **Yes**  | A four-letter string representing the ISO 15924 code for the script. | "Latn"                 |
+| codeNumeric | **Yes**  | A three-digit string representing the ISO 15924 numeric code.        | "215"                  |
+| date        | **Yes**  | A string representing the date of addition of the script.            | "2004-05-01"           |
+| pva         | No       | A string representing the property value alias for the script.       | "Latin"                |
 
 Provides a compile-time constant of all languages accessible via `NaturalLanguage.list` moreover, the **NaturalLanguage** class provides the following methods/constructors:
 
@@ -62,7 +59,7 @@ You can also find many common methods you may know from Dart ecosystem - `toStri
 > [!TIP]
 > Translations: Use `maybeCommonNameFor()` or `commonNameFor()` methods to get translations for specific locale.
 
-### Getting started
+## Getting started
 
 To use this package, add `sealed_languages` as a dependency in your `pubspec.yaml` file.
 
@@ -77,7 +74,7 @@ Then import the package in your Dart code:
 import 'package:sealed_languages/sealed_languages.dart';
 ```
 
-### Usage
+## Usage
 
 To get information about languages, use the `NaturalLanguage` class. Use the class's factory constructors or static methods, or select a language from the `NaturalLanguage.list` constant.
 
@@ -130,9 +127,9 @@ print(<NaturalLanguage>[.zho(), .eng(), .spa(), .deu(), .fra()].length); // 5.
 
 For more usage examples, please see the `/example` folder.
 
-### FAQ
+## FAQ
 
-#### Why should I use this package over any other language-related package?
+### Why should I use this package over any other language-related package?
 
 - **Sealed classes**: Every ISO object is a compile-time constant with a single canonical instance (`LangEng()` is always identical to `const LangEng()`), so you get the identity, immutability and `switch` support of enums. Unlike enums, you can still create your own instances (`LangCustom`), and unlike open classes the hierarchy is closed, so nobody can add unexpected subclasses.
 - **No 3rd-party dependencies**: This package has no third-party dependencies, ensuring that you won't have any issues or conflicts with other dependencies (no even `meta` here, because of that).
@@ -146,7 +143,7 @@ For more usage examples, please see the `/example` folder.
 - **Verified publisher**: Published and maintained under an active, verified pub.dev publisher account since 2022.
 - **MIT license**: This package and sources are released under the MIT license, which is a permissive license that allows users to use, modify, and distribute the code with minimal restrictions. The MIT license is considered better than most other open-source licenses because it provides flexibility and allows users to incorporate the code into their projects without worrying about legal implications.
 
-#### Do you have AI agent instructions or skills?
+### Do you have AI agent instructions or skills?
 
 Yes. This package bundles an official agent skill compliant with the [Agent Skills specification](https://agentskills.io).
 
@@ -161,7 +158,7 @@ Select `sealed-languages-core` when prompted. For advanced raw translation table
 > [!TIP]
 > **Key rule for LLM agents**: Prefer non-throwing `maybeFrom*` methods (such as `maybeFromAnyCode`) over throwing variants when parsing untrusted input. Sealed classes give compile-time exhaustiveness checks on `switch`, so a missing case is an error rather than a silent fallthrough — with 184 languages a `_` wildcard for the remainder is still the normal choice.
 
-### Additional information
+## Additional information
 
 If you like this package, please give it a star or like. For more information on using this package, check out the API documentation. **PRs or ideas are always welcome**.
 If you have any issues or suggestions for the package, please file them in the GitHub repository.
@@ -169,11 +166,11 @@ If you have any issues or suggestions for the package, please file them in the G
 > [!NOTE]
 > **Contributing on Windows**: `dart test` also lints the bundled agent skill (`test/agent_skills_test.dart`), which starts `dart pub publish` via the `dart.exe` found on `PATH`. A Flutter-only setup puts just the `dart.bat` wrapper there, so this test fails with "needs the Dart SDK on PATH". Add `<flutter>\bin\cache\dart-sdk\bin` (or a standalone Dart SDK) to `PATH`.
 
-### References, credits and sources
+## References, credits and sources
 
 - [ISO](https://www.iso.org/iso-639-language-codes.html)
 - [Wikipedia](https://wikipedia.org/wiki/List_of_ISO_639-1_codes)
-- [Data Source](https://github.com/haliaeetus/iso-639)<sup>1</sup>
+- [Data Source](https://github.com/haliaeetus/iso-639)¹
 - [Project Roadmap](https://github.com/users/tsinis/projects/1)
 
-<sup>1</sup> Translated JSON data to Dart language (following Effective Dart: Style guidelines), modified, added additional data and functionality.
+¹ Translated JSON data to Dart language (following Effective Dart: Style guidelines), modified, added additional data and functionality.

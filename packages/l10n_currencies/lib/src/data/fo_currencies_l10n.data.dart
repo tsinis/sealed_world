@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 162 translation(s).
 /// Provides translations for the Faroese language
 /// locale.
-class FoCurrenciesL10N extends IsoLocaleMapper<String> {
+class FoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `fo` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Sameindu Emirríkini dirham",

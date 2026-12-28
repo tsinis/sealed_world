@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the German language
 /// locale.
-class DeCountriesL10N extends IsoLocaleMapper<String> {
+class DeCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `de` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

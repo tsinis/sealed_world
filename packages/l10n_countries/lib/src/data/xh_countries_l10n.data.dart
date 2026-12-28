@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Xhosa language
 /// locale.
-class XhCountriesL10N extends IsoLocaleMapper<String> {
+class XhCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `xh` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "E-Aruba",

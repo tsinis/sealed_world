@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Armenian language
 /// locale.
-class HyCountriesL10N extends IsoLocaleMapper<String> {
+class HyCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `hy` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Արուբա",

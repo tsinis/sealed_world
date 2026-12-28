@@ -64,8 +64,6 @@ The package exposes `FiatCurrency`, `Currency`, `BasicLocale`, `TranslatedName`,
 - **Sentence-cased translations**: Localized names return in sentence case, ready for standalone display labels. Pass a formatter if inline, mid-sentence casing is required.
 - **Advanced L10N & Tree-Shaking**: `sealed_currencies` bundles `l10n_currencies` under the hood. For direct batch translation mappers (`CurrenciesLocaleMapper`), custom translation injection, or compile-time tree-shaking flags (`--dart-define=l10n-<locale>=true`), install the companion skill `l10n-currencies-localization` via `dart run skills@ get`.
 
----
-
 ## Examples
 
 ### 1. Safe Parsing and Code Lookups

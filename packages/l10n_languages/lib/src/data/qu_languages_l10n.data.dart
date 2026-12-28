@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 169 translation(s).
 /// Provides translations for the Quechua language
 /// locale.
-class QuLanguagesL10N extends IsoLocaleMapper<String> {
+class QuLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `qu` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Abjasia",

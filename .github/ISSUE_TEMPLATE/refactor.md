@@ -5,7 +5,7 @@ title: "refactor: "
 labels: refactor
 ---
 
-#### Target Package(s)
+## Target Package(s)
 
 <!-- Please check the package(s) that will be refactored -->
 
@@ -18,29 +18,29 @@ labels: refactor
 - [ ] world_flags
 - [ ] world_countries
 
-#### Package(s) & Environment Versions
+## Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-#### Description
+## Description
 
 Clearly describe what needs to be refactored and why. Please provide links to related issues (bugs or upcoming features) to help prioritize.
 
-#### Scope of Changes
+## Scope of Changes
 
 Outline which parts of the codebase will be affected.
 
-#### Technical Debt Impact
+## Technical Debt Impact
 
 Describe how this refactor addresses technical debt or improves code quality.
 
-#### Migration Strategy
+## Migration Strategy
 
 If this refactor requires changes in dependent packages, describe the migration path.
 
-#### Requirements
+## Requirements
 
 - [ ] No breaking changes in public API
 - [ ] No drop in the unit or widget test coverage percentage

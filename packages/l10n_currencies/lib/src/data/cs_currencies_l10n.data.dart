@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Czech language
 /// locale.
-class CsCurrenciesL10N extends IsoLocaleMapper<String> {
+class CsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `cs` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "SAE dirham",

@@ -17,8 +17,6 @@ This document lists all the breaking changes in v4 of the `world_countries` pack
 - [Moon shape changes](#moon-shape-changes)
 - [FlagTheme Decoupling & Migration](#flagtheme-decoupling--migration)
 
----
-
 ## FlagTheme Decoupling & Migration
 
 Starting from `world_countries` v4.5.0 and `world_flags` v3.5.0, flag theming is transitioning from Material `ThemeExtension` to widgets-level `FlagTheme` (`InheritedTheme`).
@@ -56,8 +54,6 @@ class MyPicker extends BasicPicker<WorldCountry, CountryTile> {
 }
 ```
 
----
-
 ## Theme and Tile Builders
 
 ### `BaseTileThemeData.builder` Renamed to `itemBuilder` and Signature Change
@@ -94,8 +90,6 @@ CountryTileThemeData(
   },
 )
 ```
-
----
 
 ## TypedLocaleDelegate and IsoCollections
 
@@ -160,8 +154,6 @@ const delegate = TypedLocaleDelegate(fallbackLanguage: null);
 const delegate = TypedLocaleDelegate(fallbackLanguage: LangDeu());
 ```
 
----
-
 ## TypedLocale and IsoMaps
 
 ### Translation and Flag Maps Moved to `IsoMaps`
@@ -190,8 +182,6 @@ final locale = TypedLocale(LangEng());
 final countryTranslations = locale.maps.countryTranslations;
 ```
 
----
-
 ## Extensions
 
 ### Generic Removed from `TypedLocaleExtension`
@@ -205,8 +195,6 @@ This change simplifies the extension and makes it more consistent with other ext
 **Migration Guide:**
 
 Remove the generic type argument when using `TypedLocaleExtension`.
-
----
 
 ## Search Functionality
 
@@ -291,8 +279,6 @@ SearchData defaultSearch(WorldCountry item, BuildContext context) =>
   SearchData(item.name.common, item.namesNative);
 ```
 
----
-
 ## Pickers
 
 ### `items` Parameter is Now Nullable
@@ -374,8 +360,6 @@ CountryTile defaultBuilder(ItemProperties<WorldCountry> props) {
 ### Styling Change in `adaptFlags`
 
 The internal `adaptFlags` method no longer provides default styling for flags. Styling is now handled by `FlagThemeData` and the tile widgets.
-
----
 
 ## Tile Widgets
 

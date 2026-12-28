@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 164 translation(s).
 /// Provides translations for the Māori language
 /// locale.
-class MiLanguagesL10N extends IsoLocaleMapper<String> {
+class MiLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `mi` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Apakāhiana",

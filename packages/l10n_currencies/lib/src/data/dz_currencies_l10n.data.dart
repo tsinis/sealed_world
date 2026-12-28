@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 74 translation(s).
 /// Provides translations for the Dzongkha language
 /// locale.
-class DzCurrenciesL10N extends IsoLocaleMapper<String> {
+class DzCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `dz` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "ཡུ་ནཱའི་ཊེཌ་ ཨ་རབ་ ཨེ་མེ་རེཊས་ཀྱི་དངུལ་ ཌིར་ཧཱམ",

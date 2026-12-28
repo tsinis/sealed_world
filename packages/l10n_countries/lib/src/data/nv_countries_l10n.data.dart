@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 129 translation(s).
 /// Provides translations for the Navajo (Navaho) language
 /// locale.
-class NvCountriesL10N extends IsoLocaleMapper<String> {
+class NvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `nv` locale.
-  new()
+  this
     : super(
         other: {
           "AGO": "Angóola",

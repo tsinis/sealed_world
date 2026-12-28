@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Japanese language
 /// locale.
-class JaLanguagesL10N extends IsoLocaleMapper<String> {
+class JaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ja` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "アファル語",

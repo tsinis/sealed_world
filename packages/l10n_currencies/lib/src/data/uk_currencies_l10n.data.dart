@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Ukrainian language
 /// locale.
-class UkCurrenciesL10N extends IsoLocaleMapper<String> {
+class UkCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `uk` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Дирхам ОАЕ",

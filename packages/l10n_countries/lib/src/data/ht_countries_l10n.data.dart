@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 152 translation(s).
 /// Provides translations for the Haitian (Haitian Creole) language
 /// locale.
-class HtCountriesL10N extends IsoLocaleMapper<String> {
+class HtCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ht` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Afganistan",

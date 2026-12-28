@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Indonesian language
 /// locale.
-class IdLanguagesL10N extends IsoLocaleMapper<String> {
+class IdLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `id` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

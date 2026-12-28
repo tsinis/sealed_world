@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Polish language
 /// locale.
-class PlLanguagesL10N extends IsoLocaleMapper<String> {
+class PlLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `pl` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

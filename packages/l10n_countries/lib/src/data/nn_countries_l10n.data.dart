@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 116 translation(s).
 /// Provides translations for the Norwegian Nynorsk language
 /// locale.
-class NnCountriesL10N extends IsoLocaleMapper<String> {
+class NnCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `nn` locale.
-  new()
+  this
     : super(
         other: {
           "ALA": "Åland",

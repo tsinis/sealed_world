@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 36 translation(s).
 /// Provides translations for the Bihari language
 /// locale.
-class BhCountriesL10N extends IsoLocaleMapper<String> {
+class BhCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `bh` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "अफ़ग़ानिस्तान",

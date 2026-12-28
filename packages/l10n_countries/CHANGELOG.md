@@ -1,3 +1,43 @@
+## 3.0.0
+
+🎉 Fourth anniversary and new major release!
+
+BREAKING CHANGES
+
+- `IsoLocaleMapper.map` was renamed to `translations` and is now an unmodifiable view, so changing it throws an `UnsupportedError`.
+- `IsoLocaleMapper.extract()` was removed, `localize()` no longer used it.
+- `localize()` asserts (in debug builds only) that `mainLocale` and `fallbackLocale` are locale identifiers or keys of `other`. An object without a suitable `toString()` (`Instance of 'Locale'`) used to find no names silently.
+
+**Migration:**
+
+Update the package and run `dart fix --apply`, it renames `map` to `translations`. The rest has to be migrated manually:
+
+- `dart fix` does not rename `map` on instances of your own subclasses of `IsoLocaleMapper` (`MyMapper().map`).
+- Code that changed the `map` (e.g. `EnCountriesL10N()..map.addAll({...})`) has to pass a new map to the constructor instead. `dart fix` renames it too, and it still compiles, but **throws at runtime**, so search for such calls:
+
+```dart
+// Before: final names = EnCountriesL10N()..map["XYZ"] = "Name";
+final names = IsoLocaleMapper(
+  other: {...EnCountriesL10N().translations, "XYZ": "Name"},
+);
+```
+
+- Replace `extract(null)` with `translations`, and `extract(keys)` with a lookup:
+
+```dart
+// Before: final found = names.extract(keys);
+final found = {for (final key in keys) key: ?names[key]};
+```
+
+NEW FEATURES
+
+- Mapper instances can be reused: `localize()` no longer drops the translations injected via `other`, and calling it again no longer throws an assertion error.
+- `IsoLocaleMapper` has an `[]` operator that returns the value of a key.
+
+CHORE
+
+- The Dart SDK was bumped to v3.14.0, the code uses primary constructors. The API is the same.
+
 ## 2.3.0
 
 FIX

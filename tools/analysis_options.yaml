@@ -2,7 +2,7 @@ include: ../packages/analysis_options.yaml
 
 analyzer:
   exclude:
-    # Copied into the l10n_* packages (lower SDK constraint) and linted there.
+    # Copied into the l10n_* packages and linted there.
     - lib/l10n/templates/**
 
 linter:

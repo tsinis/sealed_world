@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 25 translation(s).
 /// Provides translations for the Inuktitut language
 /// locale.
-class IuCountriesL10N extends IsoLocaleMapper<String> {
+class IuCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `iu` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "ᐊᑉᒐᓂᔅᑕᓐ",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 178 translation(s).
 /// Provides translations for the Divehi (Dhivehi/Maldivian) language
 /// locale.
-class DvCountriesL10N extends IsoLocaleMapper<String> {
+class DvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `dv` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "އަފްޣާނިސްތާން",

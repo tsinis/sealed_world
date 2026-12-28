@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Latvian language
 /// locale.
-class LvCurrenciesL10N extends IsoLocaleMapper<String> {
+class LvCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `lv` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Apvienoto Arābu Emirātu dirhēms",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 138 translation(s).
 /// Provides translations for the Interlingua language
 /// locale.
-class IaCurrenciesL10N extends IsoLocaleMapper<String> {
+class IaCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ia` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham del Emiratos Arabe Unite",

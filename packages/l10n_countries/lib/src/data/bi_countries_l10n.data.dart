@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 18 translation(s).
 /// Provides translations for the Bislama language
 /// locale.
-class BiCountriesL10N extends IsoLocaleMapper<String> {
+class BiCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `bi` locale.
-  new()
+  this
     : super(
         other: {
           "AUS": "Ostrelia",

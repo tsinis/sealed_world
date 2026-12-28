@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Sindhi language
 /// locale.
-class SdCountriesL10N extends IsoLocaleMapper<String> {
+class SdCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sd` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "عروبا",

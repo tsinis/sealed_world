@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Thai language
 /// locale.
-class ThCurrenciesL10N extends IsoLocaleMapper<String> {
+class ThCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `th` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "เดอร์แฮมสหรัฐอาหรับเอมิเรตส์",

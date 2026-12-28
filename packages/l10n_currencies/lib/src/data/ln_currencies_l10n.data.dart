@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Lingala language
 /// locale.
-class LnCurrenciesL10N extends IsoLocaleMapper<String> {
+class LnCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ln` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirihamɛ ya Lémila alabo",

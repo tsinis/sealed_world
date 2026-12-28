@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 45 translation(s).
 /// Provides translations for the Ganda language
 /// locale.
-class LgLanguagesL10N extends IsoLocaleMapper<String> {
+class LgLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `lg` locale.
-  new()
+  this
     : super(
         other: {
           "AKA": "Lu-akaani",

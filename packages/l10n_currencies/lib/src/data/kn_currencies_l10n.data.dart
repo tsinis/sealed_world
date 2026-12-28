@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Kannada language
 /// locale.
-class KnCurrenciesL10N extends IsoLocaleMapper<String> {
+class KnCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `kn` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "ಸಂಯುಕ್ತ ಅರಬ್‌ ಎಮಿರೇಟ್‌‌ಗಳ ದಿರಾಮ್‌‌",

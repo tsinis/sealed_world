@@ -1,42 +1,30 @@
 /// Provides {{item}} names translations for different locales.
 ///
-/// **Important**: This mapper is designed for single-use only. Bundled
-/// locales are instantiated per [localize] call and never stored in the
-/// mapper. Once [localize] returns names, the mapper drops its references to
-/// the translations injected via `other` and cannot be reused. Calling
-/// [localize] again on the same instance throws an assertion error in debug
-/// builds, in release builds it no longer finds the injected translations.
-/// Create a new instance if you need to localize again.
+/// Bundled locales are instantiated per [localize] call and never stored in the
+/// mapper, so an instance can be reused, and only retains the translations
+/// injected via `other`. [localize] builds its result on every call, so cache
+/// the result if you need the same names repeatedly.
 // ignore: prefer-match-file-name, it's main library file.
-class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
+class {{mapper}}({Map<String, IsoLocaleMapper<String>>? other})
+    extends IsoLocaleMapper<IsoLocaleMapper<String>> {
   /// Provides names translations for {{count}} locales, with the option to
   /// add more translations via the [other] parameter.
   ///
   /// The [other] map is keyed by locale (`"en"`, `"de_CH"`). An entry with
   /// the key of a bundled locale replaces that locale entirely, so to extend
   /// a bundled locale, start from its data class.
-  new({Map<String, IsoLocaleMapper<String>>? other})
-    : _customLocales = other?.keys.toSet(),
-      // A copy: consuming the mapper clears its map, `other` stays intact.
-      super(other: {...?other});
+  // A copy, so that later changes of `other` never reach a reused mapper.
+  this : super(other: {...?other});
 
   /// The symbol used to identify the alternative/full name of the ISO object.
   static const symbol = "+";
 
   /// Returns all available locale keys (both lazy and already instantiated).
-  ///
-  /// Built on first read rather than in the constructor: a mapper is single-use
-  /// and most callers never read this, so materializing the full locale set
-  /// eagerly would add cost to every [localize] call.
   @override
-  // ignore: avoid-late-keyword, deferring this set is the point of the field.
-  late final availableLocales = {..._factories.keys, ...?_customLocales};
-
-  /// Locale keys supplied via the `other` constructor parameter, kept apart
-  /// from [map] so that [availableLocales] stays correct after consumption.
-  final Set<String>? _customLocales;
-
-  bool _isConsumed = false;
+  Set<String> get availableLocales => {
+    ..._factories.keys,
+    ...translations.keys,
+  };
 
   /// Whether the bundled translations include alternative names (entries
   /// keyed `<CODE>+`), derived from the data files by the generator.
@@ -101,8 +89,11 @@ class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
   ///
   /// Without [mainLocale] and [fallbackLocale], only the translations injected
   /// via the `other` constructor parameter are used (all of their locales), so
-  /// the result is empty if there are none. A call that matches no locale
-  /// returns an empty map and does not consume the mapper.
+  /// the result is empty if there are none.
+  ///
+  /// The locales can be of any type whose `toString()` returns a locale
+  /// identifier (a [String], `Locale` of Flutter or `intl`), which is asserted
+  /// in debug builds, unless it is a key of `other`.
   ///
   /// Returns a [Map] containing the localized names for the provided ISO
   /// codes.
@@ -121,17 +112,19 @@ class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
     bool useLanguageFallback = true,
     String Function(LocaleKey isoLocale, String l10n)? formatter,
   }) {
-    assert(
-      !_isConsumed,
-      "A {{mapper}} was used after being consumed. "
-      "Once localize() returns names, the mapper drops the translations "
-      "injected via `other` and must not be reused. If you need to call "
-      "localize() again, create a new {{mapper}} instance.",
-    );
-
     if (isoCodes.isEmpty) return const {};
     final locale = mainLocale?.toString();
     final altLocale = fallbackLocale?.toString();
+    assert(
+      _isLocale(locale),
+      'mainLocale "$locale" is not a locale identifier, pass a value whose '
+      'toString() returns one (e.g. "en_US").',
+    );
+    assert(
+      _isLocale(altLocale),
+      'fallbackLocale "$altLocale" is not a locale identifier, pass a value '
+      'whose toString() returns one (e.g. "en_US").',
+    );
     assert(
       _reportStripped(locale, useLanguageFallback: useLanguageFallback) &&
           _reportStripped(altLocale, useLanguageFallback: useLanguageFallback),
@@ -154,14 +147,12 @@ class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
 
     final altNameSymbol = altSymbol ?? symbol;
     final results = _Results(isoCodes, formatter);
-    bool hasLocale = false;
     // Without locales, every locale injected via `other` is used. Bundled
-    // locales are instantiated here, never stored in [map].
-    for (final key in localeKeys ?? map.keys) {
-      final custom = map[key];
+    // locales are instantiated here, never stored in the mapper.
+    for (final key in localeKeys ?? translations.keys) {
+      final custom = this[key];
       final names = custom ?? _factories[key]?.call();
       if (names == null) continue;
-      hasLocale = true;
       results.addAll(
         names,
         locale: key,
@@ -169,16 +160,16 @@ class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
         altSymbol: custom == null && !_bundlesAltNames ? "" : altNameSymbol,
       );
     }
-    if (!hasLocale) return const {}; // Not consumed, can be retried.
-    _consume();
 
     return results.view;
   }
 
-  void _consume() {
-    map.clear();
-    _isConsumed = true;
-  }
+  /// Whether the [locale] can be looked up: it is not set, a key of the
+  /// injected translations, or looks like a locale identifier.
+  bool _isLocale(String? locale) =>
+      locale == null ||
+      this[locale] != null ||
+      LocaleFallback.isIdentifier(locale);
 
   /// Prints a warning the first time a requested [locale] finds none of its
   /// locales in this build because the `l10n-*` defines stripped them.
@@ -195,7 +186,7 @@ class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
         ? const <String>{}
         : LocaleFallback.chain(locale, useLanguageFallback: useLanguageFallback);
     final isFound = chain.any(
-      (key) => map.containsKey(key) || _factories.containsKey(key),
+      (key) => this[key] != null || _factories.containsKey(key),
     );
     final stripped = isFound
         ? null
@@ -219,14 +210,12 @@ class {{mapper}} extends IsoLocaleMapper<IsoLocaleMapper<String>> {
 /// Collects the names of one [{{mapper}}.localize] call.
 ///
 /// The names keep the lookup order. They are read straight from each locale,
-/// without the intermediate map of [IsoLocaleMapper.extract], since
-/// `localize` runs on every build.
-final class _Results {
-  new(this._isoCodes, this._formatter);
-
-  final Set<String> _isoCodes;
+/// without an intermediate map, since `localize` runs on every build.
+final class _Results(
+  final Set<String> _isoCodes,
   // ignore: prefer-correct-callback-field-name, to match L10N naming.
-  final String Function(LocaleKey isoLocale, String l10n)? _formatter;
+  final String Function(LocaleKey isoLocale, String l10n)? _formatter,
+) {
   final _names = <LocaleKey, String>{};
 
   /// An unmodifiable view of the names collected so far.
@@ -247,7 +236,7 @@ final class _Results {
   }
 
   void _add(IsoLocaleMapper<String> names, String isoCode, String locale) {
-    final l10n = names.map[isoCode];
+    final l10n = names[isoCode];
     if (l10n == null) return;
     final isoLocale = (isoCode: isoCode, locale: locale);
     _names[isoLocale] = _formatter?.call(isoLocale, l10n) ?? l10n;

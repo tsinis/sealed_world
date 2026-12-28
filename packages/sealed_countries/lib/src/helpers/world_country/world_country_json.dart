@@ -101,7 +101,7 @@ extension WorldCountryJson on WorldCountry {
           : null,
       latLng: LatLngExtension.fromMap(map["latLng"] as JsonMap),
       maps: MapsExtension.fromMap(map["maps"] as JsonMap),
-      namesNative: List<CountryName>.unmodifiable(
+      namesNative: List<CountryName>.unmodifiableOf(
         (map["namesNative"] as List).map(
           (n) => CountryNameExtension.fromMap(n as JsonMap),
         ),
@@ -109,7 +109,7 @@ extension WorldCountryJson on WorldCountry {
       population: map["population"] as int?,
       timezones: List<String>.unmodifiable(map["timezones"] as List),
       tld: List<String>.unmodifiable(map["tld"] as List),
-      demonyms: List<Demonyms>.unmodifiable(
+      demonyms: List<Demonyms>.unmodifiableOf(
         (map["demonyms"] as List).map(
           (i) => DemonymsExtension.fromMap(i as JsonMap),
         ),

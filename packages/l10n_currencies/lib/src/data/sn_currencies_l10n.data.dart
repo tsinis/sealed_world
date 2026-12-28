@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Shona language
 /// locale.
-class SnCurrenciesL10N extends IsoLocaleMapper<String> {
+class SnCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sn` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Diramu re United Arab Emirates",

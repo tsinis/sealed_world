@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 139 translation(s).
 /// Provides translations for the Igbo language
 /// locale.
-class IgCurrenciesL10N extends IsoLocaleMapper<String> {
+class IgCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ig` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Ego Dirham obodo United Arab Emirates",

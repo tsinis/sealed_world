@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Romanian language
 /// locale.
-class RoCurrenciesL10N extends IsoLocaleMapper<String> {
+class RoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ro` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham din Emiratele Arabe Unite",

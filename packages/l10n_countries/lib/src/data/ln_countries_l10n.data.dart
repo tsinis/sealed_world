@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 246 translation(s).
 /// Provides translations for the Lingala language
 /// locale.
-class LnCountriesL10N extends IsoLocaleMapper<String> {
+class LnCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ln` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

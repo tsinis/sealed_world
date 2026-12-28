@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Bambara language
 /// locale.
-class BmCurrenciesL10N extends IsoLocaleMapper<String> {
+class BmCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `bm` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Arabu mara kafoli Diram",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Malay language
 /// locale.
-class MsCurrenciesL10N extends IsoLocaleMapper<String> {
+class MsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ms` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Emiriah Arab Bersatu",

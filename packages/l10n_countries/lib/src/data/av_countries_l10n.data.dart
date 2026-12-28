@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 33 translation(s).
 /// Provides translations for the Avaric language
 /// locale.
-class AvCountriesL10N extends IsoLocaleMapper<String> {
+class AvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `av` locale.
-  new()
+  this
     : super(
         other: {
           "ALB": "Албания",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 45 translation(s).
 /// Provides translations for the Shona language
 /// locale.
-class SnLanguagesL10N extends IsoLocaleMapper<String> {
+class SnLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `sn` locale.
-  new()
+  this
     : super(
         other: {
           "AKA": "chiAkani",

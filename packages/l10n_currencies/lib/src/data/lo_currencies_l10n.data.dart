@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Lao language
 /// locale.
-class LoCurrenciesL10N extends IsoLocaleMapper<String> {
+class LoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `lo` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "ສະ​ຫະ​ລັດ​ອາ​ຣັບ​ອາ​ມິ​ເຣດ ເດີ​ແຮມ",

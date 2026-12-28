@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Khmer language
 /// locale.
-class KmCurrenciesL10N extends IsoLocaleMapper<String> {
+class KmCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `km` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "ឌៀរហាំ​អារ៉ាប់រួម",

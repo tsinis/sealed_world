@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 68 translation(s).
 /// Provides translations for the Kongo language
 /// locale.
-class KgCountriesL10N extends IsoLocaleMapper<String> {
+class KgCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `kg` locale.
-  new()
+  this
     : super(
         other: {
           "AGO": "Ngola",

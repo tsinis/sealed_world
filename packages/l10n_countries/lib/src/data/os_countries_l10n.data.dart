@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 180 translation(s).
 /// Provides translations for the Ossetian (Ossetic) language
 /// locale.
-class OsCountriesL10N extends IsoLocaleMapper<String> {
+class OsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `os` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Афгъанистан",

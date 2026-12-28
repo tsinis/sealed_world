@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Dutch language
 /// locale.
-class NlCountriesL10N extends IsoLocaleMapper<String> {
+class NlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `nl` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

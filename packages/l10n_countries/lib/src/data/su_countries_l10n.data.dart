@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 111 translation(s).
 /// Provides translations for the Sundanese language
 /// locale.
-class SuCountriesL10N extends IsoLocaleMapper<String> {
+class SuCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `su` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Apganistan",

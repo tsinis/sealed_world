@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 200 translation(s).
 /// Provides translations for the Luba-Katanga language
 /// locale.
-class LuCountriesL10N extends IsoLocaleMapper<String> {
+class LuCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `lu` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Afuganisita",

@@ -6,7 +6,7 @@ import "iso_string_extension_type.dart";
 extension UpperCaseIsoMapExtension<V extends IsoStandardized>
     on UpperCaseIsoMap<V> {
   /// Returns the unmodifiable list of ISO standardized codes in that map.
-  List<String> get codes => List.unmodifiable(keys);
+  List<String> get codes => List.unmodifiableOf(keys);
 
   /// Retrieves the value associated with the given ISO code.
   ///

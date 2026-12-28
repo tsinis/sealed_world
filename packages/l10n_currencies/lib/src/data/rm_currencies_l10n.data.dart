@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 170 translation(s).
 /// Provides translations for the Romansh language
 /// locale.
-class RmCurrenciesL10N extends IsoLocaleMapper<String> {
+class RmCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `rm` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham dals Emirats Arabs Unids",

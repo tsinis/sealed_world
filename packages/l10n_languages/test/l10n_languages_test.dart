@@ -20,7 +20,11 @@ void main() => group("$LanguagesLocaleMapper", () {
 
     test(
       "starts with empty map (lazy)",
-      () => expect(mapper.map.length, isZero, reason: "lazy instantiation"),
+      () => expect(
+        mapper.translations.length,
+        isZero,
+        reason: "lazy instantiation",
+      ),
     );
 
     test("allows adding custom translations", () {
@@ -28,9 +32,13 @@ void main() => group("$LanguagesLocaleMapper", () {
         other: {"custom": AfLanguagesL10N()},
       );
       expect(customMapper.availableLocales.length, 158, reason: "one more");
-      expect(customMapper.map["custom"], isNotNull, reason: "custom is eager");
       expect(
-        customMapper.map.entries.single.value,
+        customMapper.translations["custom"],
+        isNotNull,
+        reason: "custom is eager",
+      );
+      expect(
+        customMapper.translations.entries.single.value,
         isA<AfLanguagesL10N>(),
         reason: "only custom is materialized",
       );
@@ -38,13 +46,13 @@ void main() => group("$LanguagesLocaleMapper", () {
   });
 
   group("lazy instantiation", skip: hasDeFlag, () {
-    test("drops injected locales after use", () {
-      final other = {"custom": AfLanguagesL10N()};
-      final custom = LanguagesLocaleMapper(other: other);
-      expect(custom.map, hasLength(1), reason: "held until used");
+    test("keeps injected locales after use", () {
+      final custom = LanguagesLocaleMapper(
+        other: {"custom": AfLanguagesL10N()},
+      );
+      expect(custom.translations, hasLength(1));
       custom.localize(const {"ENG"}, mainLocale: "en");
-      expect(custom.map, isEmpty, reason: "dropped after use");
-      expect(other, hasLength(1), reason: "the caller's map stays intact");
+      expect(custom.translations.keys, ["custom"], reason: "no bundled ones");
     });
 
     test(
@@ -97,17 +105,15 @@ void main() => group("$LanguagesLocaleMapper", () {
 
     test("localizes a bundled locale without storing it", () {
       final result = mapper.localize(const {"ENG"}, mainLocale: "en");
-      expect(mapper.map, isEmpty);
+      expect(mapper.translations, isEmpty);
       expect(result, isNotEmpty);
     });
 
-    test("throws assertion error when reused after localize", () {
-      mapper.localize(const {"ENG"}, mainLocale: "en");
-      expect(
-        () => mapper.localize(const {"RUS"}, mainLocale: "en"),
-        throwsA(isA<AssertionError>()),
-        reason: "mapper cannot be reused after consumption",
-      );
+    test("can be reused", () {
+      final first = mapper.localize(const {"ENG"}, mainLocale: "en");
+      final second = mapper.localize(const {"ENG"}, mainLocale: "en");
+      expect(first, isNotEmpty);
+      expect(second, first);
     });
   });
 
@@ -199,7 +205,7 @@ void main() => group("$LanguagesLocaleMapper", () {
   });
 
   group("$IsoLocaleMapper functionality", skip: hasDeFlag, () {
-    test("returns full map when keys are null", () {
+    test("returns all injected translations", () {
       final customMapper = LanguagesLocaleMapper(
         other: {
           "mock": IsoLocaleMapper(
@@ -212,7 +218,7 @@ void main() => group("$LanguagesLocaleMapper", () {
         },
       );
 
-      final result = customMapper.map["mock"]?.extract(null);
+      final result = customMapper.translations["mock"]?.translations;
 
       expect(result?.length, 3);
       expect(result?["ENG"], "English");

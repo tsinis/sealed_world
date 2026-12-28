@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 138 translation(s).
 /// Provides translations for the Javanese language
 /// locale.
-class JvCurrenciesL10N extends IsoLocaleMapper<String> {
+class JvCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `jv` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham Uni Emirat Arab",

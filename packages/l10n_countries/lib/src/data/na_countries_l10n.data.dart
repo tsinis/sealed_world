@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 113 translation(s).
 /// Provides translations for the Nauruan language
 /// locale.
-class NaCountriesL10N extends IsoLocaleMapper<String> {
+class NaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `na` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Apeganitan",

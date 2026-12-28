@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 224 translation(s).
 /// Provides translations for the Kirundi language
 /// locale.
-class RnCountriesL10N extends IsoLocaleMapper<String> {
+class RnCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `rn` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

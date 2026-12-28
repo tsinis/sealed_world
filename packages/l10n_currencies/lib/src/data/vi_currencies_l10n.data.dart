@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Vietnamese language
 /// locale.
-class ViCurrenciesL10N extends IsoLocaleMapper<String> {
+class ViCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `vi` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham UAE",

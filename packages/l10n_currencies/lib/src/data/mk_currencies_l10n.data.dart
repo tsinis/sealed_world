@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Macedonian language
 /// locale.
-class MkCurrenciesL10N extends IsoLocaleMapper<String> {
+class MkCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `mk` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Обединети Арапски Емирати Дирхам",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 24 translation(s).
 /// Provides translations for the Tahitian language
 /// locale.
-class TyCountriesL10N extends IsoLocaleMapper<String> {
+class TyCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ty` locale.
-  new()
+  this
     : super(
         other: {
           "ALB": "Arapania",

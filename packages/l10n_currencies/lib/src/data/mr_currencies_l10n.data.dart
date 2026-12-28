@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Marathi (Marāṭhī) language
 /// locale.
-class MrCurrenciesL10N extends IsoLocaleMapper<String> {
+class MrCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `mr` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "संयुक्त अरब अमीरात दिरहॅम",

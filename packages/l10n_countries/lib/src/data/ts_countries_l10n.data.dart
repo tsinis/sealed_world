@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 25 translation(s).
 /// Provides translations for the Tsonga language
 /// locale.
-class TsCountriesL10N extends IsoLocaleMapper<String> {
+class TsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ts` locale.
-  new()
+  this
     : super(
         other: {
           "ARG": "Arjentina",

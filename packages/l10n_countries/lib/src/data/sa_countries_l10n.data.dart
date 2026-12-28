@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 153 translation(s).
 /// Provides translations for the Sanskrit (Saṁskṛta) language
 /// locale.
-class SaCountriesL10N extends IsoLocaleMapper<String> {
+class SaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `sa` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "अफगानस्थान",

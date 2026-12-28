@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 130 translation(s).
 /// Provides translations for the Chinese language
 /// and Han (Traditional variant) script locale.
-class ZhHantLanguagesL10N extends IsoLocaleMapper<String> {
+class ZhHantLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `zh_Hant` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "阿布哈茲文",

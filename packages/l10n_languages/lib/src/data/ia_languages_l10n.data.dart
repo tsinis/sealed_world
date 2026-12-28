@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 174 translation(s).
 /// Provides translations for the Interlingua language
 /// locale.
-class IaLanguagesL10N extends IsoLocaleMapper<String> {
+class IaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ia` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

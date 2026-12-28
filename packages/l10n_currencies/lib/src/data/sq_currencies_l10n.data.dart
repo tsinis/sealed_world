@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Albanian language
 /// locale.
-class SqCurrenciesL10N extends IsoLocaleMapper<String> {
+class SqCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sq` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirhami i Emirateve të Bashkuara Arabe",

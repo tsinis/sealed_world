@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the (Eastern) Punjabi language
 /// locale.
-class PaLanguagesL10N extends IsoLocaleMapper<String> {
+class PaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `pa` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "ਅਫ਼ਾਰ",

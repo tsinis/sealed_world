@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Kazakh language
 /// locale.
-class KkLanguagesL10N extends IsoLocaleMapper<String> {
+class KkLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `kk` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Афар тілі",

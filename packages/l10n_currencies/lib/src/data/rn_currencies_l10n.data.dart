@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 49 translation(s).
 /// Provides translations for the Kirundi language
 /// locale.
-class RnCurrenciesL10N extends IsoLocaleMapper<String> {
+class RnCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `rn` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Idiramu ryo muri Leta Zunze Ubumwe z’Abarabu",

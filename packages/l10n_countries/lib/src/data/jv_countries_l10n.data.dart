@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Javanese language
 /// locale.
-class JvCountriesL10N extends IsoLocaleMapper<String> {
+class JvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `jv` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

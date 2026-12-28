@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Sinhalese (Sinhala) language
 /// locale.
-class SiLanguagesL10N extends IsoLocaleMapper<String> {
+class SiLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `si` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "අෆාර්",

@@ -26,6 +26,14 @@ void main() => group("TranslatedExtension", () {
       final name = portuguese.commonNameFor(const BasicLocale(LangKal()));
       expect(name, isEmpty);
     });
+
+    test("uses the fallback locale for a language without a short code", () {
+      final name = portuguese.commonNameFor(
+        const BasicLocale(LangCustom(code: "HAW")),
+        fallbackLocale: const BasicLocale(LangRus()),
+      );
+      expect(name, "Португальский");
+    });
   });
 
   group("maybeCommonNameFor", () {

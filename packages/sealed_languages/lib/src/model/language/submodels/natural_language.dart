@@ -265,8 +265,8 @@ sealed class NaturalLanguage extends Language
   /// }
   /// ```
   ///
-  /// Returning a new mapper each time keeps the underlying `IsoLocaleMapper`
-  /// mutable for registration without leaking mutations between lookups.
+  /// The mappers of the `l10n_*` packages can be reused, so the callback may
+  /// return the `localize` method of the same instance every time.
   /// {@endtemplate}
   /// {@endtemplate}
   const new _({

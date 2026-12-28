@@ -40,6 +40,7 @@ federace
 ffaabbcc
 français
 française
+Freepik
 gleon
 GLES
 inglés

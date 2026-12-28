@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Kyrgyz language
 /// locale.
-class KyCurrenciesL10N extends IsoLocaleMapper<String> {
+class KyCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ky` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Бириккен Араб Эмираттарынын дирхамы",

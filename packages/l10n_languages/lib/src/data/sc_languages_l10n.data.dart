@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 172 translation(s).
 /// Provides translations for the Sardinian language
 /// locale.
-class ScLanguagesL10N extends IsoLocaleMapper<String> {
+class ScLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `sc` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Abcasu",

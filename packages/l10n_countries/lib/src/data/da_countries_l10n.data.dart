@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Danish language
 /// locale.
-class DaCountriesL10N extends IsoLocaleMapper<String> {
+class DaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `da` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

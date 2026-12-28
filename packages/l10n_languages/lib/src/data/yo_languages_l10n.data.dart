@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 170 translation(s).
 /// Provides translations for the Yoruba language
 /// locale.
-class YoLanguagesL10N extends IsoLocaleMapper<String> {
+class YoLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `yo` locale.
-  new()
+  this
     : super(
         other: {
           "ABK": "Èdè Abasia",

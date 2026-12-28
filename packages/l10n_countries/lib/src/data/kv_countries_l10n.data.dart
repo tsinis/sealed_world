@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 103 translation(s).
 /// Provides translations for the Komi language
 /// locale.
-class KvCountriesL10N extends IsoLocaleMapper<String> {
+class KvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `kv` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Афганистан",

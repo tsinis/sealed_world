@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 149 translation(s).
 /// Provides translations for the Hausa language
 /// locale.
-class HaCurrenciesL10N extends IsoLocaleMapper<String> {
+class HaCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ha` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Kuɗin Haɗaɗɗiyar Daular Larabawa",

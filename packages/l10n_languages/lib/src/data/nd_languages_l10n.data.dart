@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 45 translation(s).
 /// Provides translations for the Northern Ndebele language
 /// locale.
-class NdLanguagesL10N extends IsoLocaleMapper<String> {
+class NdLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `nd` locale.
-  new()
+  this
     : super(
         other: {
           "AKA": "isi-Akhani",

@@ -1,0 +1,17 @@
+import "package:l10n_countries/l10n_countries.dart";
+
+class CustomCountries extends IsoLocaleMapper<String> {
+  int get count => translations.length;
+}
+
+void main() {
+  final names = IsoLocaleMapper(other: {"AAA": "Name"});
+  final mapper = CountriesLocaleMapper(other: {"zz": names});
+
+  print(names.translations["AAA"]);
+  print(mapper.translations.keys);
+  print(mapper.translations["zz"]?.translations);
+  print(DeCountriesL10N().translations.length);
+  print({...BsCyrlCountriesL10N().translations});
+  print(CustomCountries().count);
+}

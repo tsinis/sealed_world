@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 188 translation(s).
 /// Provides translations for the Zhuang (Chuang) language
 /// locale.
-class ZaCountriesL10N extends IsoLocaleMapper<String> {
+class ZaCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `za` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Ahlujbah",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Turkish language
 /// locale.
-class TrCountriesL10N extends IsoLocaleMapper<String> {
+class TrCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `tr` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

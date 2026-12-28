@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Belarusian language
 /// locale.
-class BeCurrenciesL10N extends IsoLocaleMapper<String> {
+class BeCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `be` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Дырхем ААЭ",

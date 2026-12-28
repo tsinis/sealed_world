@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 8 translation(s).
 /// Provides translations for the Swahili language
 /// and `CD` country/region code locale.
-class SwCdCurrenciesL10N extends IsoLocaleMapper<String> {
+class SwCdCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sw_CD` locale.
-  new()
+  this
     : super(
         other: {
           "CNY": "Yuan Renminbi ya China",

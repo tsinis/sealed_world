@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Bulgarian language
 /// locale.
-class BgCurrenciesL10N extends IsoLocaleMapper<String> {
+class BgCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `bg` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Дирхам на Обединените арабски емирства",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 155 translation(s).
 /// Provides translations for the Manx language
 /// locale.
-class GvCountriesL10N extends IsoLocaleMapper<String> {
+class GvCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `gv` locale.
-  new()
+  this
     : super(
         other: {
           "AFG": "Yn Afghanistaan",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Malagasy language
 /// locale.
-class MgCurrenciesL10N extends IsoLocaleMapper<String> {
+class MgCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `mg` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham",

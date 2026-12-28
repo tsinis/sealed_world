@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Serbian language
 /// and Latin script locale.
-class SrLatnCurrenciesL10N extends IsoLocaleMapper<String> {
+class SrLatnCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `sr_Latn` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "UAE dirham",

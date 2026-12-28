@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Burmese language
 /// locale.
-class MyCountriesL10N extends IsoLocaleMapper<String> {
+class MyCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `my` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "အာရူးဗား",

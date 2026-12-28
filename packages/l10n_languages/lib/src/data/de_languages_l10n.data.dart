@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the German language
 /// locale.
-class DeLanguagesL10N extends IsoLocaleMapper<String> {
+class DeLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `de` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

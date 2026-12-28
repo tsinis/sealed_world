@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 10 translation(s).
 /// Provides translations for the Sanskrit (Saṁskṛta) language
 /// locale.
-class SaLanguagesL10N extends IsoLocaleMapper<String> {
+class SaLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `sa` locale.
-  new()
+  this
     : super(
         other: {
           "DEU": "जर्मनभाषा:",

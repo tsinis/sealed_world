@@ -5,9 +5,7 @@ on:
     branches: [main]
     types: [opened, reopened, synchronize, ready_for_review]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {} # Each job asks for its own ones.
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -29,6 +27,8 @@ jobs:
     name: ✍🏻 Auto-assign PR
     runs-on: ubuntu-slim
     timeout-minutes: 4
+    permissions:
+      pull-requests: write # Sets the assignee.
     if: github.event.pull_request.user.login != 'dependabot[bot]'
     steps:
       - name: ✍🏻 Assign pull request
@@ -47,6 +47,8 @@ jobs:
     name: 🧐 Auto-assign reviewers
     runs-on: ubuntu-slim
     timeout-minutes: 4
+    permissions:
+      pull-requests: write # Requests the review.
     if: github.event.pull_request.user.login != 'tsinis'
     steps:
       - name: 🧐 Assign PR Reviewers
@@ -65,6 +67,8 @@ jobs:
     name: 📰 Lint PR Title
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    permissions:
+      pull-requests: read
     steps:
       - name: 📰 Lint Pull Request Title
         uses: amannn/action-semantic-pull-request@v6.1.4
@@ -77,6 +81,8 @@ jobs:
     name: 🎟️ Auto-approve PR
     runs-on: ubuntu-latest
     timeout-minutes: 4
+    permissions:
+      pull-requests: write # Approves the PR.
     steps:
       - name: 🎟️ Approve Dependabot and owner
         uses: hmarr/auto-approve-action@v4.0.0
@@ -95,6 +101,9 @@ jobs:
     runs-on: ubuntu-slim
     needs: branch-name
     timeout-minutes: 4
+    permissions:
+      contents: read # Reads the labels config.
+      pull-requests: write # Adds the labels.
     steps:
       - name: 🏷️ Detect and add label(s)
         uses: TimonVS/pr-labeler-action@v5.0.0

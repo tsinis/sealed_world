@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 103 translation(s).
 /// Provides translations for the Yiddish language
 /// locale.
-class YiLanguagesL10N extends IsoLocaleMapper<String> {
+class YiLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `yi` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "אַפֿאַר",

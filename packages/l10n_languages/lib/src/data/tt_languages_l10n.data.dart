@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 117 translation(s).
 /// Provides translations for the Tatar language
 /// locale.
-class TtLanguagesL10N extends IsoLocaleMapper<String> {
+class TtLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `tt` locale.
-  new()
+  this
     : super(
         other: {
           "AFR": "Африкаанс",

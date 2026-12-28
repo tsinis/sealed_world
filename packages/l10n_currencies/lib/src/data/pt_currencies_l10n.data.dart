@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Portuguese language
 /// locale.
-class PtCurrenciesL10N extends IsoLocaleMapper<String> {
+class PtCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `pt` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirrã dos Emirados Árabes Unidos",

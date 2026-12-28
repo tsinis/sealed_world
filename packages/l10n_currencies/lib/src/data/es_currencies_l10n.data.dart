@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Spanish language
 /// locale.
-class EsCurrenciesL10N extends IsoLocaleMapper<String> {
+class EsCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `es` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dírham de los Emiratos Árabes Unidos",

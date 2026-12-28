@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Romanian language
 /// locale.
-class RoLanguagesL10N extends IsoLocaleMapper<String> {
+class RoLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ro` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

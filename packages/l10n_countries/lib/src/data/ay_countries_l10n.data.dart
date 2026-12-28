@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 52 translation(s).
 /// Provides translations for the Aymara language
 /// locale.
-class AyCountriesL10N extends IsoLocaleMapper<String> {
+class AyCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ay` locale.
-  new()
+  this
     : super(
         other: {
           "ALB": "Alwaña",

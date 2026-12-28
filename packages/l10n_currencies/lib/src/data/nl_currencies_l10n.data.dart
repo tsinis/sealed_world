@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 170 translation(s).
 /// Provides translations for the Dutch language
 /// locale.
-class NlCurrenciesL10N extends IsoLocaleMapper<String> {
+class NlCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `nl` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Verenigde Arabische Emiraten-dirham",

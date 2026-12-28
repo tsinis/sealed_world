@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Zulu language
 /// locale.
-class ZuCurrenciesL10N extends IsoLocaleMapper<String> {
+class ZuCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `zu` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "i-Dirham yase-United Arab Emirates",

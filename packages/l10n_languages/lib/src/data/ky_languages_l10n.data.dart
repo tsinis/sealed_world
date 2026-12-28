@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Kyrgyz language
 /// locale.
-class KyLanguagesL10N extends IsoLocaleMapper<String> {
+class KyLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `ky` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Афарча",

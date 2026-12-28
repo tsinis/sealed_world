@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 220 translation(s).
 /// Provides translations for the Kalaallisut (Greenlandic) language
 /// locale.
-class KlCountriesL10N extends IsoLocaleMapper<String> {
+class KlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `kl` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

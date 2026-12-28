@@ -74,6 +74,10 @@ jobs:
             exit 1
           fi
 
+      - name: 🩹 Test data-driven fixes
+        if: ${{ startsWith(inputs.package_name, 'l10n_') }}
+        run: dart fix test_fixes --compare-to-golden
+
       - name: 🕵️ Analyze code
         uses: ValentinVignal/action-dart-analyze@v2.2
         if: ${{ github.event_name == 'pull_request' }}

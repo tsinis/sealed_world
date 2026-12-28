@@ -1,4 +1,4 @@
-version: 2.3.0
+version: 3.0.0
 name: l10n_currencies
 description: Provides currency names translations (for 149 different locales).
 maintainer: Roman Cinis
@@ -21,7 +21,7 @@ screenshots:
     path: doc/example.webp
 
 environment:
-  sdk: ^3.13.0
+  sdk: ^3.14.0
 
 dev_dependencies:
   skills_lint: any # Constrained in the workspace pubspec.yaml

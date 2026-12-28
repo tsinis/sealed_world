@@ -1,0 +1,17 @@
+import "package:l10n_currencies/l10n_currencies.dart";
+
+class CustomCurrencies extends IsoLocaleMapper<String> {
+  int get count => translations.length;
+}
+
+void main() {
+  final names = IsoLocaleMapper(other: {"AAA": "Name"});
+  final mapper = CurrenciesLocaleMapper(other: {"zz": names});
+
+  print(names.translations["AAA"]);
+  print(mapper.translations.keys);
+  print(mapper.translations["zz"]?.translations);
+  print(DeCurrenciesL10N().translations.length);
+  print({...BsCyrlCurrenciesL10N().translations});
+  print(CustomCurrencies().count);
+}

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Norwegian Bokmål language
 /// locale.
-class NbLanguagesL10N extends IsoLocaleMapper<String> {
+class NbLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `nb` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

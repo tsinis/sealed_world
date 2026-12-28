@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Romansh language
 /// locale.
-class RmLanguagesL10N extends IsoLocaleMapper<String> {
+class RmLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `rm` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Afar",

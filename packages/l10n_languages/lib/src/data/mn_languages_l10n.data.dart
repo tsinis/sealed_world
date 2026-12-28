@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 184 translation(s).
 /// Provides translations for the Mongolian language
 /// locale.
-class MnLanguagesL10N extends IsoLocaleMapper<String> {
+class MnLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `mn` locale.
-  new()
+  this
     : super(
         other: {
           "AAR": "Афар",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Galician language
 /// locale.
-class GlCountriesL10N extends IsoLocaleMapper<String> {
+class GlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `gl` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

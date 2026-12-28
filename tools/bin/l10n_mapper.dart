@@ -10,7 +10,8 @@ import "package:path/path.dart" show dirname;
 /// copies the shared mapper sources into them, and generates their shared
 /// tests (`test/locale_resolution_test.dart`,
 /// `test/mapper_optimization_test.dart` and
-/// `integration_test/tree_shaking_test.dart`).
+/// `integration_test/tree_shaking_test.dart`), and their data-driven fixes
+/// (`lib/fix_data.yaml`) with the golden files in `test_fixes`.
 ///
 /// Run it without arguments for all l10n_* packages, or with package names:
 /// `dart run :l10n_mapper currencies` (or `l10n_currencies`) in `tools/`.
@@ -32,7 +33,10 @@ void main(List<String> args) {
 
   for (final package in selected.isEmpty ? L10nPackage.values : selected) {
     final written = L10nMapperGenerator(package, root: root).run();
-    final format = Process.runSync("dart", ["format", ...written]);
+    final format = Process.runSync("dart", [
+      "format",
+      ...written.where((path) => path.endsWith(".dart")),
+    ]);
     if (format.exitCode != 0) {
       print(format.stderr);
       exit(format.exitCode);

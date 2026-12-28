@@ -138,7 +138,7 @@ abstract class BasicLocalizationDelegate<
       if (maybeCommonName != null) results[iso] = maybeCommonName;
     }
 
-    return Map.unmodifiable(results);
+    return Map.unmodifiableOf(results);
   }
 
   /// Creates a list of translated names for the given ISO items.
@@ -162,7 +162,7 @@ abstract class BasicLocalizationDelegate<
   }) {
     final map = _rawLocaleMap(items, options);
 
-    return List<T>.unmodifiable(
+    return List<T>.unmodifiableOf(
       map.entries.map((e) => _maybeToTranslatedName(map, e, options)).nonNulls,
     );
   }

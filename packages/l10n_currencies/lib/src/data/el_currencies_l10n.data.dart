@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 166 translation(s).
 /// Provides translations for the Greek (modern) language
 /// locale.
-class ElCurrenciesL10N extends IsoLocaleMapper<String> {
+class ElCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `el` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Ντιράμ Ηνωμένων Αραβικών Εμιράτων",

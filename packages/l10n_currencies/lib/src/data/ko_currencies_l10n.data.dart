@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Korean language
 /// locale.
-class KoCurrenciesL10N extends IsoLocaleMapper<String> {
+class KoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `ko` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "아랍에미리트 디르함",

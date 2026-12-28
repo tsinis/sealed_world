@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Hindi language
 /// locale.
-class HiCurrenciesL10N extends IsoLocaleMapper<String> {
+class HiCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `hi` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "संयुक्त अरब अमीरात दिरहाम",

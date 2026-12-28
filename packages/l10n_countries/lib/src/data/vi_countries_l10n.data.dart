@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Vietnamese language
 /// locale.
-class ViCountriesL10N extends IsoLocaleMapper<String> {
+class ViCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `vi` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Kashmiri language
 /// locale.
-class KsCountriesL10N extends IsoLocaleMapper<String> {
+class KsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `ks` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "اَروٗبا",

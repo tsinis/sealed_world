@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 170 translation(s).
 /// Provides translations for the Hungarian language
 /// locale.
-class HuCurrenciesL10N extends IsoLocaleMapper<String> {
+class HuCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `hu` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "EAE-dirham",

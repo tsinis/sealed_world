@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 45 translation(s).
 /// Provides translations for the Kirundi language
 /// locale.
-class RnLanguagesL10N extends IsoLocaleMapper<String> {
+class RnLanguagesL10N() extends IsoLocaleMapper<String> {
   /// Provides language translations for the `rn` locale.
-  new()
+  this
     : super(
         other: {
           "AKA": "Igikani",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Czech language
 /// locale.
-class CsCountriesL10N extends IsoLocaleMapper<String> {
+class CsCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `cs` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

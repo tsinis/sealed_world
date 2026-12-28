@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the French language
 /// locale.
-class FrCurrenciesL10N extends IsoLocaleMapper<String> {
+class FrCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `fr` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham des Émirats arabes unis",

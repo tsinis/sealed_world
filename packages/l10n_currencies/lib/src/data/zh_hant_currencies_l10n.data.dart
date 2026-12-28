@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 158 translation(s).
 /// Provides translations for the Chinese language
 /// and Han (Traditional variant) script locale.
-class ZhHantCurrenciesL10N extends IsoLocaleMapper<String> {
+class ZhHantCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `zh_Hant` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "阿拉伯聯合大公國迪爾汗",

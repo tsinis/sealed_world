@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 51 translation(s).
 /// Provides translations for the Northern Ndebele language
 /// locale.
-class NdCurrenciesL10N extends IsoLocaleMapper<String> {
+class NdCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `nd` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dola laseArab",

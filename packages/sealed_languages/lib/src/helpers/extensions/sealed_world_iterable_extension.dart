@@ -16,7 +16,7 @@ extension SealedWorldIterableExtension<T extends Object> on Iterable<T?> {
   /// created with `fromCode` factory constructor.
   List<R> fromIsoList<R>(R Function(String code) mapper) =>
       // ignore: avoid-nullable-tostring, it's expected to be non-null.
-      List<R>.unmodifiable(map((code) => mapper(code.toString())));
+      List<R>.unmodifiableOf(map((code) => mapper(code.toString())));
 
   /// Returns a [String] representation of the list containing only the unique
   /// instances of the non-null objects.
@@ -57,7 +57,8 @@ extension SealedWorldIterableIsoExtension<T extends IsoStandardized>
     on Iterable<T> {
   /// Returns list of ISO codes from the collection
   /// of [IsoStandardized] objects.
-  List<String> toIsoList() => List<String>.unmodifiable(map((iso) => iso.code));
+  List<String> toIsoList() =>
+      List<String>.unmodifiableOf(map((iso) => iso.code));
 
   /// The first [IsoStandardized] element satisfying [test], or throws a
   /// [StateError] if no matching element is found.
@@ -124,7 +125,7 @@ extension SealedWorldNullableIterableIsoExtension<T extends IsoStandardized>
       if (iso != null) result.add(iso);
     }
 
-    return List<T>.unmodifiable(result);
+    return List<T>.unmodifiableOf(result);
   }
 
   /// Returns a list of [Enum] values from the provided [values] that
@@ -159,7 +160,7 @@ extension SealedWorldNullableIterableIsoExtension<T extends IsoStandardized>
       if (_firstIsoWhereEnum(value) != null) result.add(value);
     }
 
-    return List<E>.unmodifiable(result);
+    return List<E>.unmodifiableOf(result);
   }
 
   T? _firstIsoWhereEnum<E extends Enum>(E enumValue) {

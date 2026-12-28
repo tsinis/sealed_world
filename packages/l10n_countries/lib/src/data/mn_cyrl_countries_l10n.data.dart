@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 66 translation(s).
 /// Provides translations for the Mongolian language
 /// and Cyrillic script locale.
-class MnCyrlCountriesL10N extends IsoLocaleMapper<String> {
+class MnCyrlCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `mn_Cyrl` locale.
-  new()
+  this
     : super(
         other: {
           "AIA": "Ангила",

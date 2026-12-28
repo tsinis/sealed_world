@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Occitan language
 /// locale.
-class OcCountriesL10N extends IsoLocaleMapper<String> {
+class OcCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `oc` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",

@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 161 translation(s).
 /// Provides translations for the Telugu language
 /// locale.
-class TeCurrenciesL10N extends IsoLocaleMapper<String> {
+class TeCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `te` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "యునైటెడ్ ఆరబ్ ఎమిరేట్స్ దిరామ్",

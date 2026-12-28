@@ -16,9 +16,11 @@ skills_lint:
       severity: error
       max-length: 500 # Not 1024: agents keep every description in their context.
     disallowed-field: error # Only fields from the Agent Skills specification.
+    frontmatter-inline-comment: error # ` #` cuts off an unquoted value.
     invalid-skill-name: error
     path-does-not-exist: error
     prevent-skills-sh-publishing: disabled # Requires `metadata: internal: true`.
     pub-archive-includes-skill: error # `dart pub publish` must ship the skill.
     published-skill-name: error # Naming convention required by `package:skills`.
+    skill-naming: disabled # The published-skill-name rule sets the prefix.
     valid-yaml-metadata: error

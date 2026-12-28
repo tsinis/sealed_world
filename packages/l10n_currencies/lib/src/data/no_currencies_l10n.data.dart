@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 171 translation(s).
 /// Provides translations for the Norwegian language
 /// locale.
-class NoCurrenciesL10N extends IsoLocaleMapper<String> {
+class NoCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `no` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Emiratarabiske dirham",

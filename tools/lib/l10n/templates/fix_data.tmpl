@@ -1,0 +1,9 @@
+# For details regarding the *Data driven fixes* feature used by `dart fix`, see
+# https://dart.dev/tools/pub/data-driven-fixes. The fixes are tested by the
+# golden files in `test_fixes`: `dart fix test_fixes --compare-to-golden`.
+#
+# A transform only matches the class that it names, not its subclasses, so every
+# public class of the package needs its own one.
+version: 1
+transforms:
+{{transforms}}

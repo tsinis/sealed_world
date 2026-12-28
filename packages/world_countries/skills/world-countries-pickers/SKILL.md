@@ -18,7 +18,7 @@ Guidelines and examples for displaying, searching, and selecting countries, phon
 Add the package to the Flutter project:
 
 ```console
-$ flutter pub add world_countries material_ui
+flutter pub add world_countries material_ui
 ```
 
 Then import the library:
@@ -38,6 +38,7 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
 ### Mandatory Localization Setup (`TypedLocaleDelegate`)
 
 - **Always register `TypedLocaleDelegate`**: Add `TypedLocaleDelegate` to `MaterialApp.localizationsDelegates`:
+
   ```dart
   MaterialApp(
     localizationsDelegates: const [
@@ -46,8 +47,11 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
     ],
   )
   ```
+
 - **Why it is required**: It resolves the ambient Flutter `Locale` into a `TypedLocale` and builds the pre-computed `IsoMaps` translation cache in memory. Pickers and search algorithms rely on `IsoMaps` for fast $O(1)$ title lookups and searching across translated names. Without it, pickers fall back to unlocalized names.
+
 - **Selective caching for low memory**: If an app only uses country pickers, save memory by avoiding unused language and currency caches:
+
   ```dart
   TypedLocaleDelegate.selectiveCache(
     isoCollections: IsoCollections.selective(
@@ -55,6 +59,7 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
     ),
   )
   ```
+
 - **Accessing active locale**: Use `context.maybeLocale` to read the active `TypedLocale` and its `maps` (`countryTranslations`, `countryFlags`, etc.).
 
 ### Primary Picker Widgets
@@ -68,21 +73,31 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
 ### Five Presentation Modes
 
 1. **Modal Bottom Sheet**:
+
    ```dart
    final country = await const CountryPicker().showInModalBottomSheet(context);
    ```
+
    Renders inside a responsive bottom sheet with configurable `heightFactor` (default `0.66`) and drag handle.
+
 2. **Dialog**:
+
    ```dart
    final country = await const CountryPicker().showInDialog(context);
    ```
+
    Renders inside an `AlertDialog` with full barrier and sizing controls.
+
 3. **Full-Screen Search Route**:
+
    ```dart
    final country = await const CountryPicker().showInSearch(context);
    ```
+
    Opens a dedicated `SearchDelegate` route with search animations and keyboard focus.
+
 4. **Material 3 `SearchAnchor` Integration**:
+
    ```dart
    SearchAnchor(
      builder: (_, controller) => IconButton(
@@ -92,7 +107,9 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
      suggestionsBuilder: const CountryPicker().searchSuggestions,
    )
    ```
+
    Directly pass `picker.searchSuggestions` to `SearchAnchor.suggestionsBuilder`.
+
 5. **Inline Embedded Widget**:
    Place `CountryPicker(...)` directly in the widget tree (e.g. in a settings layout or desktop side pane). A picker is a scrollable viewport, so an inline picker needs a bounded height: inside a `Column` wrap it in `Expanded` (or `Flexible`), and elsewhere give it a `SizedBox`/`ConstrainedBox`. Dropping one into an unbounded parent throws "Vertical viewport was given unbounded height" at runtime.
 
@@ -104,7 +121,9 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
 ### Custom Item Layout via `itemBuilder` and `copyWith`
 
 - **Never build a `ListTile` from scratch**: Recreating the tile breaks dense sizing, layout alignment, ripple feedback, and accessibility semantics.
+
 - **Always customize via `defaultTile?.copyWith(...)`**:
+
   ```dart
   CountryPicker(
     itemBuilder: (props, defaultTile) => defaultTile?.copyWith(
@@ -112,8 +131,11 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
     ),
   )
   ```
+
 - **The trailing slot is named `chosenIcon`**: `copyWith` has no `trailing` parameter — passing one is a compile error. Use `chosenIcon` to set the tile's trailing widget (`leading`, `title`, and `subtitle` keep their usual names).
+
 - **Dual flags for languages and currencies**: Use `LanguageFlag.fromFlagMap` or `CurrencyFlag.fromFlagMap` to show multi-country flags in language or currency pickers:
+
   ```dart
   LanguagePicker(
     itemBuilder: (props, defaultTile) => defaultTile?.copyWith(
@@ -125,6 +147,7 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
 ### App-Wide Theming (`PickersThemeData`)
 
 - **Ambient picker styling**: Configure padding, search bar appearance, clear button visibility, and separators globally by adding `PickersThemeData` to `ThemeData.extensions`:
+
   ```dart
   ThemeData(
     extensions: const [
@@ -135,7 +158,9 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
     ],
   )
   ```
+
 - **Ambient tile themes**: Use `CountryTileThemeData`, `CurrencyTileThemeData`, or `LanguageTileThemeData` to register global `itemBuilder` overrides across the entire app.
+
 - **Ambient flag styling**: Flags rendered inside picker tiles automatically inherit `FlagTheme` styling. You should wrap your app with `FlagTheme(data: DecoratedFlagData(...), child: ...)` to style all flags globally.
 
 ### Performance in Long Lists
@@ -147,17 +172,19 @@ The package re-exports `package:world_flags/world_flags.dart` and the entire `se
 ### Custom Search, Collation, and Formatting
 
 - **Default search matching**: A picker's query matches the items with a search term (localized, native, international or alternative name, code, etc.) that contains it (`startWithSearch: true` matches only the start), ignoring the case unless `caseSensitiveSearch: true`. Diacritics are not folded (`Cesko` doesn't match `Česko`) — for accent-insensitive search use `onSearchResultsBuilder` and fold both the query and the terms there. Folded variants added via `searchIn` only help partially, since the query itself is not folded (a query typed with only some of its diacritics matches neither the original nor the folded term).
+
 - **Diacritics and locale collation**: By default, translation sorting uses `String.compareTo`. For proper locale-sensitive collation (e.g. `ä`, `ö`, `ü`, `č`, `š`), configure `l10nSorter` in `TypedLocaleDelegate`.
+
 - **Custom text formatting**: Use `l10nFormatter` in `TypedLocaleDelegate` to apply custom transformations (such as uppercase names) across all translations.
+
 - **Custom search matching**: Provide `onSearchResultsBuilder` on any picker to implement fuzzy search or weighted matching. It receives the pre-built search map and returns a flat, ordered iterable — `Iterable<T> Function(String query, SearchMap<T> map)`, where `SearchMap<T>` is `Map<T, SearchData>`:
+
   ```dart
   CountryPicker(
     onSearchResultsBuilder: (query, map) =>
         map.keys.where((country) => country.code.startsWith(query)),
   )
   ```
-
----
 
 ## Examples
 

@@ -134,3 +134,6 @@ json/
 **/example/benchmarks/*.json
 **/example/android/.kotlin/sessions/**
 .proofread/*
+
+# LLM Related
+CLAUDE.local.md

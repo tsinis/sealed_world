@@ -17,7 +17,7 @@ Guidelines and examples for displaying and styling declaratively drawn, asset-fr
 Add the package to the Flutter project:
 
 ```console
-$ flutter pub add world_flags material_ui
+flutter pub add world_flags material_ui
 ```
 
 Then import the library:
@@ -53,6 +53,7 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
 ### Borders, Rounded Corners, and Shapes
 
 - **Built-in `decoration`**: Pass a `BoxDecoration` directly to flag widgets via the `decoration` parameter instead of wrapping in external `ClipRRect` or `Container` widgets:
+
   ```dart
   CountryFlag.simplified(
     const CountryDeu(),
@@ -63,6 +64,7 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
     ),
   )
   ```
+
 - **Circular flag badges**: Set `decoration: const BoxDecoration(shape: BoxShape.circle)` to produce circular flag avatars without manual clipping.
 
 ### Performance in Long Lists
@@ -74,6 +76,7 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
 ### App-Wide Flag Theming (`FlagTheme`)
 
 - **Ambient styling via `FlagTheme`**: Avoid duplicating decorations and sizes across individual widgets by wrapping your app or subtree in a `FlagTheme`:
+
   ```dart
   FlagTheme(
     data: DecoratedFlagData(
@@ -85,9 +88,8 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
     ),
   )
   ```
-- **Flag widgets inherit ambient properties**: When `height`, `width`, or `decoration` are omitted on `CountryFlag`, they fall back to the ambient `FlagTheme` in the widget tree.
 
----
+- **Flag widgets inherit ambient properties**: When `height`, `width`, or `decoration` are omitted on `CountryFlag`, they fall back to the ambient `FlagTheme` in the widget tree.
 
 ## Examples
 

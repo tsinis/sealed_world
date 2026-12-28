@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 69 translation(s).
 /// Provides translations for the (Old) Church Slavonic language
 /// locale.
-class CuCountriesL10N extends IsoLocaleMapper<String> {
+class CuCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `cu` locale.
-  new()
+  this
     : super(
         other: {
           "ALB": "Алванїꙗ",

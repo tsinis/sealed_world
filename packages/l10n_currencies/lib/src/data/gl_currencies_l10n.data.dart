@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 165 translation(s).
 /// Provides translations for the Galician language
 /// locale.
-class GlCurrenciesL10N extends IsoLocaleMapper<String> {
+class GlCurrenciesL10N() extends IsoLocaleMapper<String> {
   /// Provides currency translations for the `gl` locale.
-  new()
+  this
     : super(
         other: {
           "AED": "Dirham dos Emiratos Árabes Unidos",

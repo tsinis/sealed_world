@@ -3,9 +3,9 @@ import "../iso_locale_mapper.dart";
 /// Contains 250 translation(s).
 /// Provides translations for the Luxembourgish (Letzeburgesch) language
 /// locale.
-class LbCountriesL10N extends IsoLocaleMapper<String> {
+class LbCountriesL10N() extends IsoLocaleMapper<String> {
   /// Provides country translations for the `lb` locale.
-  new()
+  this
     : super(
         other: {
           "ABW": "Aruba",
