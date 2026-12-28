@@ -4,15 +4,15 @@ on:
   pull_request:
     branches: [main]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {} # Each job asks for its own ones.
 
 jobs:
   spell-check:
     name: 🔗🪄 Check Links & Spelling
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: 📚 Git checkout
         uses: actions/checkout@v7.0.1
