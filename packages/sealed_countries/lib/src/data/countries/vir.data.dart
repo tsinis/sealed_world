@@ -48,6 +48,7 @@ class CountryVir extends WorldCountry {
         fifa: "VIR",
         car: const Car(sign: "USA"),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
       );
   @override

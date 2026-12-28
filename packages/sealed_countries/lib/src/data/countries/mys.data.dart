@@ -48,7 +48,6 @@ class CountryMys extends WorldCountry {
         fifa: "MAS",
         car: const Car(sign: "MAL", isRightSide: false),
         timezones: const ["UTC+08:00"],
-        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

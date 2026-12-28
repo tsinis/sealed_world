@@ -64,6 +64,7 @@ class CountryBra extends WorldCountry {
         fifa: "BRA",
         car: const Car(sign: "BR"),
         timezones: const ["UTC-05:00", "UTC-04:00", "UTC-03:00", "UTC-02:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "#####-###",
           regExpPattern: r"^(\d{8})$",

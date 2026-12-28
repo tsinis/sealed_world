@@ -53,6 +53,7 @@ class CountryZaf extends WorldCountry {
         fifa: "RSA",
         car: const Car(sign: "ZA", isRightSide: false),
         timezones: const ["UTC+02:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

@@ -48,7 +48,6 @@ class CountryAre extends WorldCountry {
         fifa: "UAE",
         car: const Car(sign: "UAE"),
         timezones: const ["UTC+04:00"],
-        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAed()];

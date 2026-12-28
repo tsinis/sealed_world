@@ -53,6 +53,7 @@ class CountryBwa extends WorldCountry {
         fifa: "BOT",
         car: const Car(sign: "BW", isRightSide: false),
         timezones: const ["UTC+02:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatBwp()];

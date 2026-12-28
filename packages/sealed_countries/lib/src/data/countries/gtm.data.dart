@@ -48,6 +48,7 @@ class CountryGtm extends WorldCountry {
         fifa: "GUA",
         car: const Car(sign: "GCA"),
         timezones: const ["UTC-06:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

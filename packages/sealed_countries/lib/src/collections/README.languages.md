@@ -43,7 +43,7 @@
 | EUS | Basque | 🇪🇸 Spain | 🇫🇷 |
 | EWE | Ewe | 🇬🇭 Ghana | 🇹🇬 |
 | FAO | Faroese | 🇫🇴 Faroe Islands |  |
-| FAS | Persian (Farsi) | 🇮🇷 Iran |  |
+| FAS | Persian (Farsi) | 🇮🇷 Iran | 🇦🇫 |
 | FIJ | Fijian | 🇫🇯 Fiji |  |
 | FIN | Finnish | 🇫🇮 Finland |  |
 | FRA | French | 🇫🇷 France | 🇨🇩🇨🇦🇲🇬🇨🇲🇨🇮🇳🇪🇧🇫🇲🇱🇸🇳🇹🇩🇧🇮🇬🇳🇧🇯🇷🇼🇧🇪🇭🇹🇨🇭🇹🇬🇨🇬🇨🇫🇱🇧🇬🇦🇬🇶🇲🇺🇩🇯🇰🇲🇷🇪🇱🇺🇬🇵🇲🇶🇻🇺🇬🇫🇵🇫🇳🇨🇾🇹🇯🇪🇸🇨🇬🇬🇸🇽🇲🇨🇲🇫🇼🇫🇧🇱🇵🇲🇹🇫 |

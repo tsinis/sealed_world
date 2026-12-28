@@ -47,6 +47,7 @@ class CountryMlt extends WorldCountry {
         fifa: "MLT",
         car: const Car(sign: "M", isRightSide: false),
         timezones: const ["UTC+01:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "@@@ ###|@@@ ##",
           regExpPattern: r"^([A-Z]{3}\d{2}\d?)$",

@@ -52,6 +52,7 @@ class CountryNic extends WorldCountry {
         fifa: "NCA",
         car: const Car(sign: "NIC"),
         timezones: const ["UTC-06:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "###-###-#",
           regExpPattern: r"^(\d{7})$",

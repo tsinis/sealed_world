@@ -51,6 +51,7 @@ class CountryDma extends WorldCountry {
         fifa: "DMA",
         car: const Car(sign: "WD", isRightSide: false),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

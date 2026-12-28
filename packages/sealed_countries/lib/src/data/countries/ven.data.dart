@@ -53,6 +53,7 @@ class CountryVen extends WorldCountry {
         fifa: "VEN",
         car: const Car(sign: "YV"),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

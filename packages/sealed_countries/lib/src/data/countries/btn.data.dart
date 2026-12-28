@@ -49,6 +49,7 @@ class CountryBtn extends WorldCountry {
         fifa: "BHU",
         car: const Car(sign: "BHT", isRightSide: false),
         timezones: const ["UTC+06:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatBtn(), FiatInr()];

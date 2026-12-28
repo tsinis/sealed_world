@@ -53,6 +53,7 @@ class CountryMmr extends WorldCountry {
         fifa: "MYA",
         car: const Car(sign: "BUR"),
         timezones: const ["UTC+06:30"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

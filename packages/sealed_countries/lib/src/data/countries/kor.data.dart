@@ -54,6 +54,7 @@ class CountryKor extends WorldCountry {
         fifa: "KOR",
         car: const Car(sign: "ROK"),
         timezones: const ["UTC+09:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "SEOUL ###-###",
           regExpPattern: r"^(?:SEOUL)*(\d{6})$",

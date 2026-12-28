@@ -52,6 +52,7 @@ class CountryIsl extends WorldCountry {
         fifa: "ISL",
         car: const Car(sign: "IS"),
         timezones: const ["UTC+00:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "###",
           regExpPattern: r"^(\d{3})$",

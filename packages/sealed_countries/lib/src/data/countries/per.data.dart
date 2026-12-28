@@ -48,6 +48,7 @@ class CountryPer extends WorldCountry {
         fifa: "PER",
         car: const Car(sign: "PE"),
         timezones: const ["UTC-05:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

@@ -46,6 +46,7 @@ class CountryBhr extends WorldCountry {
         fifa: "BHR",
         car: const Car(sign: "BRN"),
         timezones: const ["UTC+03:00"],
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(
           format: "####|###",
           regExpPattern: r"^(\d{3}\d?)$",

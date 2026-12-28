@@ -47,7 +47,7 @@ class CountryOmn extends WorldCountry {
         fifa: "OMA",
         car: const Car(sign: "OM"),
         timezones: const ["UTC+04:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(
           format: "###",
           regExpPattern: r"^(\d{3})$",

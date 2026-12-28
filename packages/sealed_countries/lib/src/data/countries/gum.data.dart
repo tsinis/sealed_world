@@ -48,6 +48,7 @@ class CountryGum extends WorldCountry {
         fifa: "GUM",
         car: const Car(sign: "USA"),
         timezones: const ["UTC+10:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "969##",
           regExpPattern: r"^(969\d{2})$",

@@ -55,6 +55,7 @@ class CountryTha extends WorldCountry {
         fifa: "THA",
         car: const Car(sign: "T", isRightSide: false),
         timezones: const ["UTC+07:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

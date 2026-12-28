@@ -47,6 +47,7 @@ class CountryJam extends WorldCountry {
         fifa: "JAM",
         car: const Car(sign: "JA", isRightSide: false),
         timezones: const ["UTC-05:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatJmd()];

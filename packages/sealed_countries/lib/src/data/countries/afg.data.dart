@@ -48,6 +48,7 @@ class CountryAfg extends WorldCountry {
         fifa: "AFG",
         car: const Car(sign: "AFG"),
         timezones: const ["UTC+04:30"],
+        startOfWeek: Weekday.saturday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAfn()];
@@ -71,11 +72,16 @@ class CountryAfg extends WorldCountry {
       common: "افغانستان",
     ),
     CountryName(
+      language: LangFas(),
+      official: "امارت اسلامی افغانستان",
+      common: "افغانستان",
+    ),
+    CountryName(
       language: LangTuk(),
       official: "Owganystan Yslam Emirligi",
       common: "Owganystan",
     ),
   ];
   @override
-  List<NaturalLanguage> get languages => const [LangPus()];
+  List<NaturalLanguage> get languages => const [LangPus(), LangFas()];
 }

@@ -49,6 +49,7 @@ class CountryMhl extends WorldCountry {
         population: 42418,
         car: const Car(sign: "MH"),
         timezones: const ["UTC+12:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatUsd()];

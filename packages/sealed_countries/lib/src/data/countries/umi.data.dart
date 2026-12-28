@@ -47,6 +47,7 @@ class CountryUmi extends WorldCountry {
         population: 300,
         car: const Car(),
         timezones: const ["UTC-11:00", "UTC-10:00", "UTC+12:00"],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
       );
   @override

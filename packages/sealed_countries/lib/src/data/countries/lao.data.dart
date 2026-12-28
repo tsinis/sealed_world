@@ -54,6 +54,7 @@ class CountryLao extends WorldCountry {
         fifa: "LAO",
         car: const Car(sign: "LAO"),
         timezones: const ["UTC+07:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

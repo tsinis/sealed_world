@@ -52,6 +52,7 @@ class CountryCol extends WorldCountry {
         fifa: "COL",
         car: const Car(sign: "CO"),
         timezones: const ["UTC-05:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatCop()];

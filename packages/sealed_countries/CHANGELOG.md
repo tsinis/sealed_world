@@ -1,3 +1,15 @@
+## 4.0.0
+
+FIX
+
+- `startOfWeek` of 65 countries follows the week data of Unicode CLDR 49 (listed by their ISO 3166-1 alpha-2 codes):
+  - `Weekday.sunday` instead of `Weekday.monday`: AG, AS, BR, BS, BT, BW, BZ, CO, DM, DO, ET, GT, GU, HK, HN, ID, IN, IS, JM, JP, KE, KH, KR, LA, MH, MM, MO, MT, MX, MZ, NI, PA, PE, PH, PK, PR, PT, PY, SG, SV, TH, TT, TW, UM, VE, VI, WS, ZA, ZW.
+  - `Weekday.saturday` instead of `Weekday.sunday`: DZ, EG, IQ, JO, KW, LY, OM, QA.
+  - `Weekday.saturday` instead of `Weekday.monday`: AF, BH, DJ, SD, SY.
+  - `Weekday.monday` instead of `Weekday.sunday`: AE, MY.
+  - `Weekday.friday` instead of `Weekday.sunday`: MV.
+- Afghanistan (`CountryAfg`) also has Persian (`LangFas`, its Dari variety is an official language) in `languages` and a Persian name in `namesNative`.
+
 ## 3.5.0
 
 > Last non-breaking release: deprecated members will be removed in the next version (December 2026).

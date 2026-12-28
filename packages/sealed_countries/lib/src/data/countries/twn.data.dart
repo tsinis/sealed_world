@@ -55,6 +55,7 @@ class CountryTwn extends WorldCountry {
         fifa: "TPE",
         car: const Car(sign: "RC"),
         timezones: const ["UTC+08:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

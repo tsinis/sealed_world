@@ -48,7 +48,7 @@ class CountryIrq extends WorldCountry {
         fifa: "IRQ",
         car: const Car(sign: "IRQ"),
         timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

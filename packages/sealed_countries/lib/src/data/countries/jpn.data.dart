@@ -47,6 +47,7 @@ class CountryJpn extends WorldCountry {
         fifa: "JPN",
         car: const Car(sign: "J", isRightSide: false),
         timezones: const ["UTC+09:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "###-####",
           regExpPattern: r"^(\d{7})$",

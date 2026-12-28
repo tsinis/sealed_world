@@ -48,7 +48,7 @@ class CountryEgy extends WorldCountry {
         fifa: "EGY",
         car: const Car(sign: "ET"),
         timezones: const ["UTC+02:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

@@ -57,6 +57,7 @@ class CountryMac extends WorldCountry {
         fifa: "MAC",
         car: const Car(sign: "MO", isRightSide: false),
         timezones: const ["UTC+08:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatMop()];

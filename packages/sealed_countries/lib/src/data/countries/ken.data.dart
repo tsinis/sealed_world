@@ -48,6 +48,7 @@ class CountryKen extends WorldCountry {
         fifa: "KEN",
         car: const Car(sign: "EAK", isRightSide: false),
         timezones: const ["UTC+03:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

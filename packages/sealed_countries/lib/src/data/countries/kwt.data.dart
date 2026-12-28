@@ -47,7 +47,7 @@ class CountryKwt extends WorldCountry {
         fifa: "KUW",
         car: const Car(sign: "KWT"),
         timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

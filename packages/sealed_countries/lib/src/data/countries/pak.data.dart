@@ -53,6 +53,7 @@ class CountryPak extends WorldCountry {
         fifa: "PAK",
         car: const Car(sign: "PK", isRightSide: false),
         timezones: const ["UTC+05:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

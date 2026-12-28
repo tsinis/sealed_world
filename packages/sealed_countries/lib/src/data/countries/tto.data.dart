@@ -47,6 +47,7 @@ class CountryTto extends WorldCountry {
         fifa: "TRI",
         car: const Car(sign: "TT", isRightSide: false),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatTtd()];

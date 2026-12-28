@@ -46,6 +46,7 @@ class CountryAtg extends WorldCountry {
         fifa: "ATG",
         car: const Car(sign: "AG", isRightSide: false),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

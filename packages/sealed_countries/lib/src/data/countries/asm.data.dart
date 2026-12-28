@@ -53,6 +53,7 @@ class CountryAsm extends WorldCountry {
         fifa: "ASA",
         car: const Car(sign: "USA"),
         timezones: const ["UTC-11:00"],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
       );
   @override

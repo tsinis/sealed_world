@@ -56,6 +56,7 @@ class CountryDji extends WorldCountry {
         fifa: "DJI",
         car: const Car(sign: "DJI"),
         timezones: const ["UTC+03:00"],
+        startOfWeek: Weekday.saturday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatDjf()];

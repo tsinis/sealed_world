@@ -48,7 +48,7 @@ class CountryDza extends WorldCountry {
         fifa: "ALG",
         car: const Car(sign: "DZ"),
         timezones: const ["UTC+01:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

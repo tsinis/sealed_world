@@ -54,6 +54,7 @@ class CountryEth extends WorldCountry {
         fifa: "ETH",
         car: const Car(sign: "ETH"),
         timezones: const ["UTC+03:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

@@ -52,7 +52,7 @@ class CountryMdv extends WorldCountry {
         fifa: "MDV",
         car: const Car(sign: "MV", isRightSide: false),
         timezones: const ["UTC+05:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.friday,
         postalCode: const PostalCode(),
       );
   @override

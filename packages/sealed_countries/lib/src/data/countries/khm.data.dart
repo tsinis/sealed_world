@@ -47,6 +47,7 @@ class CountryKhm extends WorldCountry {
         fifa: "CAM",
         car: const Car(sign: "K"),
         timezones: const ["UTC+07:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

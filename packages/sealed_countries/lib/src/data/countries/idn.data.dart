@@ -52,6 +52,7 @@ class CountryIdn extends WorldCountry {
         fifa: "IDN",
         car: const Car(sign: "RI", isRightSide: false),
         timezones: const ["UTC+07:00", "UTC+08:00", "UTC+09:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

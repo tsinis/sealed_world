@@ -47,7 +47,7 @@ class CountryLby extends WorldCountry {
         fifa: "LBY",
         car: const Car(sign: "LAR"),
         timezones: const ["UTC+01:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatLyd()];

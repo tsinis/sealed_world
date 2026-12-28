@@ -48,6 +48,7 @@ class CountryDom extends WorldCountry {
         fifa: "DOM",
         car: const Car(sign: "DOM"),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

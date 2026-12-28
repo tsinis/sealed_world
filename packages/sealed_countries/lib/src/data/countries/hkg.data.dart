@@ -51,6 +51,7 @@ class CountryHkg extends WorldCountry {
         fifa: "HKG",
         car: const Car(sign: "HK", isRightSide: false),
         timezones: const ["UTC+08:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatHkd()];

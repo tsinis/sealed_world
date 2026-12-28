@@ -53,6 +53,7 @@ class CountryMex extends WorldCountry {
         fifa: "MEX",
         car: const Car(sign: "MEX"),
         timezones: const ["UTC-08:00", "UTC-07:00", "UTC-06:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

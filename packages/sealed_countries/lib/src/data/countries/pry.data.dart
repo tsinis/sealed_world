@@ -54,6 +54,7 @@ class CountryPry extends WorldCountry {
         fifa: "PAR",
         car: const Car(sign: "PY"),
         timezones: const ["UTC-04:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

@@ -52,6 +52,7 @@ class CountryMoz extends WorldCountry {
         fifa: "MOZ",
         car: const Car(sign: "MOC", isRightSide: false),
         timezones: const ["UTC+02:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

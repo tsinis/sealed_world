@@ -52,6 +52,7 @@ class CountryHnd extends WorldCountry {
         fifa: "HON",
         car: const Car(sign: "HN"),
         timezones: const ["UTC-06:00"],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "@@####",
           regExpPattern: r"^([A-Z]{2}\d{4})$",

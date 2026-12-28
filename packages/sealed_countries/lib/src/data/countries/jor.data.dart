@@ -52,7 +52,7 @@ class CountryJor extends WorldCountry {
         fifa: "JOR",
         car: const Car(sign: "HKJ"),
         timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.sunday,
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

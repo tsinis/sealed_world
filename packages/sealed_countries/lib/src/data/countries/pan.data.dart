@@ -48,6 +48,7 @@ class CountryPan extends WorldCountry {
         fifa: "PAN",
         car: const Car(sign: "PA"),
         timezones: const ["UTC-05:00"],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatPab(), FiatUsd()];
