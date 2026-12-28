@@ -166,7 +166,7 @@ jobs:
         wait-all: true
 
       - name: 💯 Upload coverage
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ${{ env.relative_path }}/coverage/lcov.info
