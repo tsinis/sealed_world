@@ -13,7 +13,7 @@ dependencies:
   change_case: ^2.2.0
   collection: ^1.19.1
   path: ^1.9.1
-  pure_dart_ui: ^0.1.10
+  pure_dart_ui: ^1.1.0
   sealed_countries:
     path: ../packages/sealed_countries
   sealed_currencies: any

@@ -6,8 +6,7 @@ BREAKING CHANGES
 
 - `IsoLocaleMapper.map` was renamed to `translations` and is now an unmodifiable view, so changing it throws an `UnsupportedError`.
 - `IsoLocaleMapper.extract()` was removed, `localize()` no longer used it.
-- `localize()` asserts (in debug builds only) that `mainLocale` and `fallbackLocale` are locale identifiers or keys of `other`. An empty string or an object without a suitable `toString()` (`Instance of 'Locale'`) used to return an empty map silently.
-- The mapper no longer copies the map passed as `other`, so later changes of that map are visible to the mapper.
+- `localize()` asserts (in debug builds only) that `mainLocale` and `fallbackLocale` are locale identifiers or keys of `other`. An object without a suitable `toString()` (`Instance of 'Locale'`) used to find no names silently.
 
 **Migration:**
 

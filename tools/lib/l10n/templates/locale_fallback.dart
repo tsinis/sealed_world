@@ -37,22 +37,27 @@ abstract final class LocaleFallback {
     "zh_TW": "zh_Hant",
   };
 
-  static final _identifier = RegExp(r"^[\w-]+(?:[.@].*)?$");
+  static final _identifier = RegExp(r"^[\w-]+(?:[-_.@]|$)");
   static final _suffix = RegExp("[.@]");
   static final _separator = RegExp("[-_]+");
   static final _language = RegExp(r"^(?:[a-z]{2,3}|[a-z]{5,8})$");
   static final _script = RegExp(r"^[A-Za-z]{4}$");
   static final _region = RegExp(r"^(?:[A-Za-z]{2}|\d{3})$");
 
-  /// Whether the [locale] looks like a BCP 47, Unicode, POSIX or ICU locale
-  /// identifier (`zh-Hant-TW`, `en_US.UTF-8`, `en_US@currency=EUR`),
-  /// surrounding spaces aside. Its suffix (from the first `.` or `@`) can
-  /// contain anything, since [chain] drops it.
+  /// Whether the [locale] looks like a BCP 47, Unicode, POSIX, ICU or Java
+  /// locale identifier (`zh-Hant-TW`, `en_US.UTF-8`, `en_US@currency=EUR`,
+  /// `zh_TW_#Hant`), surrounding spaces aside. Only its first subtag is
+  /// checked, since [chain] drops the later ones it does not know.
+  ///
+  /// An empty [locale] is fine too: it is an unknown one, without any names.
   ///
   /// It does not check that such a locale exists. It is meant to catch objects
   /// without a suitable `toString()` (`Instance of 'Locale'`).
-  static bool isIdentifier(String locale) =>
-      _identifier.hasMatch(locale.trim());
+  static bool isIdentifier(String locale) {
+    final identifier = locale.trim();
+
+    return identifier.isEmpty || _identifier.hasMatch(identifier);
+  }
 
   /// Returns the locale keys to look up for [locale], most specific first.
   ///

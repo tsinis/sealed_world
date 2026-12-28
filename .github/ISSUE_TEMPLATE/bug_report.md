@@ -5,7 +5,7 @@ title: "fix: "
 labels: bug
 ---
 
-#### Affected Package(s)
+## Affected Package(s)
 
 <!-- Please check the package(s) where you found the bug -->
 
@@ -18,36 +18,36 @@ labels: bug
 - [ ] world_flags
 - [ ] world_countries
 
-#### Package(s) & Environment Versions
+## Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-#### Description
+## Description
 
 A clear and concise description of what the bug is.
 
-#### Steps To Reproduce
+## Steps To Reproduce
 
 1. Open '...'
 2. Add '....'
 3. Run '....'
 4. See error
 
-#### Expected Behavior
+## Expected Behavior
 
 A clear and concise description of what you expected to happen.
 
-#### Screenshots
+## Screenshots
 
 If applicable, add screenshots to help explain your problem.
 
-#### Additional Context
+## Additional Context
 
 Add any other context about the problem here.
 
-#### Requirements
+## Requirements
 
 - [ ] I have checked that this issue hasn't already been reported.
 - [ ] I have included all the required version information.

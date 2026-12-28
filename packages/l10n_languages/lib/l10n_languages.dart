@@ -341,22 +341,21 @@ export "src/iso_locale_mapper.dart";
 /// injected via `other`. [localize] builds its result on every call, so cache
 /// the result if you need the same names repeatedly.
 // ignore: prefer-match-file-name, it's main library file.
-class LanguagesLocaleMapper({super.other})
+class LanguagesLocaleMapper({Map<String, IsoLocaleMapper<String>>? other})
     extends IsoLocaleMapper<IsoLocaleMapper<String>> {
   /// Provides names translations for 157 locales, with the option to
-  /// add more translations via the `other` parameter.
+  /// add more translations via the [other] parameter.
   ///
-  /// The `other` map is keyed by locale (`"en"`, `"de_CH"`). An entry with
+  /// The [other] map is keyed by locale (`"en"`, `"de_CH"`). An entry with
   /// the key of a bundled locale replaces that locale entirely, so to extend
   /// a bundled locale, start from its data class.
-  this;
+  // A copy, so that later changes of `other` never reach a reused mapper.
+  this : super(other: {...?other});
 
   /// The symbol used to identify the alternative/full name of the ISO object.
   static const symbol = "+";
 
   /// Returns all available locale keys (both lazy and already instantiated).
-  ///
-  /// Built on every read, so it always includes the current locales of `other`.
   @override
   Set<String> get availableLocales => {
     ..._factories.keys,

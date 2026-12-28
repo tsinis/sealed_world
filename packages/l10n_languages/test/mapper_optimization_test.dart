@@ -91,13 +91,12 @@ void main() {
         expect(custom.availableLocales, contains("custom"));
       });
 
-      test("follows later changes of the injected map", () {
+      test("ignores later changes of the injected map", () {
         final other = {"custom": AfLanguagesL10N()};
         final custom = LanguagesLocaleMapper(other: other);
-        expect(custom.availableLocales, isNot(contains("later")));
-
         other["later"] = AfLanguagesL10N();
-        expect(custom.availableLocales, contains("later"));
+
+        expect(custom.availableLocales, isNot(contains("later")));
       });
 
       test("stays the same after localize()", () {

@@ -48,6 +48,7 @@ void main() {
       "zh_Hant_TW": ["zh_Hant_TW", "zh_Hant", "zh"],
       "zh_MO": ["zh_MO", "zh_HK", "zh_Hant", "zh"],
       "zh_TW": ["zh_TW", "zh_Hant", "zh"],
+      "zh_TW_#Hant": ["zh_TW_#Hant", "zh_TW", "zh_Hant", "zh"],
     };
 
     for (final MapEntry(key: locale, value: expected) in chains.entries) {
@@ -268,17 +269,31 @@ void main() {
   group("$CountriesLocaleMapper locale assertion", () {
     const codes = {"AAA"};
     const identifiers = [
+      "",
+      " ",
       "C",
       "123_locale",
+      "_US",
       " en_US ",
       "ca_ES.UTF-8@valencia",
       "en-US-u-ca-gregory",
       "en_US@calendar=gregorian;currency=EUR",
       "en_US@timezone=America/Los_Angeles",
       "en_US@timezone=Etc/GMT+8",
+      "en-US,en;q=0.9",
+      "en_US:en",
+      "th_TH_TH_#u-nu-thai",
+      "zh_TW_#Hant",
     ];
     final throwsAssertion = throwsA(isA<AssertionError>());
-    final unsuitable = ["", " ", "Locale(en, US)", "en US", "日本語", Object()];
+    final unsuitable = [
+      "Locale(en, US)",
+      "_Locale(en, US)",
+      "{language: en}",
+      "en US",
+      "日本語",
+      Object(),
+    ];
 
     for (final locale in identifiers) {
       test('accepts "$locale"', () {
@@ -309,6 +324,16 @@ void main() {
         );
       });
     }
+
+    test("lets an empty main locale use the fallback one", () {
+      final result = _customMapper().localize(
+        codes,
+        mainLocale: "",
+        fallbackLocale: "zz",
+      );
+
+      expect(result.values, ["Language"]);
+    });
 
     test("accepts any key of the injected translations", () {
       final mapper = CountriesLocaleMapper(

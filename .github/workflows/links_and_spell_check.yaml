@@ -61,5 +61,4 @@ jobs:
             --enable ALL
             --disable MD013,MD063,MD072,MD082,MD093
             --exclude **/lib/src/collections/README.*.md
-            --config MD001.front-matter-title=false
-            --config per-file-ignores."**/{ATTRIBUTION,CHANGELOG,pull_request_template}.md"=["MD041"]
+            --config per-file-ignores."**/{CHANGELOG,pull_request_template}.md"=["MD041"]

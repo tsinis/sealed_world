@@ -624,10 +624,10 @@ packages:
     dependency: transitive
     description:
       name: pure_dart_ui
-      sha256: "0591dc1774a3f9e1d1ea2685a527d027707877717b47639127dd95b253594771"
+      sha256: ee31d773d56da53ccc81fd548fc55f79e81d9218eaed6d0c33ee427388c5ef21
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.10"
+    version: "1.1.0"
   quiver:
     dependency: transitive
     description:

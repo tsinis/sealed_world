@@ -5,7 +5,7 @@ title: "chore: "
 labels: chore
 ---
 
-#### Target Package(s)
+## Target Package(s)
 
 <!-- Please check the package(s) affected by this change -->
 
@@ -19,17 +19,17 @@ labels: chore
 - [ ] world_countries
 - [ ] Repository root/general
 
-#### Package(s) & Environment Versions
+## Package(s) & Environment Versions
 
 - Package(s) version: <!-- e.g. v1.2.3 -->
 - Dart/Flutter version: <!-- e.g. Dart 3.6.0 / Flutter 3.19.0 -->
 - OS & version: <!-- e.g. macOS 14.3.1, Windows 11, Ubuntu 22.04 -->
 
-#### Description
+## Description
 
 Clearly describe what change is needed and why. If this changes code then please use another issue type.
 
-#### Change Type
+## Change Type
 
 <!-- Check all that apply -->
 
@@ -39,7 +39,7 @@ Clearly describe what change is needed and why. If this changes code then please
 - [ ] Asset management
 - [ ] Other: <!-- specify -->
 
-#### Requirements
+## Requirements
 
 - [ ] No functional changes to the code
 - [ ] Changes are properly documented if needed

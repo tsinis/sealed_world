@@ -26,7 +26,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
-  l10n_currencies: ^3.0.0
+  l10n_currencies: ^2.3.0
   sealed_languages: ^3.4.2
 
 dev_dependencies:
