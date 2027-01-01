@@ -1,5 +1,56 @@
 ## 4.0.0
 
+🎉 Fourth anniversary and new major release!
+
+BREAKING CHANGES
+
+- `WorldCountry.timezones` (a `List<String>`) was replaced with `utcOffsets`, a list of the new `UtcOffset` class, which stores the offset as an `int` of minutes. The strings never were time zones, only fixed UTC offsets that know nothing about daylight saving time, hence the new name. The JSON format of the bundled countries did not change: it has the same `timezones` key with strings like `UTC+01:00`, so it can be read by both the previous and the new version.
+- The `WorldCountryDateTime` extension (`tzUtcDurations`, `tzDuration`, `toAdd` and its constants) and the `UtcDurationDifference` type were removed, `UtcOffset` replaces them.
+- `Region` is now `final`, so it can no longer be extended or implemented (sub-classing was deprecated in 3.3.0).
+- All country classes (`CountryAfg`, `CountryUsa` etc.) are now `final`, as the classes of currencies, languages and scripts already were, so they can no longer be implemented or mocked.
+
+Inherited from `sealed_currencies` 4.0.0:
+
+- `tryFormat` of `FiatCurrency` was replaced with `maybeFormat`: its value is now required (but still nullable) and `isRtl` is a named parameter.
+
+Inherited from `sealed_languages` 4.0.0:
+
+- `LanguageFamily` and `WritingSystem` are now `final`, so they can no longer be extended or implemented (sub-classing was deprecated in 3.3.0).
+- `SealedWorldIterableExtension` (`fromIsoList`, `toInstancesString`, `toUniqueInstancesString` and `assertNotEmpty` on every `Iterable`) is no longer a part of the public API.
+
+Inherited from `l10n_countries` 3.0.0 (only relevant if you use its mappers directly, or in a custom `mapper`):
+
+- `IsoLocaleMapper.map` was renamed to `translations` and is now an unmodifiable view, so changing it throws an `UnsupportedError`.
+- `IsoLocaleMapper.extract()` was removed.
+- `localize()` asserts (in debug builds only) that `mainLocale` and `fallbackLocale` are locale identifiers or keys of `other`.
+
+**Migration:**
+
+Update the package and run `dart fix --apply`, it replaces `tryFormat` with `maybeFormat` (and `map` of the mappers with `translations`). It cannot change the type of a field, so the rest has to be migrated manually:
+
+- Replace `timezones` and the methods of `WorldCountryDateTime` with `utcOffsets`:
+
+```dart
+// Before: country.timezones;
+country.utcOffsets.map((offset) => offset.toString()).toList();
+
+// Before: CountryCustom(code: "XYZ", timezones: ["UTC-03:30"]);
+CountryCustom(code: "XYZ", utcOffsets: [UtcOffset(hours: -3, minutes: -30)]);
+
+// Before: country.tzUtcDurations; The duration is negative now, if it was
+// not `toAdd`, so add it to the UTC time in both cases.
+country.utcOffsets.map((offset) => offset.duration).toList();
+
+// Before: WorldCountryDateTime.tzDuration("UTC-03:30");
+UtcOffset.maybeFromString("UTC-03:30")?.duration.abs();
+```
+
+- `WorldCountryJson.fromMap` only reads the `UTC` and `UTC±hh:mm` strings of `timezones` and **skips all the others**. If you saved a `CountryCustom` with a different format (e.g. `Europe/Prague` or `UTC+5`), convert its strings in the JSON before you read it with this version, otherwise they are lost on the next save.
+- Compare offsets with offsets, not with strings: `country.utcOffsets.contains("UTC+01:00")` still compiles, but is **always `false`**. Use `country.utcOffsets.contains(const UtcOffset(hours: 1))` instead.
+- Replace a subclass of `Region` with an instance (`const Region(name: "Name")`), or keep it as a field of your own class if you need additional data. Use `CountryCustom` instead of your own implementation of a country class.
+- The `src/model/geo/submodels/continent.dart` and `src/model/geo/submodels/subregion.dart` files are no longer libraries. Import `package:sealed_countries/sealed_countries.dart` instead, if you imported them directly.
+- For the changes inherited from the other packages, see the migration guides of [`sealed_currencies`](https://pub.dev/packages/sealed_currencies/changelog), [`sealed_languages`](https://pub.dev/packages/sealed_languages/changelog) and [`l10n_countries`](https://pub.dev/packages/l10n_countries/changelog).
+
 FIX
 
 - `startOfWeek` of 65 countries follows the week data of Unicode CLDR 49 (listed by their ISO 3166-1 alpha-2 codes):
@@ -9,6 +60,31 @@ FIX
   - `Weekday.monday` instead of `Weekday.sunday`: AE, MY.
   - `Weekday.friday` instead of `Weekday.sunday`: MV.
 - Afghanistan (`CountryAfg`) also has Persian (`LangFas`, its Dari variety is an official language) in `languages` and a Persian name in `namesNative`.
+- `utcOffsets` (former `timezones`) of three countries no longer have the daylight saving time: Jersey has `UTC+00:00` instead of `UTC+01:00`, Turks and Caicos Islands have `UTC-05:00` instead of `UTC-04:00`, and France has no `UTC+02:00`.
+
+Inherited from `sealed_currencies` 4.0.0:
+
+- Fix the decimal mark and the thousands separator of [PYG](https://github.com/RubyMoney/money/pull/1263): `const FiatPyg().format(1500000)` returns `₲ 1.500.000` instead of `₲ 1,500,000`.
+- Fix the decimal mark and the thousands separator of PEN: `const FiatPen().format(1234.5)` returns `S/ 1,234.5` instead of `S/ 1.234,5`.
+- Fix the decimal mark, the thousands separator and the symbol position of [RSD](https://github.com/RubyMoney/money/pull/1124): `const FiatRsd().format(1234.5)` returns `1.234,5 РСД` instead of `РСД 1,234.5`. It also has more `alternateSymbols`.
+
+NEW FEATURES
+
+- `UtcOffset` is comparable, has the value equality, the offset `inMinutes` and as a signed `duration`, and `UtcOffset.maybeFromString` that returns `null` for a malformed string.
+
+Inherited from `sealed_currencies` 4.0.0:
+
+- `maybeFormat` of `FiatCurrency` takes an optional `fractionDigits`, as `format` does.
+
+Inherited from `l10n_countries` 3.0.0:
+
+- Mapper instances can be reused, so a custom `mapper` callback may return the `localize` method of the same instance every time.
+- `IsoLocaleMapper` has an `[]` operator that returns the value of a key.
+
+CHORE
+
+- Updated `sealed_currencies` dependency to v4.0.0 and `l10n_countries` dependency to v3.0.0.
+- The Dart SDK was bumped to v3.14.0, as required by `l10n_countries` 3.0.0.
 
 ## 3.5.0
 

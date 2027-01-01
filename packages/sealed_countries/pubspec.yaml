@@ -1,4 +1,4 @@
-version: 3.5.0
+version: 4.0.0
 name: sealed_countries
 description: Provides data for world countries in the form of sealed classes.
 maintainer: Roman Cinis
@@ -27,7 +27,8 @@ environment:
 
 dependencies:
   l10n_countries: ^3.0.0
-  sealed_currencies: ^3.5.0
+  sealed_currencies: ^4.0.0
+  sealed_languages: ^4.0.0 # Only for the shared helper, not a public API.
 
 dev_dependencies:
   dart_code_metrics_presets: any # Constrained in the workspace pubspec.yaml

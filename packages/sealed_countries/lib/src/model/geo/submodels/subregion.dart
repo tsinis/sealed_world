@@ -1,16 +1,10 @@
-import "package:sealed_currencies/sealed_currencies.dart";
-
-import "../region.dart";
-import "continent.dart";
-
-part "../../../data/geo/continental_sections.data.dart";
+part of "../region.dart";
 
 /// Represents a named subdivision of a [Continent].
 ///
 /// A [SubRegion] describes geographical areas such as "Central America" or
 /// "Western Europe". Each subregion belongs to a single [continent] and is
 /// modeled as an immutable value object.
-// ignore: deprecated_subclass, it's TODO to address in the next major version.
 sealed class SubRegion extends Region {
   /// Creates a new [SubRegion] with the provided [name] and [continent].
   const new(this.continent, {required super.name});

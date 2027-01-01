@@ -3,13 +3,16 @@
 import "dart:convert";
 
 import "package:sealed_currencies/sealed_currencies.dart";
+// ignore: implementation_imports, shared helper hidden from the public API.
+import "package:sealed_languages/src/helpers/extensions/sealed_world_iterable_extension.dart"
+    show SealedWorldIterableExtension;
 
 import "../../model/country/country.dart";
 import "../../model/country/submodels/country_name.dart";
 import "../../model/country/submodels/demonyms.dart";
+import "../../model/country/submodels/utc_offset.dart";
 import "../../model/country/submodels/weekday.dart";
-import "../../model/geo/submodels/continent.dart";
-import "../../model/geo/submodels/subregion.dart";
+import "../../model/geo/region.dart";
 import "../../model/regional_bloc/regional_bloc.dart";
 import "../extensions/country_submodels/capital_info_extension.dart";
 import "../extensions/country_submodels/car_extension.dart";
@@ -64,13 +67,18 @@ extension WorldCountryJson on WorldCountry {
       "regionalBlocs": ?encodedBlocs,
       "startOfWeek": startOfWeek.toMap(),
       "subregion": ?subregion?.name,
-      "timezones": timezones,
+      "timezones": utcOffsets
+          .map((offset) => offset.toString())
+          .toList(growable: false),
       "tld": tld,
       "unMember": unMember,
     };
   }
 
   /// {@macro from_map_method}
+  ///
+  /// Only the `UTC` and `UTC±hh:mm` strings of `timezones` are supported (see
+  /// [UtcOffset.maybeFromString]), all the others are skipped.
   // ignore: avoid-long-functions, very rich object.
   static WorldCountry fromMap(JsonMap map) {
     final code = map["code"]?.toString().trim() ?? "";
@@ -107,7 +115,12 @@ extension WorldCountryJson on WorldCountry {
         ),
       ),
       population: map["population"] as int?,
-      timezones: List<String>.unmodifiable(map["timezones"] as List),
+      // The key and the format are kept from the times of plain strings.
+      utcOffsets: List<UtcOffset>.unmodifiableOf(
+        (map["timezones"] as List)
+            .map((offset) => UtcOffset.maybeFromString(offset.toString()))
+            .nonNulls,
+      ),
       tld: List<String>.unmodifiable(map["tld"] as List),
       demonyms: List<Demonyms>.unmodifiableOf(
         (map["demonyms"] as List).map(

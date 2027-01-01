@@ -1,11 +1,13 @@
 import "package:l10n_countries/l10n_countries.dart" show CountriesLocaleMapper;
 import "package:sealed_currencies/sealed_currencies.dart";
+// ignore: implementation_imports, shared helper hidden from the public API.
+import "package:sealed_languages/src/helpers/extensions/sealed_world_iterable_extension.dart"
+    show SealedWorldIterableExtension;
 
 import "../../../collections/world_country_collections.dart";
 import "../../../helpers/utils/typed_localization_delegate.dart";
 import "../../../helpers/world_country/world_country_json.dart";
-import "../../geo/submodels/continent.dart";
-import "../../geo/submodels/subregion.dart";
+import "../../geo/region.dart";
 import "../../locale/basic_typed_locale.dart";
 import "../../regional_bloc/regional_bloc.dart";
 import "../country.dart";
@@ -19,6 +21,7 @@ import "idd.dart";
 import "lat_lng.dart";
 import "maps.dart";
 import "postal_code.dart";
+import "utc_offset.dart";
 import "weekday.dart";
 
 part "../../../data/countries/abw.data.dart";
@@ -306,7 +309,7 @@ sealed class WorldCountry extends Country
   /// Creates a new [WorldCountry] object with the given properties.
   ///
   /// The [name] parameter is required and must not be empty. The
-  /// [altSpellings], [languages], [namesNative], [demonyms], [timezones],
+  /// [altSpellings], [languages], [namesNative], [demonyms], [utcOffsets],
   /// [bordersCodes], and [tld] parameters should not be `null`. The
   /// [codeShort], [codeNumeric], [code], [emoji], [idd], [latLng], [maps],
   /// [areaMetric], [population], and [startOfWeek] parameters should not be
@@ -325,7 +328,7 @@ sealed class WorldCountry extends Country
     required this.latLng,
     required this.maps,
     required this.population,
-    required this.timezones,
+    required this.utcOffsets,
     required this.tld, // Top Level Domain.
     this.currencies,
     this.capitalInfo,
@@ -366,8 +369,8 @@ sealed class WorldCountry extends Country
          "`altSpellings` should not be empty!",
        ),
        assert(
-         timezones != const <String>[],
-         "`timezones` should not be empty!",
+         utcOffsets != const <UtcOffset>[],
+         "`utcOffsets` should not be empty!",
        ),
        assert(
          bordersCodes != const <String>[],
@@ -1148,7 +1151,7 @@ sealed class WorldCountry extends Country
     this.latLng = const LatLng(0, 0),
     this.maps = const Maps(googleMaps: " ", openStreetMaps: " "),
     this.population = 1,
-    this.timezones = const [],
+    this.utcOffsets = const [],
     this.tld = const [],
     this.currencies,
     this.capitalInfo,
@@ -1343,8 +1346,10 @@ sealed class WorldCountry extends Country
   /// The car information of the country.
   final Car car;
 
-  /// The time zones of the country.
-  final List<String> timezones;
+  /// The UTC offsets used in the country and its territories.
+  ///
+  /// Those are fixed offsets, not time zones, see [UtcOffset] for details.
+  final List<UtcOffset> utcOffsets;
 
   /// Whether the country has an official coat of arms.
   final bool hasCoatOfArms;
@@ -1402,7 +1407,8 @@ sealed class WorldCountry extends Country
             'areaMetric: $areaMetric, emoji: "$emoji", maps: const $maps, '
             """population: $population,${gini == null ? ' ' : 'gini: const $gini, '}"""
             '${fifa == null ? '' : 'fifa: "$fifa", '}car: const $car, '
-            """timezones: ${jsonEncode(timezones)}, hasCoatOfArms: $hasCoatOfArms, """
+            """utcOffsets: const ${utcOffsets.map((e) => e.toString(short: short)).toList()}, """
+            "hasCoatOfArms: $hasCoatOfArms, "
             "startOfWeek: $startOfWeek, "
             "${postalCode == null ? '' : 'postalCode: const $postalCode, '});"
             """${currencies == null ? '' : '@override List<FiatCurrency> get currencies => const ${currencies?.toInstancesString()}; '} """

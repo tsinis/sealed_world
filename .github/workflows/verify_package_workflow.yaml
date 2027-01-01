@@ -75,7 +75,7 @@ jobs:
           fi
 
       - name: 🩹 Test data-driven fixes
-        if: ${{ startsWith(inputs.package_name, 'l10n_') }}
+        if: ${{ startsWith(inputs.package_name, 'l10n_') || inputs.package_name == 'sealed_currencies' }}
         run: dart fix test_fixes --compare-to-golden
 
       - name: 🕵️ Analyze code

@@ -24,7 +24,7 @@ void main() => group("WorldCountryCopyWith", () {
     expect(element.landlocked, copy.landlocked);
     expect(element.unMember, copy.unMember);
     expect(element.independent, copy.independent);
-    expect(element.timezones, copy.timezones);
+    expect(element.utcOffsets, copy.utcOffsets);
     expect(element.car, copy.car);
     expect(element.population, copy.population);
     expect(element.areaMetric, copy.areaMetric);
@@ -58,7 +58,7 @@ void main() => group("WorldCountryCopyWith", () {
     expect(element.landlocked, copy.landlocked);
     expect(element.unMember, copy.unMember);
     expect(element.independent, copy.independent);
-    expect(element.timezones, copy.timezones);
+    expect(element.utcOffsets, copy.utcOffsets);
     expect(element.car, copy.car);
     expect(element.population, copy.population);
     expect(element.areaMetric, copy.areaMetric);

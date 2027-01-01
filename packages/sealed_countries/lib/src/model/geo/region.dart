@@ -1,4 +1,9 @@
-import "package:sealed_currencies/sealed_currencies.dart";
+import "package:sealed_currencies/sealed_currencies.dart" show IsoObject, Named;
+
+part "../../data/geo/continental_sections.data.dart";
+part "../../data/geo/continents.data.dart";
+part "submodels/continent.dart";
+part "submodels/subregion.dart";
 
 /// A class that represents a region of the world.
 ///
@@ -6,29 +11,30 @@ import "package:sealed_currencies/sealed_currencies.dart";
 /// world. It consists of a [String] value that represents the name of the
 /// region. The [name] field is required and must not be empty.
 ///
+/// Base type shared by continent and subregion models.
+///
+/// {@template sealed_world.continent_example}
 /// Example usage:
 ///
 /// ```dart
 /// import 'package:sealed_countries/sealed_countries.dart';
 ///
 /// void main() {
-///   final region = Continent.fromName('Europe');
-///   assert(region.name == 'Europe', 'should match region name');
+///   final europe = Continent.fromName('Europe');
+///   assert(europe.name == 'Europe');
+///
+///   final africa = Continent.maybeFromValue<String>('Africa');
+///   assert(africa?.name == 'Africa');
+///
+///   final unknown = Continent.maybeFromValue<int>(42);
+///   assert(unknown == null);
 /// }
 /// ```
-/// Base type shared by continent and subregion models.
-// TODO(tsinis): When making this `final`, also hide the
-// `SealedWorldIterableExtension` (sealed_languages) from the public API, see
-// the note there.
-@Deprecated.subclass(
-  "This class will be marked as `final` in the next major version to support "
-  "deep immutability optimizations. Do not extend or implement this class.",
-)
-class Region implements Named<String> {
+/// {@endtemplate}
+final class Region implements Named<String> {
   /// Creates a new Region object with the given name.
   ///
   /// The [name] parameter is required and must not be empty.
-  // ignore: deprecated_consistency, constructor cannot be annotated with it.
   const new({required this.name});
 
   /// The name of the region.

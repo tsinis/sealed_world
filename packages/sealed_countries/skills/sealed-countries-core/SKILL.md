@@ -64,6 +64,7 @@ The package exposes `WorldCountry`, `CountryName`, `BasicTypedLocale`, `Continen
 - **`capitalInfo`**: Contains `capital` (`Capital("Dublin")`) and geographic coordinates (`latLng`).
 - **`emoji`**: Emoji flag string (e.g. 🇮🇪).
 - **`idd`**: Dialing code configuration (`idd.phoneCode()` returns e.g. `"+353"`).
+- **`utcOffsets`**: `List<UtcOffset>` of fixed offsets (`offset.toString()` is `"UTC+05:30"`, `offset.duration` is a signed `Duration`). Those are **not time zones**: they know nothing about daylight saving time, so use a time zone package for the exact local time.
 - **`tld`**, **`bordersCodes`**, **`population`**, **`areaMetric`**: Direct country attributes.
 
 ### Localization & Companion Skill

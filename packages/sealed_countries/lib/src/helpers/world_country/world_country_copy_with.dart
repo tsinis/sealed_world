@@ -10,9 +10,9 @@ import "../../model/country/submodels/idd.dart";
 import "../../model/country/submodels/lat_lng.dart";
 import "../../model/country/submodels/maps.dart";
 import "../../model/country/submodels/postal_code.dart";
+import "../../model/country/submodels/utc_offset.dart";
 import "../../model/country/submodels/weekday.dart";
-import "../../model/geo/submodels/continent.dart";
-import "../../model/geo/submodels/subregion.dart";
+import "../../model/geo/region.dart";
 import "../../model/regional_bloc/regional_bloc.dart";
 
 /// Extension that adds a [copyWith] method to the [WorldCountry] class.
@@ -48,7 +48,7 @@ extension WorldCountryCopyWith<T extends WorldCountry> on T {
     Gini? gini,
     String? fifa,
     Car? car,
-    List<String>? timezones,
+    List<UtcOffset>? utcOffsets,
     bool? hasCoatOfArms,
     Weekday? startOfWeek,
     CapitalInfo? capitalInfo,
@@ -72,7 +72,7 @@ extension WorldCountryCopyWith<T extends WorldCountry> on T {
     maps: maps ?? this.maps,
     namesNative: namesNative ?? this.namesNative,
     population: population ?? this.population,
-    timezones: timezones ?? this.timezones,
+    utcOffsets: utcOffsets ?? this.utcOffsets,
     tld: tld ?? this.tld,
     mapper: mapper ?? l10n.mapper,
     demonyms: demonyms ?? this.demonyms,

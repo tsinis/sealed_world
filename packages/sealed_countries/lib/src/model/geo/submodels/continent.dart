@@ -1,8 +1,4 @@
-import "package:sealed_currencies/sealed_currencies.dart" show IsoObject;
-
-import "../region.dart";
-
-part "../../../data/geo/continents.data.dart";
+part of "../region.dart";
 
 /// A sealed class that represents a continent.
 ///
@@ -16,19 +12,7 @@ part "../../../data/geo/continents.data.dart";
 /// The [Continent] class also includes a static constant [list] that contains
 /// all of the continents of the world.
 ///
-/// Example usage:
-///
-/// ```dart
-/// final europe = Continent.fromName('Europe');
-/// print(europe.name); // Prints: 'Europe'
-///
-/// final africa = Continent.maybeFromValue<String>('Africa');
-/// print(africa?.name); // Prints: 'Africa'
-///
-/// final unknown = Continent.maybeFromValue<int>(42);
-/// print(unknown); // Prints: null
-/// ```
-// ignore: deprecated_subclass, it's TODO to address in the next major version.
+/// {@macro sealed_world.continent_example}
 sealed class Continent extends Region {
   /// Creates a new [Continent] object with the given name.
   ///

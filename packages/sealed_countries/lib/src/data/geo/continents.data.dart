@@ -1,4 +1,4 @@
-part of "../../model/geo/submodels/continent.dart";
+part of "../../model/geo/region.dart";
 
 /// Represents the continent of Europe.
 ///
