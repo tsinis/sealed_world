@@ -51,7 +51,6 @@ class CountryWsm extends WorldCountry {
         fifa: "SAM",
         car: const Car(sign: "WS", isRightSide: false),
         timezones: const ["UTC+13:00"],
-        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatWst()];

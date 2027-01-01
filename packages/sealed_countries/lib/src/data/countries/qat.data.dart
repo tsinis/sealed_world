@@ -47,7 +47,7 @@ class CountryQat extends WorldCountry {
         fifa: "QAT",
         car: const Car(sign: "Q"),
         timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.saturday,
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatQar()];

@@ -46,7 +46,6 @@ class CountrySgp extends WorldCountry {
         fifa: "SIN",
         car: const Car(sign: "SGP", isRightSide: false),
         timezones: const ["UTC+08:00"],
-        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

@@ -49,7 +49,6 @@ class CountryZwe extends WorldCountry {
         fifa: "ZIM",
         car: const Car(sign: "ZW", isRightSide: false),
         timezones: const ["UTC+02:00"],
-        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGbp(), FiatZwg()];

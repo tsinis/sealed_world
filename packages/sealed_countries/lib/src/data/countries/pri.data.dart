@@ -52,7 +52,6 @@ class CountryPri extends WorldCountry {
         fifa: "PUR",
         car: const Car(sign: "USA"),
         timezones: const ["UTC-04:00"],
-        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
         postalCode: const PostalCode(
           format: "#####-####",
