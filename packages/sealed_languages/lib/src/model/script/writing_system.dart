@@ -5,6 +5,7 @@ part of "submodels/script.dart";
 /// A writing system is a set of symbols used to represent the sounds of a
 /// language. Examples of writing systems include the Latin alphabet, the
 /// Cyrillic alphabet, the Chinese script, etc.
+@pragma("vm:deeply-immutable")
 final class WritingSystem implements Named<String> {
   /// Creates a new instance of [WritingSystem] with the specified name.
   ///

@@ -225,6 +225,7 @@ part "../../../data/scripts/zzzz.data.dart";
 part "../writing_system.dart";
 
 /// A sealed class that represents a script used in writing systems.
+@pragma("vm:deeply-immutable")
 sealed class Script extends WritingSystem
     implements
         IsoStandardized<String>,

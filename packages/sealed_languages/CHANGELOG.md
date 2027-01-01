@@ -47,6 +47,10 @@ Inherited from `l10n_languages` 3.0.0:
 - Mapper instances can be reused, so a custom `mapper` callback may return the `localize` method of the same instance every time.
 - `IsoLocaleMapper` has an `[]` operator that returns the value of a key.
 
+REFACTOR
+
+- Added `@pragma("vm:deeply-immutable")` optimization to `LanguageFamily`, `WritingSystem` and all their subclasses (e.g. `Script`), so the VM sends their instances between isolates without copying.
+
 CHORE
 
 - Updated `l10n_languages` dependency to v3.0.0.

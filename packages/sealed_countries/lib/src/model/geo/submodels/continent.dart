@@ -13,6 +13,7 @@ part of "../region.dart";
 /// all of the continents of the world.
 ///
 /// {@macro sealed_world.continent_example}
+@pragma("vm:deeply-immutable")
 sealed class Continent extends Region {
   /// Creates a new [Continent] object with the given name.
   ///

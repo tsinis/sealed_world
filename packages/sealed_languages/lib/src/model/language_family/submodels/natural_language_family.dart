@@ -13,6 +13,7 @@ part "../language_family.dart";
 /// families include the Indo-European family (which includes languages like
 /// English, Spanish, French, and German) and the Sino-Tibetan family (which
 /// includes languages like Mandarin and Tibetan).
+@pragma("vm:deeply-immutable")
 sealed class NaturalLanguageFamily extends LanguageFamily {
   /// Creates a new instance of the [NaturalLanguageFamily] class.
   ///

@@ -17,6 +17,7 @@ part of "../../model/geo/region.dart";
 ///   assert(centralAmerica.name == 'Central America');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class CentralAmerica extends SubRegion {
   /// Creates a new [CentralAmerica] instance.
   const new() : super(const Americas(), name: "Central America");
@@ -38,6 +39,7 @@ final class CentralAmerica extends SubRegion {
 ///   assert(northAmerica.name == 'North America');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class NorthAmerica extends SubRegion {
   /// Creates a new [NorthAmerica] instance.
   const new() : super(const Americas(), name: "North America");
@@ -59,6 +61,7 @@ final class NorthAmerica extends SubRegion {
 ///   assert(southAmerica.name == 'South America');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class SouthAmerica extends SubRegion {
   /// Creates a new [SouthAmerica] instance.
   const new() : super(const Americas(), name: "South America");
@@ -80,6 +83,7 @@ final class SouthAmerica extends SubRegion {
 ///   assert(caribbean.name == 'Caribbean');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Caribbean extends SubRegion {
   /// Creates a new [Caribbean] instance.
   const new() : super(const Americas(), name: "Caribbean");
@@ -103,6 +107,7 @@ final class Caribbean extends SubRegion {
 ///   assert(centralEurope.name == 'Central Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class CentralEurope extends SubRegion {
   /// Creates a new [CentralEurope] instance.
   const new() : super(const Europe(), name: "Central Europe");
@@ -124,6 +129,7 @@ final class CentralEurope extends SubRegion {
 ///   assert(northernEurope.name == 'Northern Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class NorthernEurope extends SubRegion {
   /// Creates a new [NorthernEurope] instance.
   const new() : super(const Europe(), name: "Northern Europe");
@@ -146,6 +152,7 @@ final class NorthernEurope extends SubRegion {
 ///   assert(southernEurope.name == 'Southern Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class SouthernEurope extends SubRegion {
   /// Creates a new [SouthernEurope] instance.
   const new() : super(const Europe(), name: "Southern Europe");
@@ -167,6 +174,7 @@ final class SouthernEurope extends SubRegion {
 ///   assert(easternEurope.name == 'Eastern Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class EasternEurope extends SubRegion {
   /// Creates a new [EasternEurope] instance.
   const new() : super(const Europe(), name: "Eastern Europe");
@@ -188,6 +196,7 @@ final class EasternEurope extends SubRegion {
 ///   assert(westernEurope.name == 'Western Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class WesternEurope extends SubRegion {
   /// Creates a new [WesternEurope] instance.
   const new() : super(const Europe(), name: "Western Europe");
@@ -209,6 +218,7 @@ final class WesternEurope extends SubRegion {
 ///   assert(southwestEurope.name == 'Southwest Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class SouthwestEurope extends SubRegion {
   /// Creates a new [SouthwestEurope] instance.
   const new() : super(const Europe(), name: "Southwest Europe");
@@ -232,6 +242,7 @@ final class SouthwestEurope extends SubRegion {
 ///   assert(middleAfrica.name == 'Middle Africa');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class MiddleAfrica extends SubRegion {
   /// Creates a new [MiddleAfrica] instance.
   const new() : super(const Africa(), name: "Middle Africa");
@@ -253,6 +264,7 @@ final class MiddleAfrica extends SubRegion {
 ///   assert(westernAfrica.name == 'Western Africa');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class WesternAfrica extends SubRegion {
   /// Creates a new [WesternAfrica] instance.
   const new() : super(const Africa(), name: "Western Africa");
@@ -275,6 +287,7 @@ final class WesternAfrica extends SubRegion {
 ///   assert(southernAfrica.name == 'Southern Africa');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class SouthernAfrica extends SubRegion {
   /// Creates a new [SouthernAfrica] instance.
   const new() : super(const Africa(), name: "Southern Africa");
@@ -296,6 +309,7 @@ final class SouthernAfrica extends SubRegion {
 ///   assert(easternAfrica.name == 'Eastern Africa');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class EasternAfrica extends SubRegion {
   /// Creates a new [EasternAfrica] instance.
   const new() : super(const Africa(), name: "Eastern Africa");
@@ -317,6 +331,7 @@ final class EasternAfrica extends SubRegion {
 ///   assert(northernAfrica.name == 'Northern Africa');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class NorthernAfrica extends SubRegion {
   /// Creates a new [NorthernAfrica] instance.
   const new() : super(const Africa(), name: "Northern Africa");
@@ -340,6 +355,7 @@ final class NorthernAfrica extends SubRegion {
 ///   assert(centralAsia.name == 'Central Asia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class CentralAsia extends SubRegion {
   /// Creates a new [CentralAsia] instance.
   const new() : super(const Asia(), name: "Central Asia");
@@ -361,6 +377,7 @@ final class CentralAsia extends SubRegion {
 ///   assert(easternAsia.name == 'Eastern Asia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class EasternAsia extends SubRegion {
   /// Creates a new [EasternAsia] instance.
   const new() : super(const Asia(), name: "Eastern Asia");
@@ -382,6 +399,7 @@ final class EasternAsia extends SubRegion {
 ///   assert(westernAsia.name == 'Western Asia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class WesternAsia extends SubRegion {
   /// Creates a new [WesternAsia] instance.
   const new() : super(const Asia(), name: "Western Asia");
@@ -403,6 +421,7 @@ final class WesternAsia extends SubRegion {
 ///   assert(southernAsia.name == 'Southern Asia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class SouthernAsia extends SubRegion {
   /// Creates a new [SouthernAsia] instance.
   const new() : super(const Asia(), name: "Southern Asia");
@@ -424,6 +443,7 @@ final class SouthernAsia extends SubRegion {
 ///   assert(southEasternAsia.name == 'SouthEastern Asia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class SouthEasternAsia extends SubRegion {
   /// Creates a new [SouthEasternAsia] instance.
   const new() : super(const Asia(), name: "SouthEastern Asia");
@@ -447,6 +467,7 @@ final class SouthEasternAsia extends SubRegion {
 ///   assert(australiaAndNewZealand.name == 'AustraliaAndNewZealand');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class AustraliaAndNewZealand extends SubRegion {
   /// Creates a new [AustraliaAndNewZealand] instance.
   const new() : super(const Oceania(), name: "AustraliaAndNewZealand");
@@ -468,6 +489,7 @@ final class AustraliaAndNewZealand extends SubRegion {
 ///   assert(melanesia.name == 'Melanesia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Melanesia extends SubRegion {
   /// Creates a new [Melanesia] instance.
   const new() : super(const Oceania(), name: "Melanesia");
@@ -489,6 +511,7 @@ final class Melanesia extends SubRegion {
 ///   assert(micronesia.name == 'Micronesia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Micronesia extends SubRegion {
   /// Creates a new [Micronesia] instance.
   const new() : super(const Oceania(), name: "Micronesia");
@@ -510,6 +533,7 @@ final class Micronesia extends SubRegion {
 ///   assert(polynesia.name == 'Polynesia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Polynesia extends SubRegion {
   /// Creates a new [Polynesia] instance.
   const new() : super(const Oceania(), name: "Polynesia");

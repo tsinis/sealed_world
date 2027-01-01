@@ -5,6 +5,7 @@ part of "../region.dart";
 /// A [SubRegion] describes geographical areas such as "Central America" or
 /// "Western Europe". Each subregion belongs to a single [continent] and is
 /// modeled as an immutable value object.
+@pragma("vm:deeply-immutable")
 sealed class SubRegion extends Region {
   /// Creates a new [SubRegion] with the provided [name] and [continent].
   const new(this.continent, {required super.name});

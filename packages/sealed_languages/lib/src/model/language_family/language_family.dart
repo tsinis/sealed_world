@@ -4,6 +4,7 @@ part of "submodels/natural_language_family.dart";
 ///
 /// A language family is a group of languages that have a common ancestor or are
 /// related in some other way.
+@pragma("vm:deeply-immutable")
 final class LanguageFamily implements Named<String> {
   /// Creates a new instance of the [LanguageFamily] class.
   ///

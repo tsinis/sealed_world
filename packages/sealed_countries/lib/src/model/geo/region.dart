@@ -31,6 +31,7 @@ part "submodels/subregion.dart";
 /// }
 /// ```
 /// {@endtemplate}
+@pragma("vm:deeply-immutable")
 final class Region implements Named<String> {
   /// Creates a new Region object with the given name.
   ///

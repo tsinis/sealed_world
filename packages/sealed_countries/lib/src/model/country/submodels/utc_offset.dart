@@ -40,15 +40,11 @@ final class const UtcOffset({int hours = 0, int minutes = 0})
       assert(
         hours == 0 || minutes == 0 || (hours < 0) == (minutes < 0),
         "`hours` and `minutes` should have the same sign!",
-      ),
-      // The analyzer rejects a conditional as a constant in the declaration.
-      // ignore: initialize_in_field_declaration, see the comment above.
-      inMinutes = hours == 0 && minutes == 0
-          ? 0 // Not the sum, since `-1 * 0` is a negative zero on the web.
-          : hours * Duration.minutesPerHour + minutes;
+      );
 
   /// The offset in minutes, negative for the places west of Greenwich.
-  final int inMinutes;
+  // ignore: avoid-explicit-type-declaration, vs specify_nonobvious_property_types.
+  final int inMinutes = hours * Duration.minutesPerHour + minutes;
 
   static const _utc = "UTC";
   static const _minus = "-";
@@ -61,9 +57,11 @@ final class const UtcOffset({int hours = 0, int minutes = 0})
     if (value == _utc) return const UtcOffset();
     final match = _pattern.firstMatch(value);
     if (match == null) return null;
-    final sign = match.group(1) == _minus ? -1 : 1;
     final hours = int.parse(match.group(2) ?? "");
     final minutes = int.parse(match.group(3) ?? "");
+    // No sign for a zero, since `-1 * 0` is a negative zero on the web.
+    if (hours == 0 && minutes == 0) return const UtcOffset();
+    final sign = match.group(1) == _minus ? -1 : 1;
 
     return UtcOffset(hours: sign * hours, minutes: sign * minutes);
   }
@@ -107,9 +105,9 @@ final class const UtcOffset({int hours = 0, int minutes = 0})
   int compareTo(UtcOffset other) => inMinutes.compareTo(other.inMinutes);
 
   @override
-  bool operator ==(Object other) => identical(this, other)
-      ? true
-      : other is UtcOffset && other.inMinutes == inMinutes;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UtcOffset && other.inMinutes == inMinutes;
 
   @override
   int get hashCode => inMinutes.hashCode;

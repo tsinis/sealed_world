@@ -15,6 +15,7 @@ part of "../../model/geo/region.dart";
 ///   assert(europe.name == 'Europe');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Europe extends Continent {
   /// Creates a new [Europe] instance.
   const new() : super(name: "Europe");
@@ -35,6 +36,7 @@ final class Europe extends Continent {
 ///   assert(africa.name == 'Africa');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Africa extends Continent {
   /// Creates a new [Africa] instance.
   const new() : super(name: "Africa");
@@ -55,6 +57,7 @@ final class Africa extends Continent {
 ///   assert(americas.name == 'Americas');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Americas extends Continent {
   /// Creates a new [Americas] instance.
   const new() : super(name: "Americas");
@@ -75,6 +78,7 @@ final class Americas extends Continent {
 ///   assert(asia.name == 'Asia');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Asia extends Continent {
   /// Creates a new [Asia] instance.
   const new() : super(name: "Asia");
@@ -95,6 +99,7 @@ final class Asia extends Continent {
 ///   assert(antarctica.name == 'Antarctica');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Antarctica extends Continent {
   /// Creates a new [Antarctica] instance.
   const new() : super(name: "Antarctica");
@@ -115,6 +120,7 @@ final class Antarctica extends Continent {
 ///   assert(oceania.name == 'Oceania');
 /// }
 /// ```
+@pragma("vm:deeply-immutable")
 final class Oceania extends Continent {
   /// Creates a new [Oceania] instance.
   const new() : super(name: "Oceania");
