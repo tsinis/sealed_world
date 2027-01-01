@@ -225,6 +225,8 @@ sealed class NaturalLanguage extends Language
   /// language belongs (defaults to the Indo-European family). The optional
   /// [isRightToLeft] parameter specifies whether the language is written
   /// right-to-left (defaults to `false`).
+  /// {@endtemplate}
+  ///
   /// {@template sealed_world.locale_mapper_callback}
   /// The optional `mapper` parameter lets you inject custom localization
   /// sources.
@@ -267,7 +269,6 @@ sealed class NaturalLanguage extends Language
   ///
   /// The mappers of the `l10n_*` packages can be reused, so the callback may
   /// return the `localize` method of the same instance every time.
-  /// {@endtemplate}
   /// {@endtemplate}
   const new _({
     required super.name,

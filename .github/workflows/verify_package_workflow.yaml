@@ -93,6 +93,11 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: dart pub publish --dry-run
 
+      - name: 📖 Check API docs
+        if: ${{ github.event_name == 'pull_request' }}
+        background: true # Fails on warnings, see packages/dartdoc_options.yaml.
+        run: dart doc --dry-run .
+
       - name: 🧮 Check PANA score
         if: ${{ github.event_name == 'pull_request' }}
         background: true # Pana analyzes a temp copy, so tests can run meanwhile.
