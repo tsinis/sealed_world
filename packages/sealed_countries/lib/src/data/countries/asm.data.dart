@@ -11,7 +11,7 @@ extension type const _AsmFactory._(CountryAsm _) implements CountryAsm {
 }
 
 /// A class that represents the American Samoa country.
-class CountryAsm extends WorldCountry {
+final class CountryAsm extends WorldCountry {
   /// {@template sealed_world.country_asm_constructor}
   /// Creates a instance of [CountryAsm] (American Samoa country).
   ///
@@ -52,7 +52,8 @@ class CountryAsm extends WorldCountry {
         population: 49710,
         fifa: "ASA",
         car: const Car(sign: "USA"),
-        timezones: const ["UTC-11:00"],
+        utcOffsets: const [UtcOffset(hours: -11)],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
       );
   @override

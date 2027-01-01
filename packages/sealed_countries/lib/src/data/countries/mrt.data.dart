@@ -11,7 +11,7 @@ extension type const _MrtFactory._(CountryMrt _) implements CountryMrt {
 }
 
 /// A class that represents the Mauritania country.
-class CountryMrt extends WorldCountry {
+final class CountryMrt extends WorldCountry {
   /// {@template sealed_world.country_mrt_constructor}
   /// Creates a instance of [CountryMrt] (Mauritania country).
   ///
@@ -51,7 +51,7 @@ class CountryMrt extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 32.6),
         fifa: "MTN",
         car: const Car(sign: "RIM"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatMru()];

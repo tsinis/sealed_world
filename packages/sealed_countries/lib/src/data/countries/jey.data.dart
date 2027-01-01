@@ -11,7 +11,7 @@ extension type const _JeyFactory._(CountryJey _) implements CountryJey {
 }
 
 /// A class that represents the Jersey country.
-class CountryJey extends WorldCountry {
+final class CountryJey extends WorldCountry {
   /// {@template sealed_world.country_jey_constructor}
   /// Creates a instance of [CountryJey] (Jersey country).
   ///
@@ -50,7 +50,7 @@ class CountryJey extends WorldCountry {
         ),
         population: 103267,
         car: const Car(sign: "GBJ", isRightSide: false),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA",
           regExpPattern: r"^(([A-Z]\d{2}[A-Z]{2})|([A-Z]\d{3}[A-Z]{2})|([A-Z]{2}\d{2}[A-Z]{2})|([A-Z]{2}\d{3}[A-Z]{2})|([A-Z]\d[A-Z]\d[A-Z]{2})|([A-Z]{2}\d[A-Z]\d[A-Z]{2})|(GIR0AA))$",

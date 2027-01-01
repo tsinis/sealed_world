@@ -11,7 +11,7 @@ extension type const _LsoFactory._(CountryLso _) implements CountryLso {
 }
 
 /// A class that represents the Lesotho country.
-class CountryLso extends WorldCountry {
+final class CountryLso extends WorldCountry {
   /// {@template sealed_world.country_lso_constructor}
   /// Creates a instance of [CountryLso] (Lesotho country).
   ///
@@ -48,7 +48,7 @@ class CountryLso extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 44.9),
         fifa: "LES",
         car: const Car(sign: "LS", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "###",
           regExpPattern: r"^(\d{3})$",

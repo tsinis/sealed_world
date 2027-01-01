@@ -11,7 +11,7 @@ extension type const _AusFactory._(CountryAus _) implements CountryAus {
 }
 
 /// A class that represents the Australia country.
-class CountryAus extends WorldCountry {
+final class CountryAus extends WorldCountry {
   /// {@template sealed_world.country_aus_constructor}
   /// Creates a instance of [CountryAus] (Australia country).
   ///
@@ -46,15 +46,15 @@ class CountryAus extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 34.4),
         fifa: "AUS",
         car: const Car(sign: "AUS", isRightSide: false),
-        timezones: const [
-          "UTC+05:00",
-          "UTC+06:30",
-          "UTC+07:00",
-          "UTC+08:00",
-          "UTC+09:30",
-          "UTC+10:00",
-          "UTC+10:30",
-          "UTC+11:30",
+        utcOffsets: const [
+          UtcOffset(hours: 5),
+          UtcOffset(hours: 6, minutes: 30),
+          UtcOffset(hours: 7),
+          UtcOffset(hours: 8),
+          UtcOffset(hours: 9, minutes: 30),
+          UtcOffset(hours: 10),
+          UtcOffset(hours: 10, minutes: 30),
+          UtcOffset(hours: 11, minutes: 30),
         ],
         postalCode: const PostalCode(
           format: "####",

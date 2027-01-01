@@ -11,7 +11,7 @@ extension type const _GumFactory._(CountryGum _) implements CountryGum {
 }
 
 /// A class that represents the Guam country.
-class CountryGum extends WorldCountry {
+final class CountryGum extends WorldCountry {
   /// {@template sealed_world.country_gum_constructor}
   /// Creates a instance of [CountryGum] (Guam country).
   ///
@@ -47,7 +47,8 @@ class CountryGum extends WorldCountry {
         population: 168801,
         fifa: "GUM",
         car: const Car(sign: "USA"),
-        timezones: const ["UTC+10:00"],
+        utcOffsets: const [UtcOffset(hours: 10)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "969##",
           regExpPattern: r"^(969\d{2})$",

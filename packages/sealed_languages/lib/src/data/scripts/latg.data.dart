@@ -5,6 +5,7 @@ extension type const _LatgFactory._(ScriptLatg _) implements ScriptLatg {
 }
 
 /// A class that represents the Latin (Gaelic variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptLatg extends Script {
   /// {@template sealed_world.script_latg_constructor}
   /// Creates a instance of [ScriptLatg] (Latin (Gaelic variant) script).

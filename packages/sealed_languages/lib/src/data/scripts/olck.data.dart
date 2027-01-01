@@ -5,6 +5,7 @@ extension type const _OlckFactory._(ScriptOlck _) implements ScriptOlck {
 }
 
 /// A class that represents the Ol Chiki (Ol Cemet’, Ol, Santali) script.
+@pragma("vm:deeply-immutable")
 final class ScriptOlck extends Script {
   /// {@template sealed_world.script_olck_constructor}
   /// Creates a instance of [ScriptOlck]

@@ -11,7 +11,7 @@ extension type const _BvtFactory._(CountryBvt _) implements CountryBvt {
 }
 
 /// A class that represents the Bouvet Island country.
-class CountryBvt extends WorldCountry {
+final class CountryBvt extends WorldCountry {
   /// {@template sealed_world.country_bvt_constructor}
   /// Creates a instance of [CountryBvt] (Bouvet Island country).
   ///
@@ -44,7 +44,7 @@ class CountryBvt extends WorldCountry {
         ),
         population: 0,
         car: const Car(),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         hasCoatOfArms: false,
       );
   @override

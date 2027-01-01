@@ -5,6 +5,7 @@ extension type const _BengFactory._(ScriptBeng _) implements ScriptBeng {
 }
 
 /// A class that represents the Bengali (Bangla) script.
+@pragma("vm:deeply-immutable")
 final class ScriptBeng extends Script {
   /// {@template sealed_world.script_beng_constructor}
   /// Creates a instance of [ScriptBeng] (Bengali (Bangla) script).

@@ -11,7 +11,7 @@ extension type const _BelFactory._(CountryBel _) implements CountryBel {
 }
 
 /// A class that represents the Belgium country.
-class CountryBel extends WorldCountry {
+final class CountryBel extends WorldCountry {
   /// {@template sealed_world.country_bel_constructor}
   /// Creates a instance of [CountryBel] (Belgium country).
   ///
@@ -57,7 +57,7 @@ class CountryBel extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 27.2),
         fifa: "BEL",
         car: const Car(sign: "B"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

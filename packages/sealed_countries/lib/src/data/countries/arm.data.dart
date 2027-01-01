@@ -11,7 +11,7 @@ extension type const _ArmFactory._(CountryArm _) implements CountryArm {
 }
 
 /// A class that represents the Armenia country.
-class CountryArm extends WorldCountry {
+final class CountryArm extends WorldCountry {
   /// {@template sealed_world.country_arm_constructor}
   /// Creates a instance of [CountryArm] (Armenia country).
   ///
@@ -53,7 +53,7 @@ class CountryArm extends WorldCountry {
         gini: const Gini(year: 2022, coefficient: 27.9),
         fifa: "ARM",
         car: const Car(sign: "AM"),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

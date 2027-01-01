@@ -11,7 +11,7 @@ extension type const _EthFactory._(CountryEth _) implements CountryEth {
 }
 
 /// A class that represents the Ethiopia country.
-class CountryEth extends WorldCountry {
+final class CountryEth extends WorldCountry {
   /// {@template sealed_world.country_eth_constructor}
   /// Creates a instance of [CountryEth] (Ethiopia country).
   ///
@@ -53,7 +53,8 @@ class CountryEth extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 35),
         fifa: "ETH",
         car: const Car(sign: "ETH"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

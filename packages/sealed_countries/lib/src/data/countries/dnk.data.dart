@@ -11,7 +11,7 @@ extension type const _DnkFactory._(CountryDnk _) implements CountryDnk {
 }
 
 /// A class that represents the Denmark country.
-class CountryDnk extends WorldCountry {
+final class CountryDnk extends WorldCountry {
   /// {@template sealed_world.country_dnk_constructor}
   /// Creates a instance of [CountryDnk] (Denmark country).
   ///
@@ -52,12 +52,12 @@ class CountryDnk extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 28.2),
         fifa: "DEN",
         car: const Car(sign: "DK"),
-        timezones: const [
-          "UTC-04:00",
-          "UTC-03:00",
-          "UTC-01:00",
-          "UTC+00:00",
-          "UTC+01:00",
+        utcOffsets: const [
+          UtcOffset(hours: -4),
+          UtcOffset(hours: -3),
+          UtcOffset(hours: -1),
+          UtcOffset(),
+          UtcOffset(hours: 1),
         ],
         postalCode: const PostalCode(
           format: "####",

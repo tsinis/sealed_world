@@ -5,6 +5,7 @@ extension type const _SoyoFactory._(ScriptSoyo _) implements ScriptSoyo {
 }
 
 /// A class that represents the Soyombo script.
+@pragma("vm:deeply-immutable")
 final class ScriptSoyo extends Script {
   /// {@template sealed_world.script_soyo_constructor}
   /// Creates a instance of [ScriptSoyo] (Soyombo script).

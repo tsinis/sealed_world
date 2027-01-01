@@ -11,7 +11,7 @@ extension type const _CxrFactory._(CountryCxr _) implements CountryCxr {
 }
 
 /// A class that represents the Christmas Island country.
-class CountryCxr extends WorldCountry {
+final class CountryCxr extends WorldCountry {
   /// {@template sealed_world.country_cxr_constructor}
   /// Creates a instance of [CountryCxr] (Christmas Island country).
   ///
@@ -45,7 +45,7 @@ class CountryCxr extends WorldCountry {
         ),
         population: 1692,
         car: const Car(sign: "AUS", isRightSide: false),
-        timezones: const ["UTC+07:00"],
+        utcOffsets: const [UtcOffset(hours: 7)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

@@ -5,6 +5,7 @@ extension type const _AghbFactory._(ScriptAghb _) implements ScriptAghb {
 }
 
 /// A class that represents the Caucasian Albanian script.
+@pragma("vm:deeply-immutable")
 final class ScriptAghb extends Script {
   /// {@template sealed_world.script_aghb_constructor}
   /// Creates a instance of [ScriptAghb] (Caucasian Albanian script).

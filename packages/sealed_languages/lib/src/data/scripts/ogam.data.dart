@@ -5,6 +5,7 @@ extension type const _OgamFactory._(ScriptOgam _) implements ScriptOgam {
 }
 
 /// A class that represents the Ogham script.
+@pragma("vm:deeply-immutable")
 final class ScriptOgam extends Script {
   /// {@template sealed_world.script_ogam_constructor}
   /// Creates a instance of [ScriptOgam] (Ogham script).

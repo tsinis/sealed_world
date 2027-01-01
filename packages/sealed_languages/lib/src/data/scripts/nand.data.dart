@@ -5,6 +5,7 @@ extension type const _NandFactory._(ScriptNand _) implements ScriptNand {
 }
 
 /// A class that represents the Nandinagari script.
+@pragma("vm:deeply-immutable")
 final class ScriptNand extends Script {
   /// {@template sealed_world.script_nand_constructor}
   /// Creates a instance of [ScriptNand] (Nandinagari script).

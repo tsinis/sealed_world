@@ -11,7 +11,7 @@ extension type const _NiuFactory._(CountryNiu _) implements CountryNiu {
 }
 
 /// A class that represents the Niue country.
-class CountryNiu extends WorldCountry {
+final class CountryNiu extends WorldCountry {
   /// {@template sealed_world.country_niu_constructor}
   /// Creates a instance of [CountryNiu] (Niue country).
   ///
@@ -45,7 +45,7 @@ class CountryNiu extends WorldCountry {
         ),
         population: 1470,
         car: const Car(sign: "NZ", isRightSide: false),
-        timezones: const ["UTC-11:00"],
+        utcOffsets: const [UtcOffset(hours: -11)],
         hasCoatOfArms: false,
       );
   @override

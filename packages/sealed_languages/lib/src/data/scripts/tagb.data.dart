@@ -5,6 +5,7 @@ extension type const _TagbFactory._(ScriptTagb _) implements ScriptTagb {
 }
 
 /// A class that represents the Tagbanwa script.
+@pragma("vm:deeply-immutable")
 final class ScriptTagb extends Script {
   /// {@template sealed_world.script_tagb_constructor}
   /// Creates a instance of [ScriptTagb] (Tagbanwa script).

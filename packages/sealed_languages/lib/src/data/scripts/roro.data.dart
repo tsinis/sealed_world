@@ -5,6 +5,7 @@ extension type const _RoroFactory._(ScriptRoro _) implements ScriptRoro {
 }
 
 /// A class that represents the Rongorongo script.
+@pragma("vm:deeply-immutable")
 final class ScriptRoro extends Script {
   /// {@template sealed_world.script_roro_constructor}
   /// Creates a instance of [ScriptRoro] (Rongorongo script).

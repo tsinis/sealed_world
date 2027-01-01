@@ -11,7 +11,7 @@ extension type const _CypFactory._(CountryCyp _) implements CountryCyp {
 }
 
 /// A class that represents the Cyprus country.
-class CountryCyp extends WorldCountry {
+final class CountryCyp extends WorldCountry {
   /// {@template sealed_world.country_cyp_constructor}
   /// Creates a instance of [CountryCyp] (Cyprus country).
   ///
@@ -53,7 +53,7 @@ class CountryCyp extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 32.7),
         fifa: "CYP",
         car: const Car(sign: "CY", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

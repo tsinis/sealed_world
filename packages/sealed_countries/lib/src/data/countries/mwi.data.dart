@@ -11,7 +11,7 @@ extension type const _MwiFactory._(CountryMwi _) implements CountryMwi {
 }
 
 /// A class that represents the Malawi country.
-class CountryMwi extends WorldCountry {
+final class CountryMwi extends WorldCountry {
   /// {@template sealed_world.country_mwi_constructor}
   /// Creates a instance of [CountryMwi] (Malawi country).
   ///
@@ -48,7 +48,7 @@ class CountryMwi extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 44.7),
         fifa: "MWI",
         car: const Car(sign: "MW", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatMwk()];

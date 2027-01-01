@@ -11,7 +11,7 @@ extension type const _KwtFactory._(CountryKwt _) implements CountryKwt {
 }
 
 /// A class that represents the Kuwait country.
-class CountryKwt extends WorldCountry {
+final class CountryKwt extends WorldCountry {
   /// {@template sealed_world.country_kwt_constructor}
   /// Creates a instance of [CountryKwt] (Kuwait country).
   ///
@@ -46,8 +46,8 @@ class CountryKwt extends WorldCountry {
         population: 4270563,
         fifa: "KUW",
         car: const Car(sign: "KWT"),
-        timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.sunday,
+        utcOffsets: const [UtcOffset(hours: 3)],
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

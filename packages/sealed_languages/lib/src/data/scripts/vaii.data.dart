@@ -5,6 +5,7 @@ extension type const _VaiiFactory._(ScriptVaii _) implements ScriptVaii {
 }
 
 /// A class that represents the Vai script.
+@pragma("vm:deeply-immutable")
 final class ScriptVaii extends Script {
   /// {@template sealed_world.script_vaii_constructor}
   /// Creates a instance of [ScriptVaii] (Vai script).

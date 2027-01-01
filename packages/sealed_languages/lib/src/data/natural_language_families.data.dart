@@ -1,157 +1,183 @@
 part of "../model/language_family/submodels/natural_language_family.dart";
 
 /// A class that represents the Afro-Asiatic language family.
-final class AfroAsiatic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const AfroAsiatic() extends NaturalLanguageFamily {
   /// Creates an instance of the Afro-Asiatic language family.
-  const new() : super(name: "Afro-Asiatic");
+  this : super(name: "Afro-Asiatic");
 }
 
 /// A class that represents the Algonquian language family.
-final class Algonquian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Algonquian() extends NaturalLanguageFamily {
   /// Creates an instance of the Algonquian language family.
-  const new() : super(name: "Algonquian");
+  this : super(name: "Algonquian");
 }
 
 /// A class that represents the Austroasiatic language family.
-final class Austroasiatic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Austroasiatic() extends NaturalLanguageFamily {
   /// Creates an instance of the Austroasiatic language family.
-  const new() : super(name: "Austroasiatic");
+  this : super(name: "Austroasiatic");
 }
 
 /// A class that represents the Austronesian language family.
-final class Austronesian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Austronesian() extends NaturalLanguageFamily {
   /// Creates an instance of the Austronesian language family.
-  const new() : super(name: "Austronesian");
+  this : super(name: "Austronesian");
 }
 
 /// A class that represents the Aymaran language family.
-final class Aymaran extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Aymaran() extends NaturalLanguageFamily {
   /// Creates an instance of the Aymaran language family.
-  const new() : super(name: "Aymaran");
+  this : super(name: "Aymaran");
 }
 
 /// A class that represents the Constructed language family.
-final class Constructed extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Constructed() extends NaturalLanguageFamily {
   /// Creates an instance of the Constructed language family.
-  const new() : super(name: "Constructed");
+  this : super(name: "Constructed");
 }
 
 /// A class that represents the Creole language family.
-final class Creole extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Creole() extends NaturalLanguageFamily {
   /// Creates an instance of the Creole language family.
-  const new() : super(name: "Creole");
+  this : super(name: "Creole");
 }
 
 /// A class that represents the Dene-Yeniseian language family.
-final class DeneYeniseian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const DeneYeniseian() extends NaturalLanguageFamily {
   /// Creates an instance of the Dene-Yeniseian language family.
-  const new() : super(name: "Dene-Yeniseian");
+  this : super(name: "Dene-Yeniseian");
 }
 
 /// A class that represents the Dravidian language family.
-final class Dravidian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Dravidian() extends NaturalLanguageFamily {
   /// Creates an instance of the Dravidian language family.
-  const new() : super(name: "Dravidian");
+  this : super(name: "Dravidian");
 }
 
 /// A class that represents the Indo-European language family.
-final class IndoEuropean extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const IndoEuropean() extends NaturalLanguageFamily {
   /// Creates an instance of the Indo-European language family.
-  const new() : super(name: "Indo-European");
+  this : super(name: "Indo-European");
 }
 
 /// A class that represents the Japonic language family.
-final class Japonic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Japonic() extends NaturalLanguageFamily {
   /// Creates an instance of the Japonic language family.
-  const new() : super(name: "Japonic");
+  this : super(name: "Japonic");
 }
 
 /// A class that represents the Koreanic language family.
-final class Koreanic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Koreanic() extends NaturalLanguageFamily {
   /// Creates an instance of the Koreanic language family.
-  const new() : super(name: "Koreanic");
+  this : super(name: "Koreanic");
 }
 
 /// A class that represents the Language Isolate language family.
-final class LanguageIsolate extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const LanguageIsolate() extends NaturalLanguageFamily {
   /// Creates an instance of the Language Isolate language family.
-  const new() : super(name: "Language Isolate");
+  this : super(name: "Language Isolate");
 }
 
 /// A class that represents the Mongolic language family.
-final class Mongolic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Mongolic() extends NaturalLanguageFamily {
   /// Creates an instance of the Mongolic language family.
-  const new() : super(name: "Mongolic");
+  this : super(name: "Mongolic");
 }
 
 /// A class that represents the Niger-Congo language family.
-final class NigerCongo extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const NigerCongo() extends NaturalLanguageFamily {
   /// Creates an instance of the Niger-Congo language family.
-  const new() : super(name: "Niger-Congo");
+  this : super(name: "Niger-Congo");
 }
 
 /// A class that represents the Nilo-Saharan language family.
-final class NiloSaharan extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const NiloSaharan() extends NaturalLanguageFamily {
   /// Creates an instance of the Nilo-Saharan language family.
-  const new() : super(name: "Nilo-Saharan");
+  this : super(name: "Nilo-Saharan");
 }
 
 /// A class that represents the Northeast Caucasian language family.
-final class NortheastCaucasian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const NortheastCaucasian() extends NaturalLanguageFamily {
   /// Creates an instance of the Northeast Caucasian language family.
-  const new() : super(name: "Northeast Caucasian");
+  this : super(name: "Northeast Caucasian");
 }
 
 /// A class that represents the Northwest Caucasian language family.
-final class NorthwestCaucasian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const NorthwestCaucasian() extends NaturalLanguageFamily {
   /// Creates an instance of the Northwest Caucasian language family.
-  const new() : super(name: "Northwest Caucasian");
+  this : super(name: "Northwest Caucasian");
 }
 
 /// A class that represents the Quechuan language family.
-final class Quechuan extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Quechuan() extends NaturalLanguageFamily {
   /// Creates an instance of the Quechuan language family.
-  const new() : super(name: "Quechuan");
+  this : super(name: "Quechuan");
 }
 
 /// A class that represents the Sino-Tibetan language family.
-final class SinoTibetan extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const SinoTibetan() extends NaturalLanguageFamily {
   /// Creates an instance of the Sino-Tibetan language family.
-  const new() : super(name: "Sino-Tibetan");
+  this : super(name: "Sino-Tibetan");
 }
 
 /// A class that represents the South-Caucasian language family.
-final class SouthCaucasian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const SouthCaucasian() extends NaturalLanguageFamily {
   /// Creates an instance of the South-Caucasian language family.
-  const new() : super(name: "South-Caucasian");
+  this : super(name: "South-Caucasian");
 }
 
 /// A class that represents the Tai-Kadai language family.
-final class TaiKadai extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const TaiKadai() extends NaturalLanguageFamily {
   /// Creates an instance of the Tai-Kadai language family.
-  const new() : super(name: "Tai-Kadai");
+  this : super(name: "Tai-Kadai");
 }
 
 /// A class that represents the Tupian language family.
-final class Tupian extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Tupian() extends NaturalLanguageFamily {
   /// Creates an instance of the Tupian language family.
-  const new() : super(name: "Tupian");
+  this : super(name: "Tupian");
 }
 
 /// A class that represents the Turkic language family.
-final class Turkic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Turkic() extends NaturalLanguageFamily {
   /// Creates an instance of the Turkic language family.
-  const new() : super(name: "Turkic");
+  this : super(name: "Turkic");
 }
 
 /// A class that represents the Eskimo Aleut language family.
-final class EskimoAleut extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const EskimoAleut() extends NaturalLanguageFamily {
   /// Creates an instance of the Eskimo Aleut language family.
-  const new() : super(name: "Eskimo Aleut");
+  this : super(name: "Eskimo Aleut");
 }
 
 /// A class that represents the Uralic language family.
-final class Uralic extends NaturalLanguageFamily {
+@pragma("vm:deeply-immutable")
+final class const Uralic() extends NaturalLanguageFamily {
   /// Creates an instance of the Uralic language family.
-  const new() : super(name: "Uralic");
+  this : super(name: "Uralic");
 }

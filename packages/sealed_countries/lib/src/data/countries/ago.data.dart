@@ -11,7 +11,7 @@ extension type const _AgoFactory._(CountryAgo _) implements CountryAgo {
 }
 
 /// A class that represents the Angola country.
-class CountryAgo extends WorldCountry {
+final class CountryAgo extends WorldCountry {
   /// {@template sealed_world.country_ago_constructor}
   /// Creates a instance of [CountryAgo] (Angola country).
   ///
@@ -51,7 +51,7 @@ class CountryAgo extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 51.3),
         fifa: "ANG",
         car: const Car(sign: "ANG"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAoa()];

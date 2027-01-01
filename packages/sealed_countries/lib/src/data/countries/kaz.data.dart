@@ -11,7 +11,7 @@ extension type const _KazFactory._(CountryKaz _) implements CountryKaz {
 }
 
 /// A class that represents the Kazakhstan country.
-class CountryKaz extends WorldCountry {
+final class CountryKaz extends WorldCountry {
   /// {@template sealed_world.country_kaz_constructor}
   /// Creates a instance of [CountryKaz] (Kazakhstan country).
   ///
@@ -57,7 +57,7 @@ class CountryKaz extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 27.8),
         fifa: "KAZ",
         car: const Car(sign: "KZ"),
-        timezones: const ["UTC+05:00", "UTC+06:00"],
+        utcOffsets: const [UtcOffset(hours: 5), UtcOffset(hours: 6)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

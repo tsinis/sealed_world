@@ -5,6 +5,7 @@ extension type const _MrooFactory._(ScriptMroo _) implements ScriptMroo {
 }
 
 /// A class that represents the Mro, Mru script.
+@pragma("vm:deeply-immutable")
 final class ScriptMroo extends Script {
   /// {@template sealed_world.script_mroo_constructor}
   /// Creates a instance of [ScriptMroo] (Mro, Mru script).

@@ -11,7 +11,7 @@ extension type const _WsmFactory._(CountryWsm _) implements CountryWsm {
 }
 
 /// A class that represents the Samoa country.
-class CountryWsm extends WorldCountry {
+final class CountryWsm extends WorldCountry {
   /// {@template sealed_world.country_wsm_constructor}
   /// Creates a instance of [CountryWsm] (Samoa country).
   ///
@@ -50,7 +50,8 @@ class CountryWsm extends WorldCountry {
         gini: const Gini(year: 2013, coefficient: 38.7),
         fifa: "SAM",
         car: const Car(sign: "WS", isRightSide: false),
-        timezones: const ["UTC+13:00"],
+        utcOffsets: const [UtcOffset(hours: 13)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatWst()];

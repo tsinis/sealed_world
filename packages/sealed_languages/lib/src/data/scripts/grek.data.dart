@@ -5,6 +5,7 @@ extension type const _GrekFactory._(ScriptGrek _) implements ScriptGrek {
 }
 
 /// A class that represents the Greek script.
+@pragma("vm:deeply-immutable")
 final class ScriptGrek extends Script {
   /// {@template sealed_world.script_grek_constructor}
   /// Creates a instance of [ScriptGrek] (Greek script).

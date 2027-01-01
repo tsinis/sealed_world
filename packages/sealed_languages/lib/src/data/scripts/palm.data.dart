@@ -5,6 +5,7 @@ extension type const _PalmFactory._(ScriptPalm _) implements ScriptPalm {
 }
 
 /// A class that represents the Palmyrene script.
+@pragma("vm:deeply-immutable")
 final class ScriptPalm extends Script {
   /// {@template sealed_world.script_palm_constructor}
   /// Creates a instance of [ScriptPalm] (Palmyrene script).

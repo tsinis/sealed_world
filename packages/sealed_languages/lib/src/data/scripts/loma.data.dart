@@ -5,6 +5,7 @@ extension type const _LomaFactory._(ScriptLoma _) implements ScriptLoma {
 }
 
 /// A class that represents the Loma script.
+@pragma("vm:deeply-immutable")
 final class ScriptLoma extends Script {
   /// {@template sealed_world.script_loma_constructor}
   /// Creates a instance of [ScriptLoma] (Loma script).

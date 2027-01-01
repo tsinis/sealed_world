@@ -5,6 +5,7 @@ extension type const _ChrsFactory._(ScriptChrs _) implements ScriptChrs {
 }
 
 /// A class that represents the Chorasmian script.
+@pragma("vm:deeply-immutable")
 final class ScriptChrs extends Script {
   /// {@template sealed_world.script_chrs_constructor}
   /// Creates a instance of [ScriptChrs] (Chorasmian script).

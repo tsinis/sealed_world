@@ -11,7 +11,7 @@ extension type const _LvaFactory._(CountryLva _) implements CountryLva {
 }
 
 /// A class that represents the Latvia country.
-class CountryLva extends WorldCountry {
+final class CountryLva extends WorldCountry {
   /// {@template sealed_world.country_lva_constructor}
   /// Creates a instance of [CountryLva] (Latvia country).
   ///
@@ -47,7 +47,7 @@ class CountryLva extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 35.1),
         fifa: "LVA",
         car: const Car(sign: "LV"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "LV-####",
           regExpPattern: r"^(?:LV)*(\d{4})$",

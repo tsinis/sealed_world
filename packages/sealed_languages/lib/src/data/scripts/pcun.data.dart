@@ -5,6 +5,7 @@ extension type const _PcunFactory._(ScriptPcun _) implements ScriptPcun {
 }
 
 /// A class that represents the Proto-Cuneiform script.
+@pragma("vm:deeply-immutable")
 final class ScriptPcun extends Script {
   /// {@template sealed_world.script_pcun_constructor}
   /// Creates a instance of [ScriptPcun] (Proto-Cuneiform script).

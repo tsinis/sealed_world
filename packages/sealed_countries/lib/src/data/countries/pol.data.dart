@@ -11,7 +11,7 @@ extension type const _PolFactory._(CountryPol _) implements CountryPol {
 }
 
 /// A class that represents the Poland country.
-class CountryPol extends WorldCountry {
+final class CountryPol extends WorldCountry {
   /// {@template sealed_world.country_pol_constructor}
   /// Creates a instance of [CountryPol] (Poland country).
   ///
@@ -51,7 +51,7 @@ class CountryPol extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 30.2),
         fifa: "POL",
         car: const Car(sign: "PL"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(format: "##-###"),
       );
   @override

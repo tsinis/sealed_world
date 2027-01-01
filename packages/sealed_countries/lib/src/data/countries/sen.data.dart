@@ -11,7 +11,7 @@ extension type const _SenFactory._(CountrySen _) implements CountrySen {
 }
 
 /// A class that represents the Senegal country.
-class CountrySen extends WorldCountry {
+final class CountrySen extends WorldCountry {
   /// {@template sealed_world.country_sen_constructor}
   /// Creates a instance of [CountrySen] (Senegal country).
   ///
@@ -51,7 +51,7 @@ class CountrySen extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 40.3),
         fifa: "SEN",
         car: const Car(sign: "SN"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(),
       );
   @override

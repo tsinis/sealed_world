@@ -11,7 +11,7 @@ extension type const _ComFactory._(CountryCom _) implements CountryCom {
 }
 
 /// A class that represents the Comoros country.
-class CountryCom extends WorldCountry {
+final class CountryCom extends WorldCountry {
   /// {@template sealed_world.country_com_constructor}
   /// Creates a instance of [CountryCom] (Comoros country).
   ///
@@ -52,7 +52,7 @@ class CountryCom extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 45.3),
         fifa: "COM",
         car: const Car(sign: "COM"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatKmf()];

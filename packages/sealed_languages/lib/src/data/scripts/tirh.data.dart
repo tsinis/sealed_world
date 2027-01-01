@@ -5,6 +5,7 @@ extension type const _TirhFactory._(ScriptTirh _) implements ScriptTirh {
 }
 
 /// A class that represents the Tirhuta script.
+@pragma("vm:deeply-immutable")
 final class ScriptTirh extends Script {
   /// {@template sealed_world.script_tirh_constructor}
   /// Creates a instance of [ScriptTirh] (Tirhuta script).

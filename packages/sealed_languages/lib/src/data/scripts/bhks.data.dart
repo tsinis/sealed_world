@@ -5,6 +5,7 @@ extension type const _BhksFactory._(ScriptBhks _) implements ScriptBhks {
 }
 
 /// A class that represents the Bhaiksuki script.
+@pragma("vm:deeply-immutable")
 final class ScriptBhks extends Script {
   /// {@template sealed_world.script_bhks_constructor}
   /// Creates a instance of [ScriptBhks] (Bhaiksuki script).

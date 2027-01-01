@@ -11,7 +11,7 @@ extension type const _GeoFactory._(CountryGeo _) implements CountryGeo {
 }
 
 /// A class that represents the Georgia country.
-class CountryGeo extends WorldCountry {
+final class CountryGeo extends WorldCountry {
   /// {@template sealed_world.country_geo_constructor}
   /// Creates a instance of [CountryGeo] (Georgia country).
   ///
@@ -47,7 +47,7 @@ class CountryGeo extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 35.9),
         fifa: "GEO",
         car: const Car(sign: "GE"),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

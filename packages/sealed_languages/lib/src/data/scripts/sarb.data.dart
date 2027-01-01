@@ -5,6 +5,7 @@ extension type const _SarbFactory._(ScriptSarb _) implements ScriptSarb {
 }
 
 /// A class that represents the Old South Arabian script.
+@pragma("vm:deeply-immutable")
 final class ScriptSarb extends Script {
   /// {@template sealed_world.script_sarb_constructor}
   /// Creates a instance of [ScriptSarb] (Old South Arabian script).

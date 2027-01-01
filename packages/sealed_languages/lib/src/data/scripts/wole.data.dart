@@ -5,6 +5,7 @@ extension type const _WoleFactory._(ScriptWole _) implements ScriptWole {
 }
 
 /// A class that represents the Woleai script.
+@pragma("vm:deeply-immutable")
 final class ScriptWole extends Script {
   /// {@template sealed_world.script_wole_constructor}
   /// Creates a instance of [ScriptWole] (Woleai script).

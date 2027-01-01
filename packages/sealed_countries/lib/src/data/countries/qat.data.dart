@@ -11,7 +11,7 @@ extension type const _QatFactory._(CountryQat _) implements CountryQat {
 }
 
 /// A class that represents the Qatar country.
-class CountryQat extends WorldCountry {
+final class CountryQat extends WorldCountry {
   /// {@template sealed_world.country_qat_constructor}
   /// Creates a instance of [CountryQat] (Qatar country).
   ///
@@ -46,8 +46,8 @@ class CountryQat extends WorldCountry {
         population: 2881060,
         fifa: "QAT",
         car: const Car(sign: "Q"),
-        timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.sunday,
+        utcOffsets: const [UtcOffset(hours: 3)],
+        startOfWeek: Weekday.saturday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatQar()];

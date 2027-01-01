@@ -5,6 +5,7 @@ extension type const _DuplFactory._(ScriptDupl _) implements ScriptDupl {
 }
 
 /// A class that represents the Duployan shorthand, Duployan stenography script.
+@pragma("vm:deeply-immutable")
 final class ScriptDupl extends Script {
   /// {@template sealed_world.script_dupl_constructor}
   /// Creates a instance of [ScriptDupl] (Duployan shorthand, Duployan

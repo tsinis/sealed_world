@@ -11,7 +11,7 @@ extension type const _RwaFactory._(CountryRwa _) implements CountryRwa {
 }
 
 /// A class that represents the Rwanda country.
-class CountryRwa extends WorldCountry {
+final class CountryRwa extends WorldCountry {
   /// {@template sealed_world.country_rwa_constructor}
   /// Creates a instance of [CountryRwa] (Rwanda country).
   ///
@@ -53,7 +53,7 @@ class CountryRwa extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 43.7),
         fifa: "RWA",
         car: const Car(sign: "RWA"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatRwf()];

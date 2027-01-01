@@ -5,6 +5,7 @@ extension type const _SunuFactory._(ScriptSunu _) implements ScriptSunu {
 }
 
 /// A class that represents the Sunuwar script.
+@pragma("vm:deeply-immutable")
 final class ScriptSunu extends Script {
   /// {@template sealed_world.script_sunu_constructor}
   /// Creates a instance of [ScriptSunu] (Sunuwar script).

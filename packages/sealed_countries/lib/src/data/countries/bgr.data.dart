@@ -11,7 +11,7 @@ extension type const _BgrFactory._(CountryBgr _) implements CountryBgr {
 }
 
 /// A class that represents the Bulgaria country.
-class CountryBgr extends WorldCountry {
+final class CountryBgr extends WorldCountry {
   /// {@template sealed_world.country_bgr_constructor}
   /// Creates a instance of [CountryBgr] (Bulgaria country).
   ///
@@ -51,7 +51,7 @@ class CountryBgr extends WorldCountry {
         gini: const Gini(year: 2022, coefficient: 38.2),
         fifa: "BUL",
         car: const Car(sign: "BG"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

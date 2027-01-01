@@ -11,7 +11,7 @@ extension type const _HrvFactory._(CountryHrv _) implements CountryHrv {
 }
 
 /// A class that represents the Croatia country.
-class CountryHrv extends WorldCountry {
+final class CountryHrv extends WorldCountry {
   /// {@template sealed_world.country_hrv_constructor}
   /// Creates a instance of [CountryHrv] (Croatia country).
   ///
@@ -52,7 +52,7 @@ class CountryHrv extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 29.7),
         fifa: "CRO",
         car: const Car(sign: "HR"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "HR-#####",
           regExpPattern: r"^(?:HR)*(\d{5})$",

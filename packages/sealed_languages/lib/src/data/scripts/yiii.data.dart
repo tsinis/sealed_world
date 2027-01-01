@@ -5,6 +5,7 @@ extension type const _YiiiFactory._(ScriptYiii _) implements ScriptYiii {
 }
 
 /// A class that represents the Yi script.
+@pragma("vm:deeply-immutable")
 final class ScriptYiii extends Script {
   /// {@template sealed_world.script_yiii_constructor}
   /// Creates a instance of [ScriptYiii] (Yi script).

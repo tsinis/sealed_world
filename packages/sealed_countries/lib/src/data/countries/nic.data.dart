@@ -11,7 +11,7 @@ extension type const _NicFactory._(CountryNic _) implements CountryNic {
 }
 
 /// A class that represents the Nicaragua country.
-class CountryNic extends WorldCountry {
+final class CountryNic extends WorldCountry {
   /// {@template sealed_world.country_nic_constructor}
   /// Creates a instance of [CountryNic] (Nicaragua country).
   ///
@@ -51,7 +51,8 @@ class CountryNic extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 46.2),
         fifa: "NCA",
         car: const Car(sign: "NIC"),
-        timezones: const ["UTC-06:00"],
+        utcOffsets: const [UtcOffset(hours: -6)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "###-###-#",
           regExpPattern: r"^(\d{7})$",

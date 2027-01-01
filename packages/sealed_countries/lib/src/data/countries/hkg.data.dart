@@ -11,7 +11,7 @@ extension type const _HkgFactory._(CountryHkg _) implements CountryHkg {
 }
 
 /// A class that represents the Hong Kong country.
-class CountryHkg extends WorldCountry {
+final class CountryHkg extends WorldCountry {
   /// {@template sealed_world.country_hkg_constructor}
   /// Creates a instance of [CountryHkg] (Hong Kong country).
   ///
@@ -50,7 +50,8 @@ class CountryHkg extends WorldCountry {
         population: 7500700,
         fifa: "HKG",
         car: const Car(sign: "HK", isRightSide: false),
-        timezones: const ["UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 8)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatHkd()];

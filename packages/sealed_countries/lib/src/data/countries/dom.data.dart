@@ -11,7 +11,7 @@ extension type const _DomFactory._(CountryDom _) implements CountryDom {
 }
 
 /// A class that represents the Dominican Republic country.
-class CountryDom extends WorldCountry {
+final class CountryDom extends WorldCountry {
   /// {@template sealed_world.country_dom_constructor}
   /// Creates a instance of [CountryDom] (Dominican Republic country).
   ///
@@ -47,7 +47,8 @@ class CountryDom extends WorldCountry {
         gini: const Gini(year: 2022, coefficient: 37),
         fifa: "DOM",
         car: const Car(sign: "DOM"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

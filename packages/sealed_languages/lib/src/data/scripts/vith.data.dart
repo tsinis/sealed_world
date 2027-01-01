@@ -5,6 +5,7 @@ extension type const _VithFactory._(ScriptVith _) implements ScriptVith {
 }
 
 /// A class that represents the Vithkuqi script.
+@pragma("vm:deeply-immutable")
 final class ScriptVith extends Script {
   /// {@template sealed_world.script_vith_constructor}
   /// Creates a instance of [ScriptVith] (Vithkuqi script).

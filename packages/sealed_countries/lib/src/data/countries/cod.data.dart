@@ -11,7 +11,7 @@ extension type const _CodFactory._(CountryCod _) implements CountryCod {
 }
 
 /// A class that represents the DR Congo country.
-class CountryCod extends WorldCountry {
+final class CountryCod extends WorldCountry {
   /// {@template sealed_world.country_cod_constructor}
   /// Creates a instance of [CountryCod] (DR Congo country).
   ///
@@ -63,7 +63,7 @@ class CountryCod extends WorldCountry {
         gini: const Gini(year: 2012, coefficient: 42.1),
         fifa: "COD",
         car: const Car(sign: "CGO"),
-        timezones: const ["UTC+01:00", "UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 1), UtcOffset(hours: 2)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatCdf()];

@@ -6,6 +6,7 @@ extension type const _HrktFactory._(ScriptHrkt _) implements ScriptHrkt {
 
 /// A class that represents the Japanese syllabaries
 /// (alias for Hiragana + Katakana) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHrkt extends Script {
   /// {@template sealed_world.script_hrkt_constructor}
   /// Creates a instance of [ScriptHrkt] (Japanese syllabaries

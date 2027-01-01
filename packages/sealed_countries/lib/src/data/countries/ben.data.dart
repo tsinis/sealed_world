@@ -11,7 +11,7 @@ extension type const _BenFactory._(CountryBen _) implements CountryBen {
 }
 
 /// A class that represents the Benin country.
-class CountryBen extends WorldCountry {
+final class CountryBen extends WorldCountry {
   /// {@template sealed_world.country_ben_constructor}
   /// Creates a instance of [CountryBen] (Benin country).
   ///
@@ -47,7 +47,7 @@ class CountryBen extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 47.8),
         fifa: "BEN",
         car: const Car(sign: "DY"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXof()];

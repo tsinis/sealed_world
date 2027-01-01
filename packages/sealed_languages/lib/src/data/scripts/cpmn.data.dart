@@ -5,6 +5,7 @@ extension type const _CpmnFactory._(ScriptCpmn _) implements ScriptCpmn {
 }
 
 /// A class that represents the Cypro-Minoan script.
+@pragma("vm:deeply-immutable")
 final class ScriptCpmn extends Script {
   /// {@template sealed_world.script_cpmn_constructor}
   /// Creates a instance of [ScriptCpmn] (Cypro-Minoan script).

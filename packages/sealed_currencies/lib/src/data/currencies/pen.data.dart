@@ -17,8 +17,6 @@ final class FiatPen extends FiatCurrency {
     : super(
         code: "PEN",
         name: "Peruvian Sol",
-        decimalMark: ",",
-        thousandsSeparator: ".",
         symbol: "S/",
         htmlEntity: "S/",
         codeNumeric: "604",

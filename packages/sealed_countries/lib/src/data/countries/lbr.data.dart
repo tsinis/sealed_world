@@ -11,7 +11,7 @@ extension type const _LbrFactory._(CountryLbr _) implements CountryLbr {
 }
 
 /// A class that represents the Liberia country.
-class CountryLbr extends WorldCountry {
+final class CountryLbr extends WorldCountry {
   /// {@template sealed_world.country_lbr_constructor}
   /// Creates a instance of [CountryLbr] (Liberia country).
   ///
@@ -47,7 +47,7 @@ class CountryLbr extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 35.3),
         fifa: "LBR",
         car: const Car(sign: "LB"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

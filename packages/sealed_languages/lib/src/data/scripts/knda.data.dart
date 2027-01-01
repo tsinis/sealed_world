@@ -5,6 +5,7 @@ extension type const _KndaFactory._(ScriptKnda _) implements ScriptKnda {
 }
 
 /// A class that represents the Kannada script.
+@pragma("vm:deeply-immutable")
 final class ScriptKnda extends Script {
   /// {@template sealed_world.script_knda_constructor}
   /// Creates a instance of [ScriptKnda] (Kannada script).

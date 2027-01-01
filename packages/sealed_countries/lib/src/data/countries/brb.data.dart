@@ -11,7 +11,7 @@ extension type const _BrbFactory._(CountryBrb _) implements CountryBrb {
 }
 
 /// A class that represents the Barbados country.
-class CountryBrb extends WorldCountry {
+final class CountryBrb extends WorldCountry {
   /// {@template sealed_world.country_brb_constructor}
   /// Creates a instance of [CountryBrb] (Barbados country).
   ///
@@ -45,7 +45,7 @@ class CountryBrb extends WorldCountry {
         population: 287371,
         fifa: "BRB",
         car: const Car(sign: "BDS", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         postalCode: const PostalCode(
           format: "BB#####",
           regExpPattern: r"^(?:BB)*(\d{5})$",

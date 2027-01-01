@@ -5,6 +5,7 @@ extension type const _KitlFactory._(ScriptKitl _) implements ScriptKitl {
 }
 
 /// A class that represents the Khitan large script script.
+@pragma("vm:deeply-immutable")
 final class ScriptKitl extends Script {
   /// {@template sealed_world.script_kitl_constructor}
   /// Creates a instance of [ScriptKitl] (Khitan large script script).

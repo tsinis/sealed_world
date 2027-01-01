@@ -5,6 +5,7 @@ extension type const _TnsaFactory._(ScriptTnsa _) implements ScriptTnsa {
 }
 
 /// A class that represents the Tangsa script.
+@pragma("vm:deeply-immutable")
 final class ScriptTnsa extends Script {
   /// {@template sealed_world.script_tnsa_constructor}
   /// Creates a instance of [ScriptTnsa] (Tangsa script).

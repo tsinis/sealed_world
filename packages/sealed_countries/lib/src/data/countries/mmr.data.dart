@@ -11,7 +11,7 @@ extension type const _MmrFactory._(CountryMmr _) implements CountryMmr {
 }
 
 /// A class that represents the Myanmar country.
-class CountryMmr extends WorldCountry {
+final class CountryMmr extends WorldCountry {
   /// {@template sealed_world.country_mmr_constructor}
   /// Creates a instance of [CountryMmr] (Myanmar country).
   ///
@@ -52,7 +52,8 @@ class CountryMmr extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 30.7),
         fifa: "MYA",
         car: const Car(sign: "BUR"),
-        timezones: const ["UTC+06:30"],
+        utcOffsets: const [UtcOffset(hours: 6, minutes: 30)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

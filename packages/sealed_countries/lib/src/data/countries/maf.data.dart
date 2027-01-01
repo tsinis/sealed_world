@@ -11,7 +11,7 @@ extension type const _MafFactory._(CountryMaf _) implements CountryMaf {
 }
 
 /// A class that represents the Saint Martin country.
-class CountryMaf extends WorldCountry {
+final class CountryMaf extends WorldCountry {
   /// {@template sealed_world.country_maf_constructor}
   /// Creates a instance of [CountryMaf] (Saint Martin country).
   ///
@@ -51,7 +51,7 @@ class CountryMaf extends WorldCountry {
         ),
         population: 31477,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(),
       );

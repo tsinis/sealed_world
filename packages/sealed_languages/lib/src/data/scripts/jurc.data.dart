@@ -5,6 +5,7 @@ extension type const _JurcFactory._(ScriptJurc _) implements ScriptJurc {
 }
 
 /// A class that represents the Jurchen script.
+@pragma("vm:deeply-immutable")
 final class ScriptJurc extends Script {
   /// {@template sealed_world.script_jurc_constructor}
   /// Creates a instance of [ScriptJurc] (Jurchen script).

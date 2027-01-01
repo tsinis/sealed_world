@@ -11,7 +11,7 @@ extension type const _JorFactory._(CountryJor _) implements CountryJor {
 }
 
 /// A class that represents the Jordan country.
-class CountryJor extends WorldCountry {
+final class CountryJor extends WorldCountry {
   /// {@template sealed_world.country_jor_constructor}
   /// Creates a instance of [CountryJor] (Jordan country).
   ///
@@ -51,8 +51,8 @@ class CountryJor extends WorldCountry {
         gini: const Gini(year: 2010, coefficient: 33.7),
         fifa: "JOR",
         car: const Car(sign: "HKJ"),
-        timezones: const ["UTC+03:00"],
-        startOfWeek: Weekday.sunday,
+        utcOffsets: const [UtcOffset(hours: 3)],
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

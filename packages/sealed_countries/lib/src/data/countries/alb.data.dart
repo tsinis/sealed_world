@@ -11,7 +11,7 @@ extension type const _AlbFactory._(CountryAlb _) implements CountryAlb {
 }
 
 /// A class that represents the Albania country.
-class CountryAlb extends WorldCountry {
+final class CountryAlb extends WorldCountry {
   /// {@template sealed_world.country_alb_constructor}
   /// Creates a instance of [CountryAlb] (Albania country).
   ///
@@ -47,7 +47,7 @@ class CountryAlb extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 33.2),
         fifa: "ALB",
         car: const Car(sign: "AL"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAll()];

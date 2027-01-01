@@ -1,4 +1,7 @@
 import "package:sealed_currencies/sealed_currencies.dart";
+// ignore: implementation_imports, shared helper hidden from the public API.
+import "package:sealed_languages/src/helpers/extensions/sealed_world_iterable_extension.dart"
+    show SealedWorldIterableExtension;
 
 import "world_bloc.dart";
 

@@ -5,6 +5,7 @@ extension type const _RjngFactory._(ScriptRjng _) implements ScriptRjng {
 }
 
 /// A class that represents the Rejang (Redjang, Kaganga) script.
+@pragma("vm:deeply-immutable")
 final class ScriptRjng extends Script {
   /// {@template sealed_world.script_rjng_constructor}
   /// Creates a instance of [ScriptRjng] (Rejang (Redjang, Kaganga) script).

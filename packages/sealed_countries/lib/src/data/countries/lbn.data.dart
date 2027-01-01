@@ -11,7 +11,7 @@ extension type const _LbnFactory._(CountryLbn _) implements CountryLbn {
 }
 
 /// A class that represents the Lebanon country.
-class CountryLbn extends WorldCountry {
+final class CountryLbn extends WorldCountry {
   /// {@template sealed_world.country_lbn_constructor}
   /// Creates a instance of [CountryLbn] (Lebanon country).
   ///
@@ -51,7 +51,7 @@ class CountryLbn extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 31.8),
         fifa: "LBN",
         car: const Car(sign: "RL"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "#### ####|####",
           regExpPattern: r"^(\d{4}(\d{4})?)$",

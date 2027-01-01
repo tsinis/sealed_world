@@ -11,7 +11,7 @@ extension type const _GmbFactory._(CountryGmb _) implements CountryGmb {
 }
 
 /// A class that represents the Gambia country.
-class CountryGmb extends WorldCountry {
+final class CountryGmb extends WorldCountry {
   /// {@template sealed_world.country_gmb_constructor}
   /// Creates a instance of [CountryGmb] (Gambia country).
   ///
@@ -47,7 +47,7 @@ class CountryGmb extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 35.9),
         fifa: "GAM",
         car: const Car(sign: "WAG"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGmd()];

@@ -11,7 +11,7 @@ extension type const _UsaFactory._(CountryUsa _) implements CountryUsa {
 }
 
 /// A class that represents the United States country.
-class CountryUsa extends WorldCountry {
+final class CountryUsa extends WorldCountry {
   /// {@template sealed_world.country_usa_constructor}
   /// Creates a instance of [CountryUsa] (United States country).
   ///
@@ -368,18 +368,18 @@ class CountryUsa extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 41.4),
         fifa: "USA",
         car: const Car(sign: "USA"),
-        timezones: const [
-          "UTC-12:00",
-          "UTC-11:00",
-          "UTC-10:00",
-          "UTC-09:00",
-          "UTC-08:00",
-          "UTC-07:00",
-          "UTC-06:00",
-          "UTC-05:00",
-          "UTC-04:00",
-          "UTC+10:00",
-          "UTC+12:00",
+        utcOffsets: const [
+          UtcOffset(hours: -12),
+          UtcOffset(hours: -11),
+          UtcOffset(hours: -10),
+          UtcOffset(hours: -9),
+          UtcOffset(hours: -8),
+          UtcOffset(hours: -7),
+          UtcOffset(hours: -6),
+          UtcOffset(hours: -5),
+          UtcOffset(hours: -4),
+          UtcOffset(hours: 10),
+          UtcOffset(hours: 12),
         ],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(

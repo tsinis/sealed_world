@@ -11,7 +11,7 @@ extension type const _SyrFactory._(CountrySyr _) implements CountrySyr {
 }
 
 /// A class that represents the Syria country.
-class CountrySyr extends WorldCountry {
+final class CountrySyr extends WorldCountry {
   /// {@template sealed_world.country_syr_constructor}
   /// Creates a instance of [CountrySyr] (Syria country).
   ///
@@ -51,7 +51,8 @@ class CountrySyr extends WorldCountry {
         gini: const Gini(year: 2003, coefficient: 37.5),
         fifa: "SYR",
         car: const Car(sign: "SYR"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
+        startOfWeek: Weekday.saturday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatSyp()];

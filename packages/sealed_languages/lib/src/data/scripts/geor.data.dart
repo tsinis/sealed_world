@@ -5,6 +5,7 @@ extension type const _GeorFactory._(ScriptGeor _) implements ScriptGeor {
 }
 
 /// A class that represents the Georgian (Mkhedruli and Mtavruli) script.
+@pragma("vm:deeply-immutable")
 final class ScriptGeor extends Script {
   /// {@template sealed_world.script_geor_constructor}
   /// Creates a instance of [ScriptGeor] (Georgian (Mkhedruli and Mtavruli)

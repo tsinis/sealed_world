@@ -5,6 +5,7 @@ extension type const _SinhFactory._(ScriptSinh _) implements ScriptSinh {
 }
 
 /// A class that represents the Sinhala script.
+@pragma("vm:deeply-immutable")
 final class ScriptSinh extends Script {
   /// {@template sealed_world.script_sinh_constructor}
   /// Creates a instance of [ScriptSinh] (Sinhala script).

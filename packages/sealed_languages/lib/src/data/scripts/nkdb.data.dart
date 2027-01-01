@@ -6,6 +6,7 @@ extension type const _NkdbFactory._(ScriptNkdb _) implements ScriptNkdb {
 
 /// A class that represents the Naxi Dongba (na²¹ɕi³³ to³³ba²¹, Nakhi Tomba)
 /// script.
+@pragma("vm:deeply-immutable")
 final class ScriptNkdb extends Script {
   /// {@template sealed_world.script_nkdb_constructor}
   /// Creates a instance of [ScriptNkdb]

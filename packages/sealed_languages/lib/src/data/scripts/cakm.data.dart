@@ -5,6 +5,7 @@ extension type const _CakmFactory._(ScriptCakm _) implements ScriptCakm {
 }
 
 /// A class that represents the Chakma script.
+@pragma("vm:deeply-immutable")
 final class ScriptCakm extends Script {
   /// {@template sealed_world.script_cakm_constructor}
   /// Creates a instance of [ScriptCakm] (Chakma script).

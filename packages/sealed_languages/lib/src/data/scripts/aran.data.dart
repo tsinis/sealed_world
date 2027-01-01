@@ -5,6 +5,7 @@ extension type const _AranFactory._(ScriptAran _) implements ScriptAran {
 }
 
 /// A class that represents the Arabic (Nastaliq variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptAran extends Script {
   /// {@template sealed_world.script_aran_constructor}
   /// Creates a instance of [ScriptAran] (Arabic (Nastaliq variant) script).

@@ -11,7 +11,7 @@ extension type const _VenFactory._(CountryVen _) implements CountryVen {
 }
 
 /// A class that represents the Venezuela country.
-class CountryVen extends WorldCountry {
+final class CountryVen extends WorldCountry {
   /// {@template sealed_world.country_ven_constructor}
   /// Creates a instance of [CountryVen] (Venezuela country).
   ///
@@ -52,7 +52,8 @@ class CountryVen extends WorldCountry {
         gini: const Gini(year: 2006, coefficient: 44.8),
         fifa: "VEN",
         car: const Car(sign: "YV"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

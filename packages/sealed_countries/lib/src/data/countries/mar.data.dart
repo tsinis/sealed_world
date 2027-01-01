@@ -11,7 +11,7 @@ extension type const _MarFactory._(CountryMar _) implements CountryMar {
 }
 
 /// A class that represents the Morocco country.
-class CountryMar extends WorldCountry {
+final class CountryMar extends WorldCountry {
   /// {@template sealed_world.country_mar_constructor}
   /// Creates a instance of [CountryMar] (Morocco country).
   ///
@@ -51,7 +51,7 @@ class CountryMar extends WorldCountry {
         gini: const Gini(year: 2013, coefficient: 39.5),
         fifa: "MAR",
         car: const Car(sign: "MA"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(),
       );
   @override

@@ -11,7 +11,7 @@ extension type const _LcaFactory._(CountryLca _) implements CountryLca {
 }
 
 /// A class that represents the Saint Lucia country.
-class CountryLca extends WorldCountry {
+final class CountryLca extends WorldCountry {
   /// {@template sealed_world.country_lca_constructor}
   /// Creates a instance of [CountryLca] (Saint Lucia country).
   ///
@@ -46,7 +46,7 @@ class CountryLca extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 51.2),
         fifa: "LCA",
         car: const Car(sign: "WL", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

@@ -11,7 +11,7 @@ extension type const _BihFactory._(CountryBih _) implements CountryBih {
 }
 
 /// A class that represents the Bosnia and Herzegovina country.
-class CountryBih extends WorldCountry {
+final class CountryBih extends WorldCountry {
   /// {@template sealed_world.country_bih_constructor}
   /// Creates a instance of [CountryBih] (Bosnia and Herzegovina country).
   ///
@@ -48,7 +48,7 @@ class CountryBih extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 33),
         fifa: "BIH",
         car: const Car(sign: "BIH"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(),
       );
   @override

@@ -17,12 +17,21 @@ final class FiatRsd extends FiatCurrency {
     : super(
         code: "RSD",
         name: "Serbian Dinar",
+        decimalMark: ",",
+        thousandsSeparator: ".",
         symbol: "РСД",
-        alternateSymbols: const ["RSD", "din", "дин"],
+        alternateSymbols: const [
+          "RSD",
+          "din",
+          "дин",
+          "din.",
+          "DIN",
+          "Din",
+          "дин.",
+        ],
         codeNumeric: "941",
         namesNative: const ["Српски динар", "Srpski dinar"],
         smallestDenomination: 100,
         subunit: "Para",
-        unitFirst: true,
       );
 }

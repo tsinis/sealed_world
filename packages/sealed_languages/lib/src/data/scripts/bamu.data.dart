@@ -5,6 +5,7 @@ extension type const _BamuFactory._(ScriptBamu _) implements ScriptBamu {
 }
 
 /// A class that represents the Bamum script.
+@pragma("vm:deeply-immutable")
 final class ScriptBamu extends Script {
   /// {@template sealed_world.script_bamu_constructor}
   /// Creates a instance of [ScriptBamu] (Bamum script).

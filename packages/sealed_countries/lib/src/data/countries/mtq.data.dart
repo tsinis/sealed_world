@@ -11,7 +11,7 @@ extension type const _MtqFactory._(CountryMtq _) implements CountryMtq {
 }
 
 /// A class that represents the Martinique country.
-class CountryMtq extends WorldCountry {
+final class CountryMtq extends WorldCountry {
   /// {@template sealed_world.country_mtq_constructor}
   /// Creates a instance of [CountryMtq] (Martinique country).
   ///
@@ -45,7 +45,7 @@ class CountryMtq extends WorldCountry {
         ),
         population: 378243,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         postalCode: const PostalCode(),
       );
   @override

@@ -5,6 +5,7 @@ extension type const _MymrFactory._(ScriptMymr _) implements ScriptMymr {
 }
 
 /// A class that represents the Myanmar (Burmese) script.
+@pragma("vm:deeply-immutable")
 final class ScriptMymr extends Script {
   /// {@template sealed_world.script_mymr_constructor}
   /// Creates a instance of [ScriptMymr] (Myanmar (Burmese) script).

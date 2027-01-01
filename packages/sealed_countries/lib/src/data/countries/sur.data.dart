@@ -11,7 +11,7 @@ extension type const _SurFactory._(CountrySur _) implements CountrySur {
 }
 
 /// A class that represents the Suriname country.
-class CountrySur extends WorldCountry {
+final class CountrySur extends WorldCountry {
   /// {@template sealed_world.country_sur_constructor}
   /// Creates a instance of [CountrySur] (Suriname country).
   ///
@@ -53,7 +53,7 @@ class CountrySur extends WorldCountry {
         gini: const Gini(year: 1999, coefficient: 57.9),
         fifa: "SUR",
         car: const Car(sign: "SME", isRightSide: false),
-        timezones: const ["UTC-03:00"],
+        utcOffsets: const [UtcOffset(hours: -3)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatSrd()];

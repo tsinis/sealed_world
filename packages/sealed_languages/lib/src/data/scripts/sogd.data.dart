@@ -5,6 +5,7 @@ extension type const _SogdFactory._(ScriptSogd _) implements ScriptSogd {
 }
 
 /// A class that represents the Sogdian script.
+@pragma("vm:deeply-immutable")
 final class ScriptSogd extends Script {
   /// {@template sealed_world.script_sogd_constructor}
   /// Creates a instance of [ScriptSogd] (Sogdian script).

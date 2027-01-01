@@ -5,6 +5,7 @@ extension type const _LydiFactory._(ScriptLydi _) implements ScriptLydi {
 }
 
 /// A class that represents the Lydian script.
+@pragma("vm:deeply-immutable")
 final class ScriptLydi extends Script {
   /// {@template sealed_world.script_lydi_constructor}
   /// Creates a instance of [ScriptLydi] (Lydian script).

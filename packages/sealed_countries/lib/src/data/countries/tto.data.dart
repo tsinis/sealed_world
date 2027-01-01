@@ -11,7 +11,7 @@ extension type const _TtoFactory._(CountryTto _) implements CountryTto {
 }
 
 /// A class that represents the Trinidad and Tobago country.
-class CountryTto extends WorldCountry {
+final class CountryTto extends WorldCountry {
   /// {@template sealed_world.country_tto_constructor}
   /// Creates a instance of [CountryTto] (Trinidad and Tobago country).
   ///
@@ -46,7 +46,8 @@ class CountryTto extends WorldCountry {
         gini: const Gini(year: 1992, coefficient: 40.3),
         fifa: "TRI",
         car: const Car(sign: "TT", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatTtd()];

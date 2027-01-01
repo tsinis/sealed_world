@@ -11,7 +11,7 @@ extension type const _SweFactory._(CountrySwe _) implements CountrySwe {
 }
 
 /// A class that represents the Sweden country.
-class CountrySwe extends WorldCountry {
+final class CountrySwe extends WorldCountry {
   /// {@template sealed_world.country_swe_constructor}
   /// Creates a instance of [CountrySwe] (Sweden country).
   ///
@@ -47,7 +47,7 @@ class CountrySwe extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 30),
         fifa: "SWE",
         car: const Car(sign: "S"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "SE-### ##",
           regExpPattern: r"^(?:SE)*(\d{5})$",

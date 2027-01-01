@@ -5,6 +5,7 @@ extension type const _WchoFactory._(ScriptWcho _) implements ScriptWcho {
 }
 
 /// A class that represents the Wancho script.
+@pragma("vm:deeply-immutable")
 final class ScriptWcho extends Script {
   /// {@template sealed_world.script_wcho_constructor}
   /// Creates a instance of [ScriptWcho] (Wancho script).

@@ -5,6 +5,7 @@ extension type const _EthiFactory._(ScriptEthi _) implements ScriptEthi {
 }
 
 /// A class that represents the Ethiopic (Geʻez) script.
+@pragma("vm:deeply-immutable")
 final class ScriptEthi extends Script {
   /// {@template sealed_world.script_ethi_constructor}
   /// Creates a instance of [ScriptEthi] (Ethiopic (Geʻez) script).

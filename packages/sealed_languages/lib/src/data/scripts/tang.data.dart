@@ -5,6 +5,7 @@ extension type const _TangFactory._(ScriptTang _) implements ScriptTang {
 }
 
 /// A class that represents the Tangut script.
+@pragma("vm:deeply-immutable")
 final class ScriptTang extends Script {
   /// {@template sealed_world.script_tang_constructor}
   /// Creates a instance of [ScriptTang] (Tangut script).

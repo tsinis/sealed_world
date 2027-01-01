@@ -11,7 +11,7 @@ extension type const _PlwFactory._(CountryPlw _) implements CountryPlw {
 }
 
 /// A class that represents the Palau country.
-class CountryPlw extends WorldCountry {
+final class CountryPlw extends WorldCountry {
   /// {@template sealed_world.country_plw_constructor}
   /// Creates a instance of [CountryPlw] (Palau country).
   ///
@@ -44,7 +44,7 @@ class CountryPlw extends WorldCountry {
         ),
         population: 18092,
         car: const Car(sign: "PAL"),
-        timezones: const ["UTC+09:00"],
+        utcOffsets: const [UtcOffset(hours: 9)],
         postalCode: const PostalCode(
           format: "96940",
           regExpPattern: r"^(96940)$",

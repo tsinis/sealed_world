@@ -5,6 +5,7 @@ extension type const _BopoFactory._(ScriptBopo _) implements ScriptBopo {
 }
 
 /// A class that represents the Bopomofo script.
+@pragma("vm:deeply-immutable")
 final class ScriptBopo extends Script {
   /// {@template sealed_world.script_bopo_constructor}
   /// Creates a instance of [ScriptBopo] (Bopomofo script).

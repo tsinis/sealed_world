@@ -11,7 +11,7 @@ extension type const _FsmFactory._(CountryFsm _) implements CountryFsm {
 }
 
 /// A class that represents the Micronesia country.
-class CountryFsm extends WorldCountry {
+final class CountryFsm extends WorldCountry {
   /// {@template sealed_world.country_fsm_constructor}
   /// Creates a instance of [CountryFsm] (Micronesia country).
   ///
@@ -49,7 +49,7 @@ class CountryFsm extends WorldCountry {
         population: 104468,
         gini: const Gini(year: 2013, coefficient: 40.1),
         car: const Car(sign: "FSM"),
-        timezones: const ["UTC+10:00", "UTC+11:00"],
+        utcOffsets: const [UtcOffset(hours: 10), UtcOffset(hours: 11)],
         postalCode: const PostalCode(),
       );
   @override

@@ -5,6 +5,7 @@ extension type const _LekeFactory._(ScriptLeke _) implements ScriptLeke {
 }
 
 /// A class that represents the Leke script.
+@pragma("vm:deeply-immutable")
 final class ScriptLeke extends Script {
   /// {@template sealed_world.script_leke_constructor}
   /// Creates a instance of [ScriptLeke] (Leke script).

@@ -11,7 +11,7 @@ extension type const _TwnFactory._(CountryTwn _) implements CountryTwn {
 }
 
 /// A class that represents the Taiwan country.
-class CountryTwn extends WorldCountry {
+final class CountryTwn extends WorldCountry {
   /// {@template sealed_world.country_twn_constructor}
   /// Creates a instance of [CountryTwn] (Taiwan country).
   ///
@@ -54,7 +54,8 @@ class CountryTwn extends WorldCountry {
         population: 23503349,
         fifa: "TPE",
         car: const Car(sign: "RC"),
-        timezones: const ["UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 8)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

@@ -11,7 +11,7 @@ extension type const _CzeFactory._(CountryCze _) implements CountryCze {
 }
 
 /// A class that represents the Czechia country.
-class CountryCze extends WorldCountry {
+final class CountryCze extends WorldCountry {
   /// {@template sealed_world.country_cze_constructor}
   /// Creates a instance of [CountryCze] (Czechia country).
   ///
@@ -48,7 +48,7 @@ class CountryCze extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 25),
         fifa: "CZE",
         car: const Car(sign: "CZ"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(format: "### ##"),
       );
   @override

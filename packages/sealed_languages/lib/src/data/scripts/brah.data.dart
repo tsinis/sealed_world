@@ -5,6 +5,7 @@ extension type const _BrahFactory._(ScriptBrah _) implements ScriptBrah {
 }
 
 /// A class that represents the Brahmi script.
+@pragma("vm:deeply-immutable")
 final class ScriptBrah extends Script {
   /// {@template sealed_world.script_brah_constructor}
   /// Creates a instance of [ScriptBrah] (Brahmi script).

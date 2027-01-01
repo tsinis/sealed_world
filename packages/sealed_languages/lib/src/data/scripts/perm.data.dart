@@ -5,6 +5,7 @@ extension type const _PermFactory._(ScriptPerm _) implements ScriptPerm {
 }
 
 /// A class that represents the Old Permic script.
+@pragma("vm:deeply-immutable")
 final class ScriptPerm extends Script {
   /// {@template sealed_world.script_perm_constructor}
   /// Creates a instance of [ScriptPerm] (Old Permic script).

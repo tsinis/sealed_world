@@ -11,7 +11,7 @@ extension type const _FraFactory._(CountryFra _) implements CountryFra {
 }
 
 /// A class that represents the France country.
-class CountryFra extends WorldCountry {
+final class CountryFra extends WorldCountry {
   /// {@template sealed_world.country_fra_constructor}
   /// Creates a instance of [CountryFra] (France country).
   ///
@@ -56,21 +56,20 @@ class CountryFra extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 32.4),
         fifa: "FRA",
         car: const Car(sign: "F"),
-        timezones: const [
-          "UTC-10:00",
-          "UTC-09:30",
-          "UTC-09:00",
-          "UTC-08:00",
-          "UTC-04:00",
-          "UTC-03:00",
-          "UTC+01:00",
-          "UTC+02:00",
-          "UTC+03:00",
-          "UTC+04:00",
-          "UTC+05:00",
-          "UTC+10:00",
-          "UTC+11:00",
-          "UTC+12:00",
+        utcOffsets: const [
+          UtcOffset(hours: -10),
+          UtcOffset(hours: -9, minutes: -30),
+          UtcOffset(hours: -9),
+          UtcOffset(hours: -8),
+          UtcOffset(hours: -4),
+          UtcOffset(hours: -3),
+          UtcOffset(hours: 1),
+          UtcOffset(hours: 3),
+          UtcOffset(hours: 4),
+          UtcOffset(hours: 5),
+          UtcOffset(hours: 10),
+          UtcOffset(hours: 11),
+          UtcOffset(hours: 12),
         ],
         postalCode: const PostalCode(),
       );

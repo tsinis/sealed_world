@@ -11,7 +11,7 @@ extension type const _GrlFactory._(CountryGrl _) implements CountryGrl {
 }
 
 /// A class that represents the Greenland country.
-class CountryGrl extends WorldCountry {
+final class CountryGrl extends WorldCountry {
   /// {@template sealed_world.country_grl_constructor}
   /// Creates a instance of [CountryGrl] (Greenland country).
   ///
@@ -45,7 +45,12 @@ class CountryGrl extends WorldCountry {
         ),
         population: 56367,
         car: const Car(sign: "DK"),
-        timezones: const ["UTC-04:00", "UTC-03:00", "UTC-01:00", "UTC+00:00"],
+        utcOffsets: const [
+          UtcOffset(hours: -4),
+          UtcOffset(hours: -3),
+          UtcOffset(hours: -1),
+          UtcOffset(),
+        ],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

@@ -6,6 +6,7 @@ extension type const _HluwFactory._(ScriptHluw _) implements ScriptHluw {
 
 /// A class that represents the Anatolian Hieroglyphs (Luwian Hieroglyphs,
 /// Hittite Hieroglyphs) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHluw extends Script {
   /// {@template sealed_world.script_hluw_constructor}
   /// Creates a instance of [ScriptHluw] (Anatolian Hieroglyphs

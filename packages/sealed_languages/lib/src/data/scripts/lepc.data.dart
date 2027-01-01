@@ -5,6 +5,7 @@ extension type const _LepcFactory._(ScriptLepc _) implements ScriptLepc {
 }
 
 /// A class that represents the Lepcha (Róng) script.
+@pragma("vm:deeply-immutable")
 final class ScriptLepc extends Script {
   /// {@template sealed_world.script_lepc_constructor}
   /// Creates a instance of [ScriptLepc] (Lepcha (Róng) script).

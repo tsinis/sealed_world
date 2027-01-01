@@ -11,7 +11,7 @@ extension type const _KgzFactory._(CountryKgz _) implements CountryKgz {
 }
 
 /// A class that represents the Kyrgyzstan country.
-class CountryKgz extends WorldCountry {
+final class CountryKgz extends WorldCountry {
   /// {@template sealed_world.country_kgz_constructor}
   /// Creates a instance of [CountryKgz] (Kyrgyzstan country).
   ///
@@ -54,7 +54,7 @@ class CountryKgz extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 29.7),
         fifa: "KGZ",
         car: const Car(sign: "KS"),
-        timezones: const ["UTC+06:00"],
+        utcOffsets: const [UtcOffset(hours: 6)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

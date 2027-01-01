@@ -5,6 +5,7 @@ extension type const _SamrFactory._(ScriptSamr _) implements ScriptSamr {
 }
 
 /// A class that represents the Samaritan script.
+@pragma("vm:deeply-immutable")
 final class ScriptSamr extends Script {
   /// {@template sealed_world.script_samr_constructor}
   /// Creates a instance of [ScriptSamr] (Samaritan script).

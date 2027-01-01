@@ -11,7 +11,7 @@ extension type const _JamFactory._(CountryJam _) implements CountryJam {
 }
 
 /// A class that represents the Jamaica country.
-class CountryJam extends WorldCountry {
+final class CountryJam extends WorldCountry {
   /// {@template sealed_world.country_jam_constructor}
   /// Creates a instance of [CountryJam] (Jamaica country).
   ///
@@ -46,7 +46,8 @@ class CountryJam extends WorldCountry {
         gini: const Gini(year: 2004, coefficient: 45.5),
         fifa: "JAM",
         car: const Car(sign: "JA", isRightSide: false),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatJmd()];

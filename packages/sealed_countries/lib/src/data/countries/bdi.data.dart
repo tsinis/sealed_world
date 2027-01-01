@@ -11,7 +11,7 @@ extension type const _BdiFactory._(CountryBdi _) implements CountryBdi {
 }
 
 /// A class that represents the Burundi country.
-class CountryBdi extends WorldCountry {
+final class CountryBdi extends WorldCountry {
   /// {@template sealed_world.country_bdi_constructor}
   /// Creates a instance of [CountryBdi] (Burundi country).
   ///
@@ -53,7 +53,7 @@ class CountryBdi extends WorldCountry {
         gini: const Gini(year: 2013, coefficient: 38.6),
         fifa: "BDI",
         car: const Car(sign: "RU"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatBif()];

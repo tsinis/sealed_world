@@ -11,7 +11,7 @@ extension type const _SauFactory._(CountrySau _) implements CountrySau {
 }
 
 /// A class that represents the Saudi Arabia country.
-class CountrySau extends WorldCountry {
+final class CountrySau extends WorldCountry {
   /// {@template sealed_world.country_sau_constructor}
   /// Creates a instance of [CountrySau] (Saudi Arabia country).
   ///
@@ -51,7 +51,7 @@ class CountrySau extends WorldCountry {
         population: 34813867,
         fifa: "KSA",
         car: const Car(sign: "SA"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

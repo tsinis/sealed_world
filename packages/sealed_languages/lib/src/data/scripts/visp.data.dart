@@ -5,6 +5,7 @@ extension type const _VispFactory._(ScriptVisp _) implements ScriptVisp {
 }
 
 /// A class that represents the Visible Speech script.
+@pragma("vm:deeply-immutable")
 final class ScriptVisp extends Script {
   /// {@template sealed_world.script_visp_constructor}
   /// Creates a instance of [ScriptVisp] (Visible Speech script).

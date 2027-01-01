@@ -5,6 +5,7 @@ extension type const _ShrdFactory._(ScriptShrd _) implements ScriptShrd {
 }
 
 /// A class that represents the Sharada, Śāradā script.
+@pragma("vm:deeply-immutable")
 final class ScriptShrd extends Script {
   /// {@template sealed_world.script_shrd_constructor}
   /// Creates a instance of [ScriptShrd] (Sharada, Śāradā script).

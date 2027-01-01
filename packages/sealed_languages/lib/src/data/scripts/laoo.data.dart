@@ -5,6 +5,7 @@ extension type const _LaooFactory._(ScriptLaoo _) implements ScriptLaoo {
 }
 
 /// A class that represents the Lao script.
+@pragma("vm:deeply-immutable")
 final class ScriptLaoo extends Script {
   /// {@template sealed_world.script_laoo_constructor}
   /// Creates a instance of [ScriptLaoo] (Lao script).

@@ -1,5 +1,4 @@
-import "package:sealed_countries/src/model/geo/submodels/continent.dart";
-import "package:sealed_countries/src/model/geo/submodels/subregion.dart";
+import "package:sealed_countries/src/model/geo/region.dart";
 import "package:test/test.dart";
 
 void main() => group("$SubRegion", () {

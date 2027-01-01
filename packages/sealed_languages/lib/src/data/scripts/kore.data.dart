@@ -5,6 +5,7 @@ extension type const _KoreFactory._(ScriptKore _) implements ScriptKore {
 }
 
 /// A class that represents the Korean (alias for Hangul + Han) script.
+@pragma("vm:deeply-immutable")
 final class ScriptKore extends Script {
   /// {@template sealed_world.script_kore_constructor}
   /// Creates a instance of [ScriptKore] (Korean (alias for Hangul + Han)

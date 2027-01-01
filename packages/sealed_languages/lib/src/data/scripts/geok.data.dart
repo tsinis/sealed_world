@@ -5,6 +5,7 @@ extension type const _GeokFactory._(ScriptGeok _) implements ScriptGeok {
 }
 
 /// A class that represents the Khutsuri (Asomtavruli and Nuskhuri) script.
+@pragma("vm:deeply-immutable")
 final class ScriptGeok extends Script {
   /// {@template sealed_world.script_geok_constructor}
   /// Creates a instance of [ScriptGeok] (Khutsuri (Asomtavruli and Nuskhuri)

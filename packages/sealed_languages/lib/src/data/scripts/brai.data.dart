@@ -5,6 +5,7 @@ extension type const _BraiFactory._(ScriptBrai _) implements ScriptBrai {
 }
 
 /// A class that represents the Braille script.
+@pragma("vm:deeply-immutable")
 final class ScriptBrai extends Script {
   /// {@template sealed_world.script_brai_constructor}
   /// Creates a instance of [ScriptBrai] (Braille script).

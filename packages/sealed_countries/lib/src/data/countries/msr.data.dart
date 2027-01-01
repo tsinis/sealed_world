@@ -11,7 +11,7 @@ extension type const _MsrFactory._(CountryMsr _) implements CountryMsr {
 }
 
 /// A class that represents the Montserrat country.
-class CountryMsr extends WorldCountry {
+final class CountryMsr extends WorldCountry {
   /// {@template sealed_world.country_msr_constructor}
   /// Creates a instance of [CountryMsr] (Montserrat country).
   ///
@@ -46,7 +46,7 @@ class CountryMsr extends WorldCountry {
         population: 4922,
         fifa: "MSR",
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

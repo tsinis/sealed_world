@@ -5,6 +5,7 @@ extension type const _BugiFactory._(ScriptBugi _) implements ScriptBugi {
 }
 
 /// A class that represents the Buginese script.
+@pragma("vm:deeply-immutable")
 final class ScriptBugi extends Script {
   /// {@template sealed_world.script_bugi_constructor}
   /// Creates a instance of [ScriptBugi] (Buginese script).

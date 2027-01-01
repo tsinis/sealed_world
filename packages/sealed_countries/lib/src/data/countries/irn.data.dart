@@ -11,7 +11,7 @@ extension type const _IrnFactory._(CountryIrn _) implements CountryIrn {
 }
 
 /// A class that represents the Iran country.
-class CountryIrn extends WorldCountry {
+final class CountryIrn extends WorldCountry {
   /// {@template sealed_world.country_irn_constructor}
   /// Creates a instance of [CountryIrn] (Iran country).
   ///
@@ -52,7 +52,7 @@ class CountryIrn extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 42),
         fifa: "IRN",
         car: const Car(sign: "IR"),
-        timezones: const ["UTC+03:30"],
+        utcOffsets: const [UtcOffset(hours: 3, minutes: 30)],
         startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(
           format: "##########",

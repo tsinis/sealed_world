@@ -5,6 +5,7 @@ extension type const _SiddFactory._(ScriptSidd _) implements ScriptSidd {
 }
 
 /// A class that represents the Siddham, Siddhaṃ, Siddhamātṛkā script.
+@pragma("vm:deeply-immutable")
 final class ScriptSidd extends Script {
   /// {@template sealed_world.script_sidd_constructor}
   /// Creates a instance of [ScriptSidd]

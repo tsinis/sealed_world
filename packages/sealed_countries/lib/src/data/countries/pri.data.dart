@@ -11,7 +11,7 @@ extension type const _PriFactory._(CountryPri _) implements CountryPri {
 }
 
 /// A class that represents the Puerto Rico country.
-class CountryPri extends WorldCountry {
+final class CountryPri extends WorldCountry {
   /// {@template sealed_world.country_pri_constructor}
   /// Creates a instance of [CountryPri] (Puerto Rico country).
   ///
@@ -51,7 +51,8 @@ class CountryPri extends WorldCountry {
         population: 3194034,
         fifa: "PUR",
         car: const Car(sign: "USA"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
         postalCode: const PostalCode(
           format: "#####-####",

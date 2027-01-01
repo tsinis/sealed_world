@@ -11,7 +11,7 @@ extension type const _BtnFactory._(CountryBtn _) implements CountryBtn {
 }
 
 /// A class that represents the Bhutan country.
-class CountryBtn extends WorldCountry {
+final class CountryBtn extends WorldCountry {
   /// {@template sealed_world.country_btn_constructor}
   /// Creates a instance of [CountryBtn] (Bhutan country).
   ///
@@ -48,7 +48,8 @@ class CountryBtn extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 37.4),
         fifa: "BHU",
         car: const Car(sign: "BHT", isRightSide: false),
-        timezones: const ["UTC+06:00"],
+        utcOffsets: const [UtcOffset(hours: 6)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatBtn(), FiatInr()];

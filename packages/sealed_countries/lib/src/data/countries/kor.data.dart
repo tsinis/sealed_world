@@ -11,7 +11,7 @@ extension type const _KorFactory._(CountryKor _) implements CountryKor {
 }
 
 /// A class that represents the South Korea country.
-class CountryKor extends WorldCountry {
+final class CountryKor extends WorldCountry {
   /// {@template sealed_world.country_kor_constructor}
   /// Creates a instance of [CountryKor] (South Korea country).
   ///
@@ -53,7 +53,8 @@ class CountryKor extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 31.4),
         fifa: "KOR",
         car: const Car(sign: "ROK"),
-        timezones: const ["UTC+09:00"],
+        utcOffsets: const [UtcOffset(hours: 9)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "SEOUL ###-###",
           regExpPattern: r"^(?:SEOUL)*(\d{6})$",

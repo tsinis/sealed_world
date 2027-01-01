@@ -5,6 +5,7 @@ extension type const _MendFactory._(ScriptMend _) implements ScriptMend {
 }
 
 /// A class that represents the Mende Kikakui script.
+@pragma("vm:deeply-immutable")
 final class ScriptMend extends Script {
   /// {@template sealed_world.script_mend_constructor}
   /// Creates a instance of [ScriptMend] (Mende Kikakui script).

@@ -11,7 +11,7 @@ extension type const _PanFactory._(CountryPan _) implements CountryPan {
 }
 
 /// A class that represents the Panama country.
-class CountryPan extends WorldCountry {
+final class CountryPan extends WorldCountry {
   /// {@template sealed_world.country_pan_constructor}
   /// Creates a instance of [CountryPan] (Panama country).
   ///
@@ -47,7 +47,8 @@ class CountryPan extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 49.8),
         fifa: "PAN",
         car: const Car(sign: "PA"),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatPab(), FiatUsd()];

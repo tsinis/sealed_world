@@ -11,7 +11,7 @@ extension type const _MltFactory._(CountryMlt _) implements CountryMlt {
 }
 
 /// A class that represents the Malta country.
-class CountryMlt extends WorldCountry {
+final class CountryMlt extends WorldCountry {
   /// {@template sealed_world.country_mlt_constructor}
   /// Creates a instance of [CountryMlt] (Malta country).
   ///
@@ -46,7 +46,8 @@ class CountryMlt extends WorldCountry {
         gini: const Gini(year: 2020, coefficient: 31.4),
         fifa: "MLT",
         car: const Car(sign: "M", isRightSide: false),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "@@@ ###|@@@ ##",
           regExpPattern: r"^([A-Z]{3}\d{2}\d?)$",

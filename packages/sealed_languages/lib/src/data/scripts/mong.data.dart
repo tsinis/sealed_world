@@ -5,6 +5,7 @@ extension type const _MongFactory._(ScriptMong _) implements ScriptMong {
 }
 
 /// A class that represents the Mongolian script.
+@pragma("vm:deeply-immutable")
 final class ScriptMong extends Script {
   /// {@template sealed_world.script_mong_constructor}
   /// Creates a instance of [ScriptMong] (Mongolian script).

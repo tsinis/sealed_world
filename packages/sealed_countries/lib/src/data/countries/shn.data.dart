@@ -12,7 +12,7 @@ extension type const _ShnFactory._(CountryShn _) implements CountryShn {
 
 /// A class that represents the Saint Helena, Ascension and Tristan da Cunha
 /// country.
-class CountryShn extends WorldCountry {
+final class CountryShn extends WorldCountry {
   /// {@template sealed_world.country_shn_constructor}
   /// Creates a instance of [CountryShn] (Saint Helena, Ascension
   /// and Tristan da Cunha country).
@@ -50,7 +50,7 @@ class CountryShn extends WorldCountry {
         ),
         population: 53192,
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         hasCoatOfArms: false,
         postalCode: const PostalCode(
           format: "STHL 1ZZ",

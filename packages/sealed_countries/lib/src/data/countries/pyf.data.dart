@@ -11,7 +11,7 @@ extension type const _PyfFactory._(CountryPyf _) implements CountryPyf {
 }
 
 /// A class that represents the French Polynesia country.
-class CountryPyf extends WorldCountry {
+final class CountryPyf extends WorldCountry {
   /// {@template sealed_world.country_pyf_constructor}
   /// Creates a instance of [CountryPyf] (French Polynesia country).
   ///
@@ -50,7 +50,11 @@ class CountryPyf extends WorldCountry {
         ),
         population: 280904,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-10:00", "UTC-09:30", "UTC-09:00"],
+        utcOffsets: const [
+          UtcOffset(hours: -10),
+          UtcOffset(hours: -9, minutes: -30),
+          UtcOffset(hours: -9),
+        ],
         postalCode: const PostalCode(regExpPattern: r"^((97|98)7\d{2})$"),
       );
   @override

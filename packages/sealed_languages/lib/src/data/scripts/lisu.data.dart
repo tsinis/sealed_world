@@ -5,6 +5,7 @@ extension type const _LisuFactory._(ScriptLisu _) implements ScriptLisu {
 }
 
 /// A class that represents the Lisu (Fraser) script.
+@pragma("vm:deeply-immutable")
 final class ScriptLisu extends Script {
   /// {@template sealed_world.script_lisu_constructor}
   /// Creates a instance of [ScriptLisu] (Lisu (Fraser) script).

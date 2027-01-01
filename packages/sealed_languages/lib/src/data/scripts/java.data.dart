@@ -5,6 +5,7 @@ extension type const _JavaFactory._(ScriptJava _) implements ScriptJava {
 }
 
 /// A class that represents the Javanese script.
+@pragma("vm:deeply-immutable")
 final class ScriptJava extends Script {
   /// {@template sealed_world.script_java_constructor}
   /// Creates a instance of [ScriptJava] (Javanese script).

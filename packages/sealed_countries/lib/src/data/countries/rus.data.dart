@@ -11,7 +11,7 @@ extension type const _RusFactory._(CountryRus _) implements CountryRus {
 }
 
 /// A class that represents the Russia country.
-class CountryRus extends WorldCountry {
+final class CountryRus extends WorldCountry {
   /// {@template sealed_world.country_rus_constructor}
   /// Creates a instance of [CountryRus] (Russia country).
   ///
@@ -66,16 +66,16 @@ class CountryRus extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 37.5),
         fifa: "RUS",
         car: const Car(sign: "RUS"),
-        timezones: const [
-          "UTC+03:00",
-          "UTC+04:00",
-          "UTC+06:00",
-          "UTC+07:00",
-          "UTC+08:00",
-          "UTC+09:00",
-          "UTC+10:00",
-          "UTC+11:00",
-          "UTC+12:00",
+        utcOffsets: const [
+          UtcOffset(hours: 3),
+          UtcOffset(hours: 4),
+          UtcOffset(hours: 6),
+          UtcOffset(hours: 7),
+          UtcOffset(hours: 8),
+          UtcOffset(hours: 9),
+          UtcOffset(hours: 10),
+          UtcOffset(hours: 11),
+          UtcOffset(hours: 12),
         ],
         postalCode: const PostalCode(
           format: "######",

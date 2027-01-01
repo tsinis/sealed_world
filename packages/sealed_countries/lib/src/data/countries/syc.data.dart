@@ -11,7 +11,7 @@ extension type const _SycFactory._(CountrySyc _) implements CountrySyc {
 }
 
 /// A class that represents the Seychelles country.
-class CountrySyc extends WorldCountry {
+final class CountrySyc extends WorldCountry {
   /// {@template sealed_world.country_syc_constructor}
   /// Creates a instance of [CountrySyc] (Seychelles country).
   ///
@@ -51,7 +51,7 @@ class CountrySyc extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 32.1),
         fifa: "SEY",
         car: const Car(sign: "SY", isRightSide: false),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatScr()];

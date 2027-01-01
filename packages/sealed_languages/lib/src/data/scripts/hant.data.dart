@@ -5,6 +5,7 @@ extension type const _HantFactory._(ScriptHant _) implements ScriptHant {
 }
 
 /// A class that represents the Han (Traditional variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHant extends Script {
   /// {@template sealed_world.script_hant_constructor}
   /// Creates a instance of [ScriptHant] (Han (Traditional variant) script).

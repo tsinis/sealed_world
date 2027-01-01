@@ -1,6 +1,7 @@
 import "dart:convert";
 
 import "package:sealed_countries/src/helpers/world_country/world_country_json.dart";
+import "package:sealed_countries/src/model/country/submodels/utc_offset.dart";
 import "package:sealed_countries/src/model/country/submodels/world_country.dart";
 import "package:sealed_currencies/sealed_currencies.dart" show JsonMap;
 import "package:test/test.dart";
@@ -57,6 +58,26 @@ void main() => group("WorldCountryJson", () {
       expect(decoded.areaMetric, 42.0);
       expect(decoded.latLng.latitude, 1.0);
       expect(decoded.latLng.longitude, -2.0);
+    });
+
+    test("keeps UTC offsets as the strings of the previous versions", () {
+      final map = const CountryAfg().toMap();
+      expect(map["timezones"], const ["UTC+04:30"]);
+      expect(WorldCountryJson.fromMap(map).utcOffsets, const [
+        UtcOffset(hours: 4, minutes: 30),
+      ]);
+    });
+
+    test("skips malformed UTC offsets", () {
+      final decoded = WorldCountryJson.fromMap({
+        ...const CountryAfg().toMap(),
+        "timezones": const ["UTC", "UTC+1", "GMT", 1, null, "UTC-13:45"],
+      });
+
+      expect(decoded.utcOffsets, const [
+        UtcOffset(),
+        UtcOffset(hours: -13, minutes: -45),
+      ]);
     });
   });
 });

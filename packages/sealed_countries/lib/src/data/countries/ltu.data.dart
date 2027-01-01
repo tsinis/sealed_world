@@ -11,7 +11,7 @@ extension type const _LtuFactory._(CountryLtu _) implements CountryLtu {
 }
 
 /// A class that represents the Lithuania country.
-class CountryLtu extends WorldCountry {
+final class CountryLtu extends WorldCountry {
   /// {@template sealed_world.country_ltu_constructor}
   /// Creates a instance of [CountryLtu] (Lithuania country).
   ///
@@ -51,7 +51,7 @@ class CountryLtu extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 35.7),
         fifa: "LTU",
         car: const Car(sign: "LT"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "LT-#####",
           regExpPattern: r"^(?:LT)*(\d{5})$",

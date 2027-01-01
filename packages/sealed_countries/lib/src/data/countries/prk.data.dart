@@ -11,7 +11,7 @@ extension type const _PrkFactory._(CountryPrk _) implements CountryPrk {
 }
 
 /// A class that represents the North Korea country.
-class CountryPrk extends WorldCountry {
+final class CountryPrk extends WorldCountry {
   /// {@template sealed_world.country_prk_constructor}
   /// Creates a instance of [CountryPrk] (North Korea country).
   ///
@@ -55,7 +55,7 @@ class CountryPrk extends WorldCountry {
         population: 25778815,
         fifa: "PRK",
         car: const Car(),
-        timezones: const ["UTC+09:00"],
+        utcOffsets: const [UtcOffset(hours: 9)],
         postalCode: const PostalCode(
           format: "###-###",
           regExpPattern: r"^(\d{6})$",

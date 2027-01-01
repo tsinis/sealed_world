@@ -11,7 +11,7 @@ extension type const _IotFactory._(CountryIot _) implements CountryIot {
 }
 
 /// A class that represents the British Indian Ocean Territory country.
-class CountryIot extends WorldCountry {
+final class CountryIot extends WorldCountry {
   /// {@template sealed_world.country_iot_constructor}
   /// Creates a instance of [CountryIot] (British Indian Ocean Territory
   /// country).
@@ -46,7 +46,7 @@ class CountryIot extends WorldCountry {
         ),
         population: 3000,
         car: const Car(sign: "GB"),
-        timezones: const ["UTC+06:00"],
+        utcOffsets: const [UtcOffset(hours: 6)],
         hasCoatOfArms: false,
       );
   @override

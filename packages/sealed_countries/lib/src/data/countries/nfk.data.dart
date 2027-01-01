@@ -11,7 +11,7 @@ extension type const _NfkFactory._(CountryNfk _) implements CountryNfk {
 }
 
 /// A class that represents the Norfolk Island country.
-class CountryNfk extends WorldCountry {
+final class CountryNfk extends WorldCountry {
   /// {@template sealed_world.country_nfk_constructor}
   /// Creates a instance of [CountryNfk] (Norfolk Island country).
   ///
@@ -49,7 +49,7 @@ class CountryNfk extends WorldCountry {
         ),
         population: 2302,
         car: const Car(sign: "AUS", isRightSide: false),
-        timezones: const ["UTC+11:30"],
+        utcOffsets: const [UtcOffset(hours: 11, minutes: 30)],
         hasCoatOfArms: false,
       );
   @override

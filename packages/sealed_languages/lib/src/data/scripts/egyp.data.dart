@@ -5,6 +5,7 @@ extension type const _EgypFactory._(ScriptEgyp _) implements ScriptEgyp {
 }
 
 /// A class that represents the Egyptian hieroglyphs script.
+@pragma("vm:deeply-immutable")
 final class ScriptEgyp extends Script {
   /// {@template sealed_world.script_egyp_constructor}
   /// Creates a instance of [ScriptEgyp] (Egyptian hieroglyphs script).

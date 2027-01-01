@@ -11,7 +11,7 @@ extension type const _EstFactory._(CountryEst _) implements CountryEst {
 }
 
 /// A class that represents the Estonia country.
-class CountryEst extends WorldCountry {
+final class CountryEst extends WorldCountry {
   /// {@template sealed_world.country_est_constructor}
   /// Creates a instance of [CountryEst] (Estonia country).
   ///
@@ -52,7 +52,7 @@ class CountryEst extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 30.3),
         fifa: "EST",
         car: const Car(sign: "EST"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(),
       );
   @override

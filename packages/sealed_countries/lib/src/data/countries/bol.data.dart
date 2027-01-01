@@ -11,7 +11,7 @@ extension type const _BolFactory._(CountryBol _) implements CountryBol {
 }
 
 /// A class that represents the Bolivia country.
-class CountryBol extends WorldCountry {
+final class CountryBol extends WorldCountry {
   /// {@template sealed_world.country_bol_constructor}
   /// Creates a instance of [CountryBol] (Bolivia country).
   ///
@@ -58,7 +58,7 @@ class CountryBol extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 41.6),
         fifa: "BOL",
         car: const Car(sign: "BOL"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatBob()];

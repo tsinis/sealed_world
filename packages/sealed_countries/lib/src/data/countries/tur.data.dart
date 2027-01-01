@@ -11,7 +11,7 @@ extension type const _TurFactory._(CountryTur _) implements CountryTur {
 }
 
 /// A class that represents the Turkey country.
-class CountryTur extends WorldCountry {
+final class CountryTur extends WorldCountry {
   /// {@template sealed_world.country_tur_constructor}
   /// Creates a instance of [CountryTur] (Turkey country).
   ///
@@ -61,7 +61,7 @@ class CountryTur extends WorldCountry {
         gini: const Gini(year: 2021, coefficient: 44.4),
         fifa: "TUR",
         car: const Car(sign: "TR"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         postalCode: const PostalCode(),
       );
   @override

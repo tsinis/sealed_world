@@ -5,6 +5,7 @@ extension type const _OryaFactory._(ScriptOrya _) implements ScriptOrya {
 }
 
 /// A class that represents the Oriya (Odia) script.
+@pragma("vm:deeply-immutable")
 final class ScriptOrya extends Script {
   /// {@template sealed_world.script_orya_constructor}
   /// Creates a instance of [ScriptOrya] (Oriya (Odia) script).

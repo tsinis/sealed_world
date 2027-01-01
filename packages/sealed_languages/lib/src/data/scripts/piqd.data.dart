@@ -5,6 +5,7 @@ extension type const _PiqdFactory._(ScriptPiqd _) implements ScriptPiqd {
 }
 
 /// A class that represents the Klingon (KLI pIqaD) script.
+@pragma("vm:deeply-immutable")
 final class ScriptPiqd extends Script {
   /// {@template sealed_world.script_piqd_constructor}
   /// Creates a instance of [ScriptPiqd] (Klingon (KLI pIqaD) script).

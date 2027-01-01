@@ -5,6 +5,7 @@ extension type const _KawiFactory._(ScriptKawi _) implements ScriptKawi {
 }
 
 /// A class that represents the Kawi script.
+@pragma("vm:deeply-immutable")
 final class ScriptKawi extends Script {
   /// {@template sealed_world.script_kawi_constructor}
   /// Creates a instance of [ScriptKawi] (Kawi script).

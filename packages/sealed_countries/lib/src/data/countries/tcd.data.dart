@@ -11,7 +11,7 @@ extension type const _TcdFactory._(CountryTcd _) implements CountryTcd {
 }
 
 /// A class that represents the Chad country.
-class CountryTcd extends WorldCountry {
+final class CountryTcd extends WorldCountry {
   /// {@template sealed_world.country_tcd_constructor}
   /// Creates a instance of [CountryTcd] (Chad country).
   ///
@@ -53,7 +53,7 @@ class CountryTcd extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 43.3),
         fifa: "CHA",
         car: const Car(sign: "TCH/TD"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXaf()];

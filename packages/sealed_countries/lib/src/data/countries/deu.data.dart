@@ -11,7 +11,7 @@ extension type const _DeuFactory._(CountryDeu _) implements CountryDeu {
 }
 
 /// A class that represents the Germany country.
-class CountryDeu extends WorldCountry {
+final class CountryDeu extends WorldCountry {
   /// {@template sealed_world.country_deu_constructor}
   /// Creates a instance of [CountryDeu] (Germany country).
   ///
@@ -61,7 +61,7 @@ class CountryDeu extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 31.9),
         fifa: "GER",
         car: const Car(sign: "D"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(),
       );
   @override

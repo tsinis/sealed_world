@@ -11,7 +11,7 @@ extension type const _CogFactory._(CountryCog _) implements CountryCog {
 }
 
 /// A class that represents the Republic of the Congo country.
-class CountryCog extends WorldCountry {
+final class CountryCog extends WorldCountry {
   /// {@template sealed_world.country_cog_constructor}
   /// Creates a instance of [CountryCog] (Republic of the Congo country).
   ///
@@ -47,7 +47,7 @@ class CountryCog extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 48.9),
         fifa: "CGO",
         car: const Car(sign: "RCB"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         hasCoatOfArms: false,
       );
   @override

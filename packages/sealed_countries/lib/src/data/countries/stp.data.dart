@@ -11,7 +11,7 @@ extension type const _StpFactory._(CountryStp _) implements CountryStp {
 }
 
 /// A class that represents the São Tomé and Príncipe country.
-class CountryStp extends WorldCountry {
+final class CountryStp extends WorldCountry {
   /// {@template sealed_world.country_stp_constructor}
   /// Creates a instance of [CountryStp] (São Tomé and Príncipe country).
   ///
@@ -51,7 +51,7 @@ class CountryStp extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 56.3),
         fifa: "STP",
         car: const Car(sign: "STP"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatStn()];

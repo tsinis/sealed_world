@@ -5,6 +5,7 @@ extension type const _PhlvFactory._(ScriptPhlv _) implements ScriptPhlv {
 }
 
 /// A class that represents the Book Pahlavi script.
+@pragma("vm:deeply-immutable")
 final class ScriptPhlv extends Script {
   /// {@template sealed_world.script_phlv_constructor}
   /// Creates a instance of [ScriptPhlv] (Book Pahlavi script).

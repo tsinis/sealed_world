@@ -11,7 +11,7 @@ extension type const _AtgFactory._(CountryAtg _) implements CountryAtg {
 }
 
 /// A class that represents the Antigua and Barbuda country.
-class CountryAtg extends WorldCountry {
+final class CountryAtg extends WorldCountry {
   /// {@template sealed_world.country_atg_constructor}
   /// Creates a instance of [CountryAtg] (Antigua and Barbuda country).
   ///
@@ -45,7 +45,8 @@ class CountryAtg extends WorldCountry {
         population: 100772,
         fifa: "ATG",
         car: const Car(sign: "AG", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

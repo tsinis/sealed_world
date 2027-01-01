@@ -5,6 +5,7 @@ extension type const _MedfFactory._(ScriptMedf _) implements ScriptMedf {
 }
 
 /// A class that represents the Medefaidrin (Oberi Okaime, Oberi Ɔkaimɛ) script.
+@pragma("vm:deeply-immutable")
 final class ScriptMedf extends Script {
   /// {@template sealed_world.script_medf_constructor}
   /// Creates a instance of [ScriptMedf]

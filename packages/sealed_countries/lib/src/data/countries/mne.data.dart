@@ -11,7 +11,7 @@ extension type const _MneFactory._(CountryMne _) implements CountryMne {
 }
 
 /// A class that represents the Montenegro country.
-class CountryMne extends WorldCountry {
+final class CountryMne extends WorldCountry {
   /// {@template sealed_world.country_mne_constructor}
   /// Creates a instance of [CountryMne] (Montenegro country).
   ///
@@ -47,7 +47,7 @@ class CountryMne extends WorldCountry {
         gini: const Gini(year: 2023, coefficient: 29.4),
         fifa: "MNE",
         car: const Car(sign: "MNE"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(),
       );
   @override

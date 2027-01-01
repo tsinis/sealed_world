@@ -11,7 +11,7 @@ extension type const _GabFactory._(CountryGab _) implements CountryGab {
 }
 
 /// A class that represents the Gabon country.
-class CountryGab extends WorldCountry {
+final class CountryGab extends WorldCountry {
   /// {@template sealed_world.country_gab_constructor}
   /// Creates a instance of [CountryGab] (Gabon country).
   ///
@@ -47,7 +47,7 @@ class CountryGab extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 38),
         fifa: "GAB",
         car: const Car(sign: "G"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXaf()];

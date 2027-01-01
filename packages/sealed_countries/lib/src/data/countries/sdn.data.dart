@@ -11,7 +11,7 @@ extension type const _SdnFactory._(CountrySdn _) implements CountrySdn {
 }
 
 /// A class that represents the Sudan country.
-class CountrySdn extends WorldCountry {
+final class CountrySdn extends WorldCountry {
   /// {@template sealed_world.country_sdn_constructor}
   /// Creates a instance of [CountrySdn] (Sudan country).
   ///
@@ -51,7 +51,8 @@ class CountrySdn extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 34.2),
         fifa: "SDN",
         car: const Car(sign: "SUD"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );
   @override

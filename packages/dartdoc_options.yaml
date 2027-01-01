@@ -1,0 +1,31 @@
+# Shared by all packages, `dart doc` looks for this file in parent folders too.
+dartdoc:
+  # Every kind from https://github.com/dart-lang/dartdoc/blob/main/lib/src/warnings.dart
+  errors:
+    # Errors by default:
+    - duplicate-file
+    - invalid-parameter
+    - tool-error
+    # Warnings by default, `dart doc` exits with 0 on them:
+    - ambiguous-doc-reference
+    - ambiguous-reexport
+    - broken-link
+    - category-order-gives-missing-package-name
+    - deprecated
+    - ignored-canonical-for
+    - internal-error
+    - invalid-url
+    - missing-example-file
+    - missing-example-region
+    - missing-from-search-index
+    - no-canonical-found
+    - no-documentable-libraries
+    - no-library-level-docs
+    - orphaned-file
+    - unknown-file
+    - unknown-html-fragment
+    - unknown-macro
+    - unresolved-doc-reference
+    # Ignored by default:
+    # - doc-reference-target-differs # Fails on docs inherited from the Dart SDK.
+    - unscoped-doc-reference

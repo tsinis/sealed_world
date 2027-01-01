@@ -5,6 +5,7 @@ extension type const _OsmaFactory._(ScriptOsma _) implements ScriptOsma {
 }
 
 /// A class that represents the Osmanya script.
+@pragma("vm:deeply-immutable")
 final class ScriptOsma extends Script {
   /// {@template sealed_world.script_osma_constructor}
   /// Creates a instance of [ScriptOsma] (Osmanya script).

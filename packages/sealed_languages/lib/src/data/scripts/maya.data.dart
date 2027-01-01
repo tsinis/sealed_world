@@ -5,6 +5,7 @@ extension type const _MayaFactory._(ScriptMaya _) implements ScriptMaya {
 }
 
 /// A class that represents the Mayan hieroglyphs script.
+@pragma("vm:deeply-immutable")
 final class ScriptMaya extends Script {
   /// {@template sealed_world.script_maya_constructor}
   /// Creates a instance of [ScriptMaya] (Mayan hieroglyphs script).

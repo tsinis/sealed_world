@@ -5,6 +5,7 @@ extension type const _LanaFactory._(ScriptLana _) implements ScriptLana {
 }
 
 /// A class that represents the Tai Tham (Lanna) script.
+@pragma("vm:deeply-immutable")
 final class ScriptLana extends Script {
   /// {@template sealed_world.script_lana_constructor}
   /// Creates a instance of [ScriptLana] (Tai Tham (Lanna) script).

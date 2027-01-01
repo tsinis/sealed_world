@@ -11,7 +11,7 @@ extension type const _HndFactory._(CountryHnd _) implements CountryHnd {
 }
 
 /// A class that represents the Honduras country.
-class CountryHnd extends WorldCountry {
+final class CountryHnd extends WorldCountry {
   /// {@template sealed_world.country_hnd_constructor}
   /// Creates a instance of [CountryHnd] (Honduras country).
   ///
@@ -51,7 +51,8 @@ class CountryHnd extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 48.2),
         fifa: "HON",
         car: const Car(sign: "HN"),
-        timezones: const ["UTC-06:00"],
+        utcOffsets: const [UtcOffset(hours: -6)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "@@####",
           regExpPattern: r"^([A-Z]{2}\d{4})$",

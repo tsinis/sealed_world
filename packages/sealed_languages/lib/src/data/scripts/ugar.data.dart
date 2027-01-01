@@ -5,6 +5,7 @@ extension type const _UgarFactory._(ScriptUgar _) implements ScriptUgar {
 }
 
 /// A class that represents the Ugaritic script.
+@pragma("vm:deeply-immutable")
 final class ScriptUgar extends Script {
   /// {@template sealed_world.script_ugar_constructor}
   /// Creates a instance of [ScriptUgar] (Ugaritic script).

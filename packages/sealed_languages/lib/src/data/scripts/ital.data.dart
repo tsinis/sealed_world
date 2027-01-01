@@ -5,6 +5,7 @@ extension type const _ItalFactory._(ScriptItal _) implements ScriptItal {
 }
 
 /// A class that represents the Old Italic (Etruscan, Oscan, etc.) script.
+@pragma("vm:deeply-immutable")
 final class ScriptItal extends Script {
   /// {@template sealed_world.script_ital_constructor}
   /// Creates a instance of [ScriptItal] (Old Italic (Etruscan, Oscan, etc.)

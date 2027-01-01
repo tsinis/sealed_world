@@ -5,6 +5,7 @@ extension type const _MultFactory._(ScriptMult _) implements ScriptMult {
 }
 
 /// A class that represents the Multani script.
+@pragma("vm:deeply-immutable")
 final class ScriptMult extends Script {
   /// {@template sealed_world.script_mult_constructor}
   /// Creates a instance of [ScriptMult] (Multani script).

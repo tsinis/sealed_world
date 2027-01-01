@@ -11,7 +11,7 @@ extension type const _MexFactory._(CountryMex _) implements CountryMex {
 }
 
 /// A class that represents the Mexico country.
-class CountryMex extends WorldCountry {
+final class CountryMex extends WorldCountry {
   /// {@template sealed_world.country_mex_constructor}
   /// Creates a instance of [CountryMex] (Mexico country).
   ///
@@ -52,7 +52,12 @@ class CountryMex extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 45.4),
         fifa: "MEX",
         car: const Car(sign: "MEX"),
-        timezones: const ["UTC-08:00", "UTC-07:00", "UTC-06:00"],
+        utcOffsets: const [
+          UtcOffset(hours: -8),
+          UtcOffset(hours: -7),
+          UtcOffset(hours: -6),
+        ],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

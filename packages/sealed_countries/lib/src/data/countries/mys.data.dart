@@ -11,7 +11,7 @@ extension type const _MysFactory._(CountryMys _) implements CountryMys {
 }
 
 /// A class that represents the Malaysia country.
-class CountryMys extends WorldCountry {
+final class CountryMys extends WorldCountry {
   /// {@template sealed_world.country_mys_constructor}
   /// Creates a instance of [CountryMys] (Malaysia country).
   ///
@@ -47,8 +47,7 @@ class CountryMys extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 41.1),
         fifa: "MAS",
         car: const Car(sign: "MAL", isRightSide: false),
-        timezones: const ["UTC+08:00"],
-        startOfWeek: Weekday.sunday,
+        utcOffsets: const [UtcOffset(hours: 8)],
         postalCode: const PostalCode(),
       );
   @override

@@ -11,7 +11,7 @@ extension type const _IrlFactory._(CountryIrl _) implements CountryIrl {
 }
 
 /// A class that represents the Ireland country.
-class CountryIrl extends WorldCountry {
+final class CountryIrl extends WorldCountry {
   /// {@template sealed_world.country_irl_constructor}
   /// Creates a instance of [CountryIrl] (Ireland country).
   ///
@@ -52,7 +52,7 @@ class CountryIrl extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 31.4),
         fifa: "IRL",
         car: const Car(sign: "IRL", isRightSide: false),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "@## ****|D6W ****",
           regExpPattern:

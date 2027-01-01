@@ -5,6 +5,7 @@ extension type const _QabxFactory._(ScriptQabx _) implements ScriptQabx {
 }
 
 /// A class that represents the Reserved for private use (end) script.
+@pragma("vm:deeply-immutable")
 final class ScriptQabx extends Script {
   /// {@template sealed_world.script_qabx_constructor}
   /// Creates a instance of [ScriptQabx]

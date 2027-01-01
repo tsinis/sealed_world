@@ -11,7 +11,7 @@ extension type const _CokFactory._(CountryCok _) implements CountryCok {
 }
 
 /// A class that represents the Cook Islands country.
-class CountryCok extends WorldCountry {
+final class CountryCok extends WorldCountry {
   /// {@template sealed_world.country_cok_constructor}
   /// Creates a instance of [CountryCok] (Cook Islands country).
   ///
@@ -47,7 +47,7 @@ class CountryCok extends WorldCountry {
         population: 18100,
         fifa: "COK",
         car: const Car(sign: "NZ", isRightSide: false),
-        timezones: const ["UTC-10:00"],
+        utcOffsets: const [UtcOffset(hours: -10)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatNzd()];

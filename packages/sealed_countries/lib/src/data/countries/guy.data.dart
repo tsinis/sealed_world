@@ -11,7 +11,7 @@ extension type const _GuyFactory._(CountryGuy _) implements CountryGuy {
 }
 
 /// A class that represents the Guyana country.
-class CountryGuy extends WorldCountry {
+final class CountryGuy extends WorldCountry {
   /// {@template sealed_world.country_guy_constructor}
   /// Creates a instance of [CountryGuy] (Guyana country).
   ///
@@ -47,7 +47,7 @@ class CountryGuy extends WorldCountry {
         gini: const Gini(year: 1998, coefficient: 45.1),
         fifa: "GUY",
         car: const Car(sign: "GUY", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGyd()];

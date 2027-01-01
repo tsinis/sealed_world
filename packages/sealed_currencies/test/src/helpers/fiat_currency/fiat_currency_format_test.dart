@@ -8,22 +8,55 @@ void main() => group("FiatCurrencyFormat", () {
     (cur) => cur.decimalMark != FiatCurrency.dot && cur.unitFirst,
   );
 
-  group("tryFormat", () {
+  group("maybeFormat", () {
+    test("with null value", () {
+      expect(valueWithoutDot.maybeFormat(null), isNull);
+      expect(valueWithoutDot.maybeFormat(null, fractionDigits: 2), isNull);
+    });
+
     test(
-      "with null maybeValue",
-      () => expect(valueWithoutDot.tryFormat(), isNull),
+      "with non-null value",
+      () => expect(
+        valueWithoutDot.maybeFormat(-1000.9999),
+        "${valueWithoutDot.unit} -1.000,9999",
+      ),
     );
 
     test(
-      "with non-null maybeValue",
+      "with fractionDigits",
       () => expect(
-        valueWithoutDot.tryFormat(-1000.9999),
-        "${valueWithoutDot.unit} -1.000,9999",
+        valueWithoutDot.maybeFormat(1000.5, fractionDigits: 2),
+        "${valueWithoutDot.unit} 1.000,50",
+      ),
+    );
+
+    test(
+      "with isRtl and fractionDigits",
+      () => expect(
+        valueWithoutDot.maybeFormat(1000.5, isRtl: true, fractionDigits: 2),
+        "1.000,50 ${valueWithoutDot.unit}",
       ),
     );
   });
 
   group("format", () {
+    test("with the separators of Paraguay", () {
+      const guarani = FiatPyg();
+
+      expect(guarani.format(1_500_000), "${guarani.symbol} 1.500.000");
+      expect(guarani.format(1234.5), "${guarani.symbol} 1.234,5");
+    });
+
+    test("with the separators of Peru", () {
+      const sol = FiatPen();
+      expect(sol.format(1234.5), "${sol.symbol} 1,234.5");
+    });
+
+    test("with the separators and the symbol position of Serbia", () {
+      const dinar = FiatRsd();
+      expect(dinar.format(1234.5), "1.234,5 ${dinar.symbol}");
+    });
+
     test("from double value", () {
       expect(
         valueWithoutDot.format(-1000.9999),
@@ -211,10 +244,10 @@ void main() => group("FiatCurrencyFormat", () {
       );
     });
 
-    test("tryFormat with isRtl", () {
-      expect(valueWithoutDot.tryFormat(null, true), isNull);
+    test("maybeFormat with isRtl", () {
+      expect(valueWithoutDot.maybeFormat(null, isRtl: true), isNull);
       expect(
-        valueWithoutDot.tryFormat(1000, true),
+        valueWithoutDot.maybeFormat(1000, isRtl: true),
         "1.000 ${valueWithoutDot.unit}",
       );
     });

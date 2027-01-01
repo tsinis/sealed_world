@@ -11,7 +11,7 @@ extension type const _BgdFactory._(CountryBgd _) implements CountryBgd {
 }
 
 /// A class that represents the Bangladesh country.
-class CountryBgd extends WorldCountry {
+final class CountryBgd extends WorldCountry {
   /// {@template sealed_world.country_bgd_constructor}
   /// Creates a instance of [CountryBgd] (Bangladesh country).
   ///
@@ -51,7 +51,7 @@ class CountryBgd extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 32.4),
         fifa: "BAN",
         car: const Car(sign: "BD", isRightSide: false),
-        timezones: const ["UTC+06:00"],
+        utcOffsets: const [UtcOffset(hours: 6)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",

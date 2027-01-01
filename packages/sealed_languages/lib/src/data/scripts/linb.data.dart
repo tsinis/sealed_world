@@ -5,6 +5,7 @@ extension type const _LinbFactory._(ScriptLinb _) implements ScriptLinb {
 }
 
 /// A class that represents the Linear B script.
+@pragma("vm:deeply-immutable")
 final class ScriptLinb extends Script {
   /// {@template sealed_world.script_linb_constructor}
   /// Creates a instance of [ScriptLinb] (Linear B script).

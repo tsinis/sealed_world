@@ -5,6 +5,7 @@ extension type const _GlagFactory._(ScriptGlag _) implements ScriptGlag {
 }
 
 /// A class that represents the Glagolitic script.
+@pragma("vm:deeply-immutable")
 final class ScriptGlag extends Script {
   /// {@template sealed_world.script_glag_constructor}
   /// Creates a instance of [ScriptGlag] (Glagolitic script).

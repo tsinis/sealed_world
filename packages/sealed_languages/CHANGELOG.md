@@ -1,3 +1,61 @@
+## 4.0.0
+
+🎉 Fourth anniversary and new major release!
+
+BREAKING CHANGES
+
+- `LanguageFamily` and `WritingSystem` are now `final`, so they can no longer be extended or implemented (sub-classing was deprecated in 3.3.0).
+- `SealedWorldIterableExtension` is no longer a part of the public API: its `fromIsoList`, `toInstancesString`, `toUniqueInstancesString` and `assertNotEmpty` methods were added to every `Iterable` in your code. The extensions on ISO collections (`toIsoList`, `firstIsoWhere*`, `fromEnums`, `toEnums`) are still public.
+
+**Migration:**
+
+`dart fix` cannot express these changes, so they have to be migrated manually:
+
+- Replace a subclass of `WritingSystem` with `ScriptCustom`, or with an instance (`const WritingSystem(name: "Name")`). Replace a subclass of `LanguageFamily` with an instance (`const LanguageFamily(name: "Name")`), or keep it as a field of your own class if you need additional data.
+- Replace the methods of `SealedWorldIterableExtension` with plain Dart code:
+
+```dart
+// Before: codes.fromIsoList(NaturalLanguage.fromCode);
+List<NaturalLanguage>.unmodifiable(
+  codes.map((code) => NaturalLanguage.fromCode("$code")),
+);
+
+// Before: items.toInstancesString();
+items.nonNulls.map((item) => "${item.runtimeType}()").toList().toString();
+
+// Before: items.toUniqueInstancesString();
+items.nonNulls.map((item) => "${item.runtimeType}()").toSet().toString();
+
+// Before: items.assertNotEmpty();
+assert(items.isNotEmpty, "`items` should not be empty!");
+```
+
+- The `src/model/language_family/language_family.dart` and `src/model/script/writing_system.dart` files are no longer libraries. Import `package:sealed_languages/sealed_languages.dart` instead, if you imported them directly.
+
+Inherited from `l10n_languages` 3.0.0 (only relevant if you use its mappers directly, or in a custom `mapper`):
+
+- `IsoLocaleMapper.map` was renamed to `translations` (covered by `dart fix`) and is now an unmodifiable view, so changing it throws an `UnsupportedError`.
+- `IsoLocaleMapper.extract()` was removed.
+- `localize()` asserts (in debug builds only) that `mainLocale` and `fallbackLocale` are locale identifiers or keys of `other`.
+
+See the [migration guide of `l10n_languages`](https://pub.dev/packages/l10n_languages/changelog) for more details.
+
+NEW FEATURES
+
+Inherited from `l10n_languages` 3.0.0:
+
+- Mapper instances can be reused, so a custom `mapper` callback may return the `localize` method of the same instance every time.
+- `IsoLocaleMapper` has an `[]` operator that returns the value of a key.
+
+REFACTOR
+
+- Added `@pragma("vm:deeply-immutable")` optimization to `LanguageFamily`, `WritingSystem` and all their subclasses (e.g. `Script`), so the VM sends their instances between isolates without copying.
+
+CHORE
+
+- Updated `l10n_languages` dependency to v3.0.0.
+- The Dart SDK was bumped to v3.14.0, as required by `l10n_languages` 3.0.0.
+
 ## 3.4.2
 
 > Last non-breaking release: deprecated members will be removed in the next version (December 2026).

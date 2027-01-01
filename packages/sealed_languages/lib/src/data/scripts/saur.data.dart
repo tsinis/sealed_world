@@ -5,6 +5,7 @@ extension type const _SaurFactory._(ScriptSaur _) implements ScriptSaur {
 }
 
 /// A class that represents the Saurashtra script.
+@pragma("vm:deeply-immutable")
 final class ScriptSaur extends Script {
   /// {@template sealed_world.script_saur_constructor}
   /// Creates a instance of [ScriptSaur] (Saurashtra script).

@@ -11,7 +11,7 @@ extension type const _OmnFactory._(CountryOmn _) implements CountryOmn {
 }
 
 /// A class that represents the Oman country.
-class CountryOmn extends WorldCountry {
+final class CountryOmn extends WorldCountry {
   /// {@template sealed_world.country_omn_constructor}
   /// Creates a instance of [CountryOmn] (Oman country).
   ///
@@ -46,8 +46,8 @@ class CountryOmn extends WorldCountry {
         population: 5106622,
         fifa: "OMA",
         car: const Car(sign: "OM"),
-        timezones: const ["UTC+04:00"],
-        startOfWeek: Weekday.sunday,
+        utcOffsets: const [UtcOffset(hours: 4)],
+        startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(
           format: "###",
           regExpPattern: r"^(\d{3})$",

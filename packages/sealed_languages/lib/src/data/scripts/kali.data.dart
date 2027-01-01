@@ -5,6 +5,7 @@ extension type const _KaliFactory._(ScriptKali _) implements ScriptKali {
 }
 
 /// A class that represents the Kayah Li script.
+@pragma("vm:deeply-immutable")
 final class ScriptKali extends Script {
   /// {@template sealed_world.script_kali_constructor}
   /// Creates a instance of [ScriptKali] (Kayah Li script).

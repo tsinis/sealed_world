@@ -5,6 +5,7 @@ extension type const _SyloFactory._(ScriptSylo _) implements ScriptSylo {
 }
 
 /// A class that represents the Syloti Nagri script.
+@pragma("vm:deeply-immutable")
 final class ScriptSylo extends Script {
   /// {@template sealed_world.script_sylo_constructor}
   /// Creates a instance of [ScriptSylo] (Syloti Nagri script).

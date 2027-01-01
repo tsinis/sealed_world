@@ -5,6 +5,7 @@ extension type const _HanoFactory._(ScriptHano _) implements ScriptHano {
 }
 
 /// A class that represents the Hanunoo (Hanunóo) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHano extends Script {
   /// {@template sealed_world.script_hano_constructor}
   /// Creates a instance of [ScriptHano] (Hanunoo (Hanunóo) script).

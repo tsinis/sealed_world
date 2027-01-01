@@ -5,6 +5,7 @@ extension type const _CyrsFactory._(ScriptCyrs _) implements ScriptCyrs {
 }
 
 /// A class that represents the Cyrillic (Old Church Slavonic variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptCyrs extends Script {
   /// {@template sealed_world.script_cyrs_constructor}
   /// Creates a instance of [ScriptCyrs] (Cyrillic (Old Church Slavonic variant)

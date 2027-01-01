@@ -11,7 +11,7 @@ extension type const _NzlFactory._(CountryNzl _) implements CountryNzl {
 }
 
 /// A class that represents the New Zealand country.
-class CountryNzl extends WorldCountry {
+final class CountryNzl extends WorldCountry {
   /// {@template sealed_world.country_nzl_constructor}
   /// Creates a instance of [CountryNzl] (New Zealand country).
   ///
@@ -45,12 +45,12 @@ class CountryNzl extends WorldCountry {
         population: 5084300,
         fifa: "NZL",
         car: const Car(sign: "NZ", isRightSide: false),
-        timezones: const [
-          "UTC-11:00",
-          "UTC-10:00",
-          "UTC+12:00",
-          "UTC+12:45",
-          "UTC+13:00",
+        utcOffsets: const [
+          UtcOffset(hours: -11),
+          UtcOffset(hours: -10),
+          UtcOffset(hours: 12),
+          UtcOffset(hours: 12, minutes: 45),
+          UtcOffset(hours: 13),
         ],
         postalCode: const PostalCode(
           format: "####",

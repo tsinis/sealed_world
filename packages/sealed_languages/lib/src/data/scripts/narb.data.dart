@@ -6,6 +6,7 @@ extension type const _NarbFactory._(ScriptNarb _) implements ScriptNarb {
 
 /// A class that represents the Old North Arabian (Ancient North Arabian)
 /// script.
+@pragma("vm:deeply-immutable")
 final class ScriptNarb extends Script {
   /// {@template sealed_world.script_narb_constructor}
   /// Creates a instance of [ScriptNarb] (Old North Arabian

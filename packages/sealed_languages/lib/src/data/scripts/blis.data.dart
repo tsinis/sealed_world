@@ -5,6 +5,7 @@ extension type const _BlisFactory._(ScriptBlis _) implements ScriptBlis {
 }
 
 /// A class that represents the Blissymbols script.
+@pragma("vm:deeply-immutable")
 final class ScriptBlis extends Script {
   /// {@template sealed_world.script_blis_constructor}
   /// Creates a instance of [ScriptBlis] (Blissymbols script).

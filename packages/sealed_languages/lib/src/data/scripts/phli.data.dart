@@ -5,6 +5,7 @@ extension type const _PhliFactory._(ScriptPhli _) implements ScriptPhli {
 }
 
 /// A class that represents the Inscriptional Pahlavi script.
+@pragma("vm:deeply-immutable")
 final class ScriptPhli extends Script {
   /// {@template sealed_world.script_phli_constructor}
   /// Creates a instance of [ScriptPhli] (Inscriptional Pahlavi script).

@@ -1,4 +1,4 @@
-part of "../../model/geo/submodels/continent.dart";
+part of "../../model/geo/region.dart";
 
 /// Represents the continent of Europe.
 ///
@@ -15,9 +15,10 @@ part of "../../model/geo/submodels/continent.dart";
 ///   assert(europe.name == 'Europe');
 /// }
 /// ```
-final class Europe extends Continent {
+@pragma("vm:deeply-immutable")
+final class const Europe() extends Continent {
   /// Creates a new [Europe] instance.
-  const new() : super(name: "Europe");
+  this : super(name: "Europe");
 }
 
 /// Represents the continent of Africa.
@@ -35,9 +36,10 @@ final class Europe extends Continent {
 ///   assert(africa.name == 'Africa');
 /// }
 /// ```
-final class Africa extends Continent {
+@pragma("vm:deeply-immutable")
+final class const Africa() extends Continent {
   /// Creates a new [Africa] instance.
-  const new() : super(name: "Africa");
+  this : super(name: "Africa");
 }
 
 /// Represents the continent of the Americas.
@@ -55,9 +57,10 @@ final class Africa extends Continent {
 ///   assert(americas.name == 'Americas');
 /// }
 /// ```
-final class Americas extends Continent {
+@pragma("vm:deeply-immutable")
+final class const Americas() extends Continent {
   /// Creates a new [Americas] instance.
-  const new() : super(name: "Americas");
+  this : super(name: "Americas");
 }
 
 /// Represents the continent of Asia.
@@ -75,9 +78,10 @@ final class Americas extends Continent {
 ///   assert(asia.name == 'Asia');
 /// }
 /// ```
-final class Asia extends Continent {
+@pragma("vm:deeply-immutable")
+final class const Asia() extends Continent {
   /// Creates a new [Asia] instance.
-  const new() : super(name: "Asia");
+  this : super(name: "Asia");
 }
 
 /// Represents the continent of Antarctica.
@@ -95,9 +99,10 @@ final class Asia extends Continent {
 ///   assert(antarctica.name == 'Antarctica');
 /// }
 /// ```
-final class Antarctica extends Continent {
+@pragma("vm:deeply-immutable")
+final class const Antarctica() extends Continent {
   /// Creates a new [Antarctica] instance.
-  const new() : super(name: "Antarctica");
+  this : super(name: "Antarctica");
 }
 
 /// Represents the continent of Oceania.
@@ -115,7 +120,8 @@ final class Antarctica extends Continent {
 ///   assert(oceania.name == 'Oceania');
 /// }
 /// ```
-final class Oceania extends Continent {
+@pragma("vm:deeply-immutable")
+final class const Oceania() extends Continent {
   /// Creates a new [Oceania] instance.
-  const new() : super(name: "Oceania");
+  this : super(name: "Oceania");
 }

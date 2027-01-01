@@ -11,7 +11,7 @@ extension type const _ZafFactory._(CountryZaf _) implements CountryZaf {
 }
 
 /// A class that represents the South Africa country.
-class CountryZaf extends WorldCountry {
+final class CountryZaf extends WorldCountry {
   /// {@template sealed_world.country_zaf_constructor}
   /// Creates a instance of [CountryZaf] (South Africa country).
   ///
@@ -52,7 +52,8 @@ class CountryZaf extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 63),
         fifa: "RSA",
         car: const Car(sign: "ZA", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

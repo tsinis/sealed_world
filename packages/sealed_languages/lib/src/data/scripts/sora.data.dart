@@ -5,6 +5,7 @@ extension type const _SoraFactory._(ScriptSora _) implements ScriptSora {
 }
 
 /// A class that represents the Sora Sompeng script.
+@pragma("vm:deeply-immutable")
 final class ScriptSora extends Script {
   /// {@template sealed_world.script_sora_constructor}
   /// Creates a instance of [ScriptSora] (Sora Sompeng script).

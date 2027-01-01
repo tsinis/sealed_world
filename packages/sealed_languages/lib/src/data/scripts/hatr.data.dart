@@ -5,6 +5,7 @@ extension type const _HatrFactory._(ScriptHatr _) implements ScriptHatr {
 }
 
 /// A class that represents the Hatran script.
+@pragma("vm:deeply-immutable")
 final class ScriptHatr extends Script {
   /// {@template sealed_world.script_hatr_constructor}
   /// Creates a instance of [ScriptHatr] (Hatran script).

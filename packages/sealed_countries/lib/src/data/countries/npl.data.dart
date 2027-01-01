@@ -11,7 +11,7 @@ extension type const _NplFactory._(CountryNpl _) implements CountryNpl {
 }
 
 /// A class that represents the Nepal country.
-class CountryNpl extends WorldCountry {
+final class CountryNpl extends WorldCountry {
   /// {@template sealed_world.country_npl_constructor}
   /// Creates a instance of [CountryNpl] (Nepal country).
   ///
@@ -52,7 +52,7 @@ class CountryNpl extends WorldCountry {
         gini: const Gini(year: 2010, coefficient: 32.8),
         fifa: "NEP",
         car: const Car(sign: "NEP", isRightSide: false),
-        timezones: const ["UTC+05:45"],
+        utcOffsets: const [UtcOffset(hours: 5, minutes: 45)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

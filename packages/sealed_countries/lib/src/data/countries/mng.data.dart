@@ -11,7 +11,7 @@ extension type const _MngFactory._(CountryMng _) implements CountryMng {
 }
 
 /// A class that represents the Mongolia country.
-class CountryMng extends WorldCountry {
+final class CountryMng extends WorldCountry {
   /// {@template sealed_world.country_mng_constructor}
   /// Creates a instance of [CountryMng] (Mongolia country).
   ///
@@ -48,7 +48,7 @@ class CountryMng extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 32.7),
         fifa: "MNG",
         car: const Car(sign: "MGL"),
-        timezones: const ["UTC+07:00", "UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 7), UtcOffset(hours: 8)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

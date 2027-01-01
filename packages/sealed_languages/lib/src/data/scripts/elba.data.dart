@@ -5,6 +5,7 @@ extension type const _ElbaFactory._(ScriptElba _) implements ScriptElba {
 }
 
 /// A class that represents the Elbasan script.
+@pragma("vm:deeply-immutable")
 final class ScriptElba extends Script {
   /// {@template sealed_world.script_elba_constructor}
   /// Creates a instance of [ScriptElba] (Elbasan script).

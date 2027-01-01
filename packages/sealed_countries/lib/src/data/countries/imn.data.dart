@@ -11,7 +11,7 @@ extension type const _ImnFactory._(CountryImn _) implements CountryImn {
 }
 
 /// A class that represents the Isle of Man country.
-class CountryImn extends WorldCountry {
+final class CountryImn extends WorldCountry {
   /// {@template sealed_world.country_imn_constructor}
   /// Creates a instance of [CountryImn] (Isle of Man country).
   ///
@@ -45,7 +45,7 @@ class CountryImn extends WorldCountry {
         ),
         population: 85032,
         car: const Car(sign: "GBM", isRightSide: false),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA",
           regExpPattern: r"^(([A-Z]\d{2}[A-Z]{2})|([A-Z]\d{3}[A-Z]{2})|([A-Z]{2}\d{2}[A-Z]{2})|([A-Z]{2}\d{3}[A-Z]{2})|([A-Z]\d[A-Z]\d[A-Z]{2})|([A-Z]{2}\d[A-Z]\d[A-Z]{2})|(GIR0AA))$",

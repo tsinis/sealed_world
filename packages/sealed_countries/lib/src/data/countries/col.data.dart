@@ -11,7 +11,7 @@ extension type const _ColFactory._(CountryCol _) implements CountryCol {
 }
 
 /// A class that represents the Colombia country.
-class CountryCol extends WorldCountry {
+final class CountryCol extends WorldCountry {
   /// {@template sealed_world.country_col_constructor}
   /// Creates a instance of [CountryCol] (Colombia country).
   ///
@@ -51,7 +51,8 @@ class CountryCol extends WorldCountry {
         gini: const Gini(year: 2023, coefficient: 53.9),
         fifa: "COL",
         car: const Car(sign: "CO"),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatCop()];

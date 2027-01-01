@@ -5,6 +5,7 @@ extension type const _ZmthFactory._(ScriptZmth _) implements ScriptZmth {
 }
 
 /// A class that represents the Mathematical notation script.
+@pragma("vm:deeply-immutable")
 final class ScriptZmth extends Script {
   /// {@template sealed_world.script_zmth_constructor}
   /// Creates a instance of [ScriptZmth] (Mathematical notation script).

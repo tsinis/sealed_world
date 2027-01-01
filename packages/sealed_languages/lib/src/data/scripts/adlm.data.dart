@@ -5,6 +5,7 @@ extension type const _AdlmFactory._(ScriptAdlm _) implements ScriptAdlm {
 }
 
 /// A class that represents the Adlam script.
+@pragma("vm:deeply-immutable")
 final class ScriptAdlm extends Script {
   /// {@template sealed_world.script_adlm_constructor}
   /// Creates a instance of [ScriptAdlm] (Adlam script).

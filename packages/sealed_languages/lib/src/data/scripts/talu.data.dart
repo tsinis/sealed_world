@@ -5,6 +5,7 @@ extension type const _TaluFactory._(ScriptTalu _) implements ScriptTalu {
 }
 
 /// A class that represents the New Tai Lue script.
+@pragma("vm:deeply-immutable")
 final class ScriptTalu extends Script {
   /// {@template sealed_world.script_talu_constructor}
   /// Creates a instance of [ScriptTalu] (New Tai Lue script).

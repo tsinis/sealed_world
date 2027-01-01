@@ -292,11 +292,9 @@ void main() => group("$WorldCountry", () {
           element.currencies == null ? isNull : isNotEmpty,
         );
         expect(element.cioc, element.cioc == null ? isNull : isNotEmpty);
-        for (final zone in element.timezones) {
-          expect(zone.length, 9);
-          expect(zone.startsWith(WorldCountryDateTime.utcString), isTrue);
-          // ignore: avoid-substring, no emojis here.
-          expect(zone.substring(6, 7), ":");
+        for (final offset in element.utcOffsets) {
+          expect(offset.inMinutes, inInclusiveRange(-12 * 60, 14 * 60));
+          expect(offset.inMinutes % 15, isZero);
         }
         expect(element.startOfWeek.name, isNotEmpty);
         expect(element.startOfWeek, isA<Enum>());
@@ -304,8 +302,8 @@ void main() => group("$WorldCountry", () {
         expect(element.landlocked, isA<bool>());
         expect(element.unMember, isA<bool>());
         expect(element.independent, isA<bool>());
-        expect(element.timezones, isA<List<String>>());
-        expect(element.timezones, isNotEmpty);
+        expect(element.utcOffsets, isA<List<UtcOffset>>());
+        expect(element.utcOffsets, isNotEmpty);
         expect(
           element.car.sign,
           element.car.sign == null ? isNull : isNotEmpty,
@@ -727,7 +725,7 @@ void main() => group("$WorldCountry", () {
         expect(element.landlocked, decoded.landlocked);
         expect(element.unMember, decoded.unMember);
         expect(element.independent, decoded.independent);
-        expect(element.timezones, decoded.timezones);
+        expect(element.utcOffsets, decoded.utcOffsets);
         expect(element.car, decoded.car);
         expect(element.population, decoded.population);
         expect(element.areaMetric, decoded.areaMetric);

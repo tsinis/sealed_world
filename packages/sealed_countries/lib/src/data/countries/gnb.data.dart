@@ -11,7 +11,7 @@ extension type const _GnbFactory._(CountryGnb _) implements CountryGnb {
 }
 
 /// A class that represents the Guinea-Bissau country.
-class CountryGnb extends WorldCountry {
+final class CountryGnb extends WorldCountry {
   /// {@template sealed_world.country_gnb_constructor}
   /// Creates a instance of [CountryGnb] (Guinea-Bissau country).
   ///
@@ -52,7 +52,7 @@ class CountryGnb extends WorldCountry {
         gini: const Gini(year: 2010, coefficient: 50.7),
         fifa: "GNB",
         car: const Car(sign: "RGB"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

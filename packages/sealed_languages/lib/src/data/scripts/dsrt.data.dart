@@ -5,6 +5,7 @@ extension type const _DsrtFactory._(ScriptDsrt _) implements ScriptDsrt {
 }
 
 /// A class that represents the Deseret (Mormon) script.
+@pragma("vm:deeply-immutable")
 final class ScriptDsrt extends Script {
   /// {@template sealed_world.script_dsrt_constructor}
   /// Creates a instance of [ScriptDsrt] (Deseret (Mormon) script).

@@ -11,7 +11,7 @@ extension type const _JpnFactory._(CountryJpn _) implements CountryJpn {
 }
 
 /// A class that represents the Japan country.
-class CountryJpn extends WorldCountry {
+final class CountryJpn extends WorldCountry {
   /// {@template sealed_world.country_jpn_constructor}
   /// Creates a instance of [CountryJpn] (Japan country).
   ///
@@ -46,7 +46,8 @@ class CountryJpn extends WorldCountry {
         gini: const Gini(year: 2013, coefficient: 32.9),
         fifa: "JPN",
         car: const Car(sign: "J", isRightSide: false),
-        timezones: const ["UTC+09:00"],
+        utcOffsets: const [UtcOffset(hours: 9)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "###-####",
           regExpPattern: r"^(\d{7})$",

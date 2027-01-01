@@ -5,6 +5,7 @@ extension type const _MandFactory._(ScriptMand _) implements ScriptMand {
 }
 
 /// A class that represents the Mandaic, Mandaean script.
+@pragma("vm:deeply-immutable")
 final class ScriptMand extends Script {
   /// {@template sealed_world.script_mand_constructor}
   /// Creates a instance of [ScriptMand] (Mandaic, Mandaean script).

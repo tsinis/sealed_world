@@ -1,0 +1,17 @@
+import "package:sealed_currencies/sealed_currencies.dart";
+
+void main() {
+  const isRtl = true;
+  const euro = FiatEur();
+  final amounts = <num?>[null, 1.5];
+
+  print(euro.maybeFormat(null));
+  print(euro.maybeFormat(1.5));
+  print(euro.maybeFormat(1.5, isRtl: true));
+  print(euro.maybeFormat(amounts.last, isRtl: !isRtl));
+  print(FiatCurrency.fromCode("EUR").maybeFormat(null, isRtl: isRtl));
+  print(FiatCurrency.list.map((currency) => currency.maybeFormat(1, isRtl: isRtl)));
+
+  print(amounts.map(euro.maybeFormat));
+  print(amounts.map(FiatCurrency.fromCode("EUR").maybeFormat));
+}

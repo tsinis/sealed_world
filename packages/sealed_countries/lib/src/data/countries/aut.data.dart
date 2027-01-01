@@ -11,7 +11,7 @@ extension type const _AutFactory._(CountryAut _) implements CountryAut {
 }
 
 /// A class that represents the Austria country.
-class CountryAut extends WorldCountry {
+final class CountryAut extends WorldCountry {
   /// {@template sealed_world.country_aut_constructor}
   /// Creates a instance of [CountryAut] (Austria country).
   ///
@@ -57,7 +57,7 @@ class CountryAut extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 30.8),
         fifa: "AUT",
         car: const Car(sign: "A"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

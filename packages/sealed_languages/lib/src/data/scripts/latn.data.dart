@@ -5,6 +5,7 @@ extension type const _LatnFactory._(ScriptLatn _) implements ScriptLatn {
 }
 
 /// A class that represents the Latin script.
+@pragma("vm:deeply-immutable")
 final class ScriptLatn extends Script {
   /// {@template sealed_world.script_latn_constructor}
   /// Creates a instance of [ScriptLatn] (Latin script).

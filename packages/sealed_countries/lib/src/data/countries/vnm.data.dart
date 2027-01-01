@@ -11,7 +11,7 @@ extension type const _VnmFactory._(CountryVnm _) implements CountryVnm {
 }
 
 /// A class that represents the Vietnam country.
-class CountryVnm extends WorldCountry {
+final class CountryVnm extends WorldCountry {
   /// {@template sealed_world.country_vnm_constructor}
   /// Creates a instance of [CountryVnm] (Vietnam country).
   ///
@@ -52,7 +52,7 @@ class CountryVnm extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 35.7),
         fifa: "VIE",
         car: const Car(sign: "VN"),
-        timezones: const ["UTC+07:00"],
+        utcOffsets: const [UtcOffset(hours: 7)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

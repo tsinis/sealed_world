@@ -5,6 +5,7 @@ extension type const _DevaFactory._(ScriptDeva _) implements ScriptDeva {
 }
 
 /// A class that represents the Devanagari (Nagari) script.
+@pragma("vm:deeply-immutable")
 final class ScriptDeva extends Script {
   /// {@template sealed_world.script_deva_constructor}
   /// Creates a instance of [ScriptDeva] (Devanagari (Nagari) script).

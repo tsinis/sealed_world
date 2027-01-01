@@ -5,6 +5,7 @@ extension type const _MercFactory._(ScriptMerc _) implements ScriptMerc {
 }
 
 /// A class that represents the Meroitic Cursive script.
+@pragma("vm:deeply-immutable")
 final class ScriptMerc extends Script {
   /// {@template sealed_world.script_merc_constructor}
   /// Creates a instance of [ScriptMerc] (Meroitic Cursive script).

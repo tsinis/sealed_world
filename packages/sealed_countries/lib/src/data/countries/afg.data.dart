@@ -11,7 +11,7 @@ extension type const _AfgFactory._(CountryAfg _) implements CountryAfg {
 }
 
 /// A class that represents the Afghanistan country.
-class CountryAfg extends WorldCountry {
+final class CountryAfg extends WorldCountry {
   /// {@template sealed_world.country_afg_constructor}
   /// Creates a instance of [CountryAfg] (Afghanistan country).
   ///
@@ -47,7 +47,8 @@ class CountryAfg extends WorldCountry {
         population: 40218234,
         fifa: "AFG",
         car: const Car(sign: "AFG"),
-        timezones: const ["UTC+04:30"],
+        utcOffsets: const [UtcOffset(hours: 4, minutes: 30)],
+        startOfWeek: Weekday.saturday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAfn()];
@@ -71,11 +72,16 @@ class CountryAfg extends WorldCountry {
       common: "افغانستان",
     ),
     CountryName(
+      language: LangFas(),
+      official: "امارت اسلامی افغانستان",
+      common: "افغانستان",
+    ),
+    CountryName(
       language: LangTuk(),
       official: "Owganystan Yslam Emirligi",
       common: "Owganystan",
     ),
   ];
   @override
-  List<NaturalLanguage> get languages => const [LangPus()];
+  List<NaturalLanguage> get languages => const [LangPus(), LangFas()];
 }

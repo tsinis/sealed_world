@@ -5,6 +5,7 @@ extension type const _TamlFactory._(ScriptTaml _) implements ScriptTaml {
 }
 
 /// A class that represents the Tamil script.
+@pragma("vm:deeply-immutable")
 final class ScriptTaml extends Script {
   /// {@template sealed_world.script_taml_constructor}
   /// Creates a instance of [ScriptTaml] (Tamil script).

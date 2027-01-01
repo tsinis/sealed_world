@@ -5,6 +5,7 @@ extension type const _PrtiFactory._(ScriptPrti _) implements ScriptPrti {
 }
 
 /// A class that represents the Inscriptional Parthian script.
+@pragma("vm:deeply-immutable")
 final class ScriptPrti extends Script {
   /// {@template sealed_world.script_prti_constructor}
   /// Creates a instance of [ScriptPrti] (Inscriptional Parthian script).

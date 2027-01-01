@@ -5,6 +5,7 @@ extension type const _KthiFactory._(ScriptKthi _) implements ScriptKthi {
 }
 
 /// A class that represents the Kaithi script.
+@pragma("vm:deeply-immutable")
 final class ScriptKthi extends Script {
   /// {@template sealed_world.script_kthi_constructor}
   /// Creates a instance of [ScriptKthi] (Kaithi script).
