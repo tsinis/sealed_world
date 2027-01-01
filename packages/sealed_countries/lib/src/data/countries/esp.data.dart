@@ -11,7 +11,7 @@ extension type const _EspFactory._(CountryEsp _) implements CountryEsp {
 }
 
 /// A class that represents the Spain country.
-class CountryEsp extends WorldCountry {
+final class CountryEsp extends WorldCountry {
   /// {@template sealed_world.country_esp_constructor}
   /// Creates a instance of [CountryEsp] (Spain country).
   ///
@@ -47,7 +47,7 @@ class CountryEsp extends WorldCountry {
         gini: const Gini(year: 2022, coefficient: 33.6),
         fifa: "ESP",
         car: const Car(sign: "E"),
-        timezones: const ["UTC+00:00", "UTC+01:00"],
+        utcOffsets: const [UtcOffset(), UtcOffset(hours: 1)],
         postalCode: const PostalCode(),
       );
   @override

@@ -11,7 +11,7 @@ extension type const _UnkFactory._(CountryUnk _) implements CountryUnk {
 }
 
 /// A class that represents the Kosovo country.
-class CountryUnk extends WorldCountry {
+final class CountryUnk extends WorldCountry {
   /// {@template sealed_world.country_unk_constructor}
   /// Creates a instance of [CountryUnk] (Kosovo country).
   ///
@@ -48,7 +48,7 @@ class CountryUnk extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 29),
         fifa: "KVX",
         car: const Car(sign: "CS"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatEur()];

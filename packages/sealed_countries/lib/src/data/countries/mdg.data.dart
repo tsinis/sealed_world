@@ -11,7 +11,7 @@ extension type const _MdgFactory._(CountryMdg _) implements CountryMdg {
 }
 
 /// A class that represents the Madagascar country.
-class CountryMdg extends WorldCountry {
+final class CountryMdg extends WorldCountry {
   /// {@template sealed_world.country_mdg_constructor}
   /// Creates a instance of [CountryMdg] (Madagascar country).
   ///
@@ -51,7 +51,7 @@ class CountryMdg extends WorldCountry {
         gini: const Gini(year: 2012, coefficient: 42.6),
         fifa: "MAD",
         car: const Car(sign: "RM"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         postalCode: const PostalCode(
           format: "###",
           regExpPattern: r"^(\d{3})$",

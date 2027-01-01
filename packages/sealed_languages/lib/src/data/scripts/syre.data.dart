@@ -5,6 +5,7 @@ extension type const _SyreFactory._(ScriptSyre _) implements ScriptSyre {
 }
 
 /// A class that represents the Syriac (Estrangelo variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptSyre extends Script {
   /// {@template sealed_world.script_syre_constructor}
   /// Creates a instance of [ScriptSyre] (Syriac (Estrangelo variant) script).

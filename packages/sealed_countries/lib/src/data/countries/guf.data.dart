@@ -11,7 +11,7 @@ extension type const _GufFactory._(CountryGuf _) implements CountryGuf {
 }
 
 /// A class that represents the Guiana country.
-class CountryGuf extends WorldCountry {
+final class CountryGuf extends WorldCountry {
   /// {@template sealed_world.country_guf_constructor}
   /// Creates a instance of [CountryGuf] (Guiana country).
   ///
@@ -46,7 +46,7 @@ class CountryGuf extends WorldCountry {
         ),
         population: 292354,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-03:00"],
+        utcOffsets: const [UtcOffset(hours: -3)],
         postalCode: const PostalCode(regExpPattern: r"^((97|98)3\d{2})$"),
       );
   @override

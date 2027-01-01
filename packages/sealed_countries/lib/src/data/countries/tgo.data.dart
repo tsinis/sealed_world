@@ -11,7 +11,7 @@ extension type const _TgoFactory._(CountryTgo _) implements CountryTgo {
 }
 
 /// A class that represents the Togo country.
-class CountryTgo extends WorldCountry {
+final class CountryTgo extends WorldCountry {
   /// {@template sealed_world.country_tgo_constructor}
   /// Creates a instance of [CountryTgo] (Togo country).
   ///
@@ -52,7 +52,7 @@ class CountryTgo extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 43.1),
         fifa: "TOG",
         car: const Car(sign: "TG"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXof()];

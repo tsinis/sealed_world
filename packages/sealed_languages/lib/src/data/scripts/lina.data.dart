@@ -5,6 +5,7 @@ extension type const _LinaFactory._(ScriptLina _) implements ScriptLina {
 }
 
 /// A class that represents the Linear A script.
+@pragma("vm:deeply-immutable")
 final class ScriptLina extends Script {
   /// {@template sealed_world.script_lina_constructor}
   /// Creates a instance of [ScriptLina] (Linear A script).

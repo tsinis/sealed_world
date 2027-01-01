@@ -11,7 +11,7 @@ extension type const _PerFactory._(CountryPer _) implements CountryPer {
 }
 
 /// A class that represents the Peru country.
-class CountryPer extends WorldCountry {
+final class CountryPer extends WorldCountry {
   /// {@template sealed_world.country_per_constructor}
   /// Creates a instance of [CountryPer] (Peru country).
   ///
@@ -47,7 +47,8 @@ class CountryPer extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 41.5),
         fifa: "PER",
         car: const Car(sign: "PE"),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

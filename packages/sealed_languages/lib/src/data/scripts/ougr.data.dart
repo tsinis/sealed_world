@@ -5,6 +5,7 @@ extension type const _OugrFactory._(ScriptOugr _) implements ScriptOugr {
 }
 
 /// A class that represents the Old Uyghur script.
+@pragma("vm:deeply-immutable")
 final class ScriptOugr extends Script {
   /// {@template sealed_world.script_ougr_constructor}
   /// Creates a instance of [ScriptOugr] (Old Uyghur script).

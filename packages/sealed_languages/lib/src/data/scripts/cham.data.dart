@@ -5,6 +5,7 @@ extension type const _ChamFactory._(ScriptCham _) implements ScriptCham {
 }
 
 /// A class that represents the Cham script.
+@pragma("vm:deeply-immutable")
 final class ScriptCham extends Script {
   /// {@template sealed_world.script_cham_constructor}
   /// Creates a instance of [ScriptCham] (Cham script).

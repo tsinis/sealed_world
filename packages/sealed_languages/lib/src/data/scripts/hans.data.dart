@@ -5,6 +5,7 @@ extension type const _HansFactory._(ScriptHans _) implements ScriptHans {
 }
 
 /// A class that represents the Han (Simplified variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHans extends Script {
   /// {@template sealed_world.script_hans_constructor}
   /// Creates a instance of [ScriptHans] (Han (Simplified variant) script).

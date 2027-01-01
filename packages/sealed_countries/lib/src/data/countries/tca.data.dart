@@ -11,7 +11,7 @@ extension type const _TcaFactory._(CountryTca _) implements CountryTca {
 }
 
 /// A class that represents the Turks and Caicos Islands country.
-class CountryTca extends WorldCountry {
+final class CountryTca extends WorldCountry {
   /// {@template sealed_world.country_tca_constructor}
   /// Creates a instance of [CountryTca] (Turks and Caicos Islands country).
   ///
@@ -46,7 +46,7 @@ class CountryTca extends WorldCountry {
         population: 38718,
         fifa: "TCA",
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(
           format: "TKCA 1ZZ",

@@ -11,7 +11,7 @@ extension type const _HtiFactory._(CountryHti _) implements CountryHti {
 }
 
 /// A class that represents the Haiti country.
-class CountryHti extends WorldCountry {
+final class CountryHti extends WorldCountry {
   /// {@template sealed_world.country_hti_constructor}
   /// Creates a instance of [CountryHti] (Haiti country).
   ///
@@ -52,7 +52,7 @@ class CountryHti extends WorldCountry {
         gini: const Gini(year: 2012, coefficient: 41.1),
         fifa: "HAI",
         car: const Car(sign: "RH"),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
         postalCode: const PostalCode(
           format: "HT####",
           regExpPattern: r"^(?:HT)*(\d{4})$",

@@ -11,7 +11,7 @@ extension type const _MozFactory._(CountryMoz _) implements CountryMoz {
 }
 
 /// A class that represents the Mozambique country.
-class CountryMoz extends WorldCountry {
+final class CountryMoz extends WorldCountry {
   /// {@template sealed_world.country_moz_constructor}
   /// Creates a instance of [CountryMoz] (Mozambique country).
   ///
@@ -51,7 +51,7 @@ class CountryMoz extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 54),
         fifa: "MOZ",
         car: const Car(sign: "MOC", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",

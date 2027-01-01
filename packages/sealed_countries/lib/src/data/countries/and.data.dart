@@ -11,7 +11,7 @@ extension type const _AndFactory._(CountryAnd _) implements CountryAnd {
 }
 
 /// A class that represents the Andorra country.
-class CountryAnd extends WorldCountry {
+final class CountryAnd extends WorldCountry {
   /// {@template sealed_world.country_and_constructor}
   /// Creates a instance of [CountryAnd] (Andorra country).
   ///
@@ -51,7 +51,7 @@ class CountryAnd extends WorldCountry {
         population: 79034,
         fifa: "AND",
         car: const Car(sign: "AND"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "AD###",
           regExpPattern: r"^(?:AD)*(\d{3})$",

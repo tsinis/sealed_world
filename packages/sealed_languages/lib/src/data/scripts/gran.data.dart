@@ -5,6 +5,7 @@ extension type const _GranFactory._(ScriptGran _) implements ScriptGran {
 }
 
 /// A class that represents the Grantha script.
+@pragma("vm:deeply-immutable")
 final class ScriptGran extends Script {
   /// {@template sealed_world.script_gran_constructor}
   /// Creates a instance of [ScriptGran] (Grantha script).

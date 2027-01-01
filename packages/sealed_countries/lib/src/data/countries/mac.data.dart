@@ -11,7 +11,7 @@ extension type const _MacFactory._(CountryMac _) implements CountryMac {
 }
 
 /// A class that represents the Macau country.
-class CountryMac extends WorldCountry {
+final class CountryMac extends WorldCountry {
   /// {@template sealed_world.country_mac_constructor}
   /// Creates a instance of [CountryMac] (Macau country).
   ///
@@ -56,7 +56,7 @@ class CountryMac extends WorldCountry {
         population: 712651,
         fifa: "MAC",
         car: const Car(sign: "MO", isRightSide: false),
-        timezones: const ["UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 8)],
         startOfWeek: Weekday.sunday,
       );
   @override

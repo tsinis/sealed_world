@@ -11,7 +11,7 @@ extension type const _LkaFactory._(CountryLka _) implements CountryLka {
 }
 
 /// A class that represents the Sri Lanka country.
-class CountryLka extends WorldCountry {
+final class CountryLka extends WorldCountry {
   /// {@template sealed_world.country_lka_constructor}
   /// Creates a instance of [CountryLka] (Sri Lanka country).
   ///
@@ -50,7 +50,7 @@ class CountryLka extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 39.3),
         fifa: "SRI",
         car: const Car(sign: "CL", isRightSide: false),
-        timezones: const ["UTC+05:30"],
+        utcOffsets: const [UtcOffset(hours: 5, minutes: 30)],
         postalCode: const PostalCode(),
       );
   @override

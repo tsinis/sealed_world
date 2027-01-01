@@ -5,6 +5,7 @@ extension type const _TfngFactory._(ScriptTfng _) implements ScriptTfng {
 }
 
 /// A class that represents the Tifinagh (Berber) script.
+@pragma("vm:deeply-immutable")
 final class ScriptTfng extends Script {
   /// {@template sealed_world.script_tfng_constructor}
   /// Creates a instance of [ScriptTfng] (Tifinagh (Berber) script).

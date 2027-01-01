@@ -5,6 +5,7 @@ extension type const _CherFactory._(ScriptCher _) implements ScriptCher {
 }
 
 /// A class that represents the Cherokee script.
+@pragma("vm:deeply-immutable")
 final class ScriptCher extends Script {
   /// {@template sealed_world.script_cher_constructor}
   /// Creates a instance of [ScriptCher] (Cherokee script).

@@ -11,7 +11,7 @@ extension type const _SvnFactory._(CountrySvn _) implements CountrySvn {
 }
 
 /// A class that represents the Slovenia country.
-class CountrySvn extends WorldCountry {
+final class CountrySvn extends WorldCountry {
   /// {@template sealed_world.country_svn_constructor}
   /// Creates a instance of [CountrySvn] (Slovenia country).
   ///
@@ -51,7 +51,7 @@ class CountrySvn extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 24.6),
         fifa: "SVN",
         car: const Car(sign: "SLO"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "SI- ####",
           regExpPattern: r"^(?:SI)*(\d{4})$",

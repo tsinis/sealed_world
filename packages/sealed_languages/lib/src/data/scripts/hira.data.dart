@@ -5,6 +5,7 @@ extension type const _HiraFactory._(ScriptHira _) implements ScriptHira {
 }
 
 /// A class that represents the Hiragana script.
+@pragma("vm:deeply-immutable")
 final class ScriptHira extends Script {
   /// {@template sealed_world.script_hira_constructor}
   /// Creates a instance of [ScriptHira] (Hiragana script).

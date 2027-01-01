@@ -11,7 +11,7 @@ extension type const _LieFactory._(CountryLie _) implements CountryLie {
 }
 
 /// A class that represents the Liechtenstein country.
-class CountryLie extends WorldCountry {
+final class CountryLie extends WorldCountry {
   /// {@template sealed_world.country_lie_constructor}
   /// Creates a instance of [CountryLie] (Liechtenstein country).
   ///
@@ -51,7 +51,7 @@ class CountryLie extends WorldCountry {
         population: 41232,
         fifa: "LIE",
         car: const Car(sign: "FL"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

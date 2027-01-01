@@ -5,6 +5,7 @@ extension type const _KanaFactory._(ScriptKana _) implements ScriptKana {
 }
 
 /// A class that represents the Katakana script.
+@pragma("vm:deeply-immutable")
 final class ScriptKana extends Script {
   /// {@template sealed_world.script_kana_constructor}
   /// Creates a instance of [ScriptKana] (Katakana script).

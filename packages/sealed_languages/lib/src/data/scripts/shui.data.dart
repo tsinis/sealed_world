@@ -5,6 +5,7 @@ extension type const _ShuiFactory._(ScriptShui _) implements ScriptShui {
 }
 
 /// A class that represents the Shuishu script.
+@pragma("vm:deeply-immutable")
 final class ScriptShui extends Script {
   /// {@template sealed_world.script_shui_constructor}
   /// Creates a instance of [ScriptShui] (Shuishu script).

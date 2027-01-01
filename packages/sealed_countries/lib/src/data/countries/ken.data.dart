@@ -11,7 +11,7 @@ extension type const _KenFactory._(CountryKen _) implements CountryKen {
 }
 
 /// A class that represents the Kenya country.
-class CountryKen extends WorldCountry {
+final class CountryKen extends WorldCountry {
   /// {@template sealed_world.country_ken_constructor}
   /// Creates a instance of [CountryKen] (Kenya country).
   ///
@@ -47,7 +47,7 @@ class CountryKen extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 40.8),
         fifa: "KEN",
         car: const Car(sign: "EAK", isRightSide: false),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

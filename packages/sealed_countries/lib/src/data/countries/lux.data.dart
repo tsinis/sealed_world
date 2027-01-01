@@ -11,7 +11,7 @@ extension type const _LuxFactory._(CountryLux _) implements CountryLux {
 }
 
 /// A class that represents the Luxembourg country.
-class CountryLux extends WorldCountry {
+final class CountryLux extends WorldCountry {
   /// {@template sealed_world.country_lux_constructor}
   /// Creates a instance of [CountryLux] (Luxembourg country).
   ///
@@ -54,7 +54,7 @@ class CountryLux extends WorldCountry {
         gini: const Gini(year: 2023, coefficient: 30.6),
         fifa: "LUX",
         car: const Car(sign: "L"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

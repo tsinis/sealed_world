@@ -32,6 +32,7 @@ currency.maybeFormat(null);
 The rest has to be migrated manually:
 
 - `dart fix` does not replace `tryFormat` called on the extension itself (`FiatCurrencyFormat(currency).tryFormat(amount)`).
+- `dart fix` renames a stored tear-off (`final format = currency.tryFormat;`), but not its calls, so change them from `format(amount, true)` to `format(amount, isRtl: true)` and from `format()` to `format(null)`.
 - For the changes inherited from the other packages, see the migration guides of [`sealed_languages`](https://pub.dev/packages/sealed_languages/changelog) and [`l10n_currencies`](https://pub.dev/packages/l10n_currencies/changelog).
 
 FIX

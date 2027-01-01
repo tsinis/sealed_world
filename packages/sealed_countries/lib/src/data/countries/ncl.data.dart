@@ -11,7 +11,7 @@ extension type const _NclFactory._(CountryNcl _) implements CountryNcl {
 }
 
 /// A class that represents the New Caledonia country.
-class CountryNcl extends WorldCountry {
+final class CountryNcl extends WorldCountry {
   /// {@template sealed_world.country_ncl_constructor}
   /// Creates a instance of [CountryNcl] (New Caledonia country).
   ///
@@ -46,7 +46,7 @@ class CountryNcl extends WorldCountry {
         population: 271960,
         fifa: "NCL",
         car: const Car(sign: "F"),
-        timezones: const ["UTC+11:00"],
+        utcOffsets: const [UtcOffset(hours: 11)],
         postalCode: const PostalCode(),
       );
   @override

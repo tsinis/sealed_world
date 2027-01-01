@@ -5,6 +5,7 @@ extension type const _TavtFactory._(ScriptTavt _) implements ScriptTavt {
 }
 
 /// A class that represents the Tai Viet script.
+@pragma("vm:deeply-immutable")
 final class ScriptTavt extends Script {
   /// {@template sealed_world.script_tavt_constructor}
   /// Creates a instance of [ScriptTavt] (Tai Viet script).

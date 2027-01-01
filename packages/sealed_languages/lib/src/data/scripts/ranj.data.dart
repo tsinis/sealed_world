@@ -5,6 +5,7 @@ extension type const _RanjFactory._(ScriptRanj _) implements ScriptRanj {
 }
 
 /// A class that represents the Ranjana script.
+@pragma("vm:deeply-immutable")
 final class ScriptRanj extends Script {
   /// {@template sealed_world.script_ranj_constructor}
   /// Creates a instance of [ScriptRanj] (Ranjana script).

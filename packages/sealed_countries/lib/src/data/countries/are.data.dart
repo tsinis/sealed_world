@@ -11,7 +11,7 @@ extension type const _AreFactory._(CountryAre _) implements CountryAre {
 }
 
 /// A class that represents the United Arab Emirates country.
-class CountryAre extends WorldCountry {
+final class CountryAre extends WorldCountry {
   /// {@template sealed_world.country_are_constructor}
   /// Creates a instance of [CountryAre] (United Arab Emirates country).
   ///
@@ -47,7 +47,7 @@ class CountryAre extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 26),
         fifa: "UAE",
         car: const Car(sign: "UAE"),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAed()];

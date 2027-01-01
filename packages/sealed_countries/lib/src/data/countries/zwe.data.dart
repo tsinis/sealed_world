@@ -11,7 +11,7 @@ extension type const _ZweFactory._(CountryZwe _) implements CountryZwe {
 }
 
 /// A class that represents the Zimbabwe country.
-class CountryZwe extends WorldCountry {
+final class CountryZwe extends WorldCountry {
   /// {@template sealed_world.country_zwe_constructor}
   /// Creates a instance of [CountryZwe] (Zimbabwe country).
   ///
@@ -48,7 +48,8 @@ class CountryZwe extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 50.3),
         fifa: "ZIM",
         car: const Car(sign: "ZW", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
+        startOfWeek: Weekday.sunday,
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGbp(), FiatZwg()];

@@ -5,6 +5,7 @@ extension type const _HangFactory._(ScriptHang _) implements ScriptHang {
 }
 
 /// A class that represents the Hangul (Hangŭl, Hangeul) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHang extends Script {
   /// {@template sealed_world.script_hang_constructor}
   /// Creates a instance of [ScriptHang] (Hangul (Hangŭl, Hangeul) script).

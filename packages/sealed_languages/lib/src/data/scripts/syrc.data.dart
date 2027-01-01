@@ -5,6 +5,7 @@ extension type const _SyrcFactory._(ScriptSyrc _) implements ScriptSyrc {
 }
 
 /// A class that represents the Syriac script.
+@pragma("vm:deeply-immutable")
 final class ScriptSyrc extends Script {
   /// {@template sealed_world.script_syrc_constructor}
   /// Creates a instance of [ScriptSyrc] (Syriac script).

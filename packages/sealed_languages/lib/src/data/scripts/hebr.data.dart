@@ -5,6 +5,7 @@ extension type const _HebrFactory._(ScriptHebr _) implements ScriptHebr {
 }
 
 /// A class that represents the Hebrew script.
+@pragma("vm:deeply-immutable")
 final class ScriptHebr extends Script {
   /// {@template sealed_world.script_hebr_constructor}
   /// Creates a instance of [ScriptHebr] (Hebrew script).

@@ -11,7 +11,7 @@ extension type const _BhsFactory._(CountryBhs _) implements CountryBhs {
 }
 
 /// A class that represents the Bahamas country.
-class CountryBhs extends WorldCountry {
+final class CountryBhs extends WorldCountry {
   /// {@template sealed_world.country_bhs_constructor}
   /// Creates a instance of [CountryBhs] (Bahamas country).
   ///
@@ -45,7 +45,7 @@ class CountryBhs extends WorldCountry {
         population: 412628,
         fifa: "BAH",
         car: const Car(sign: "BS", isRightSide: false),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
         startOfWeek: Weekday.sunday,
       );
   @override

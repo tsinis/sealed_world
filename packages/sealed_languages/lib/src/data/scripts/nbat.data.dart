@@ -5,6 +5,7 @@ extension type const _NbatFactory._(ScriptNbat _) implements ScriptNbat {
 }
 
 /// A class that represents the Nabataean script.
+@pragma("vm:deeply-immutable")
 final class ScriptNbat extends Script {
   /// {@template sealed_world.script_nbat_constructor}
   /// Creates a instance of [ScriptNbat] (Nabataean script).

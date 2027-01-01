@@ -11,7 +11,7 @@ extension type const _SomFactory._(CountrySom _) implements CountrySom {
 }
 
 /// A class that represents the Somalia country.
-class CountrySom extends WorldCountry {
+final class CountrySom extends WorldCountry {
   /// {@template sealed_world.country_som_constructor}
   /// Creates a instance of [CountrySom] (Somalia country).
   ///
@@ -53,7 +53,7 @@ class CountrySom extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 36.8),
         fifa: "SOM",
         car: const Car(sign: "SO"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         postalCode: const PostalCode(
           format: "@@  #####",
           regExpPattern: r"^([A-Z]{2}\d{5})$",

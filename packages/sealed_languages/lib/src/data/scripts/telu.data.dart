@@ -5,6 +5,7 @@ extension type const _TeluFactory._(ScriptTelu _) implements ScriptTelu {
 }
 
 /// A class that represents the Telugu script.
+@pragma("vm:deeply-immutable")
 final class ScriptTelu extends Script {
   /// {@template sealed_world.script_telu_constructor}
   /// Creates a instance of [ScriptTelu] (Telugu script).

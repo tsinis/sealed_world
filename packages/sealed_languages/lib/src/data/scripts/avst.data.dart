@@ -5,6 +5,7 @@ extension type const _AvstFactory._(ScriptAvst _) implements ScriptAvst {
 }
 
 /// A class that represents the Avestan script.
+@pragma("vm:deeply-immutable")
 final class ScriptAvst extends Script {
   /// {@template sealed_world.script_avst_constructor}
   /// Creates a instance of [ScriptAvst] (Avestan script).

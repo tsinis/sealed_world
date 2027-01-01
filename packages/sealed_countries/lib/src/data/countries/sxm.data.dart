@@ -11,7 +11,7 @@ extension type const _SxmFactory._(CountrySxm _) implements CountrySxm {
 }
 
 /// A class that represents the Sint Maarten country.
-class CountrySxm extends WorldCountry {
+final class CountrySxm extends WorldCountry {
   /// {@template sealed_world.country_sxm_constructor}
   /// Creates a instance of [CountrySxm] (Sint Maarten country).
   ///
@@ -46,7 +46,7 @@ class CountrySxm extends WorldCountry {
         ),
         population: 40812,
         car: const Car(sign: "SX"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         hasCoatOfArms: false,
       );
   @override

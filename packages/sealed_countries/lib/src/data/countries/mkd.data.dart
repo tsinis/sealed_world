@@ -11,7 +11,7 @@ extension type const _MkdFactory._(CountryMkd _) implements CountryMkd {
 }
 
 /// A class that represents the North Macedonia country.
-class CountryMkd extends WorldCountry {
+final class CountryMkd extends WorldCountry {
   /// {@template sealed_world.country_mkd_constructor}
   /// Creates a instance of [CountryMkd] (North Macedonia country).
   ///
@@ -54,7 +54,7 @@ class CountryMkd extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 33),
         fifa: "MKD",
         car: const Car(sign: "MK"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

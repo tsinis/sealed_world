@@ -5,6 +5,7 @@ extension type const _CirtFactory._(ScriptCirt _) implements ScriptCirt {
 }
 
 /// A class that represents the Cirth script.
+@pragma("vm:deeply-immutable")
 final class ScriptCirt extends Script {
   /// {@template sealed_world.script_cirt_constructor}
   /// Creates a instance of [ScriptCirt] (Cirth script).

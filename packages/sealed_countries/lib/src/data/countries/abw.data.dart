@@ -11,7 +11,7 @@ extension type const _AbwFactory._(CountryAbw _) implements CountryAbw {
 }
 
 /// A class that represents the Aruba country.
-class CountryAbw extends WorldCountry {
+final class CountryAbw extends WorldCountry {
   /// {@template sealed_world.country_abw_constructor}
   /// Creates a instance of [CountryAbw] (Aruba country).
   ///
@@ -47,7 +47,7 @@ class CountryAbw extends WorldCountry {
         population: 106766,
         fifa: "ARU",
         car: const Car(sign: "A"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAwg()];

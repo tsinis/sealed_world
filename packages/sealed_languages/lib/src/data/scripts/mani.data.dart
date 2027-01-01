@@ -5,6 +5,7 @@ extension type const _ManiFactory._(ScriptMani _) implements ScriptMani {
 }
 
 /// A class that represents the Manichaean script.
+@pragma("vm:deeply-immutable")
 final class ScriptMani extends Script {
   /// {@template sealed_world.script_mani_constructor}
   /// Creates a instance of [ScriptMani] (Manichaean script).

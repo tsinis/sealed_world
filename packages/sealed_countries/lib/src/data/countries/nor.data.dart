@@ -11,7 +11,7 @@ extension type const _NorFactory._(CountryNor _) implements CountryNor {
 }
 
 /// A class that represents the Norway country.
-class CountryNor extends WorldCountry {
+final class CountryNor extends WorldCountry {
   /// {@template sealed_world.country_nor_constructor}
   /// Creates a instance of [CountryNor] (Norway country).
   ///
@@ -54,7 +54,7 @@ class CountryNor extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 27.6),
         fifa: "NOR",
         car: const Car(sign: "N"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

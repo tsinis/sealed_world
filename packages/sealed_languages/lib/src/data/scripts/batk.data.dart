@@ -5,6 +5,7 @@ extension type const _BatkFactory._(ScriptBatk _) implements ScriptBatk {
 }
 
 /// A class that represents the Batak script.
+@pragma("vm:deeply-immutable")
 final class ScriptBatk extends Script {
   /// {@template sealed_world.script_batk_constructor}
   /// Creates a instance of [ScriptBatk] (Batak script).

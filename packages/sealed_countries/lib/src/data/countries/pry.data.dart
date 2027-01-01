@@ -11,7 +11,7 @@ extension type const _PryFactory._(CountryPry _) implements CountryPry {
 }
 
 /// A class that represents the Paraguay country.
-class CountryPry extends WorldCountry {
+final class CountryPry extends WorldCountry {
   /// {@template sealed_world.country_pry_constructor}
   /// Creates a instance of [CountryPry] (Paraguay country).
   ///
@@ -53,7 +53,8 @@ class CountryPry extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 45.7),
         fifa: "PAR",
         car: const Car(sign: "PY"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

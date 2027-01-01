@@ -11,7 +11,7 @@ extension type const _TuvFactory._(CountryTuv _) implements CountryTuv {
 }
 
 /// A class that represents the Tuvalu country.
-class CountryTuv extends WorldCountry {
+final class CountryTuv extends WorldCountry {
   /// {@template sealed_world.country_tuv_constructor}
   /// Creates a instance of [CountryTuv] (Tuvalu country).
   ///
@@ -45,7 +45,7 @@ class CountryTuv extends WorldCountry {
         population: 10643,
         gini: const Gini(year: 2022, coefficient: 39),
         car: const Car(sign: "TUV", isRightSide: false),
-        timezones: const ["UTC+12:00"],
+        utcOffsets: const [UtcOffset(hours: 12)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAud()];

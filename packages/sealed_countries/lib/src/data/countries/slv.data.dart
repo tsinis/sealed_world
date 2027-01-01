@@ -11,7 +11,7 @@ extension type const _SlvFactory._(CountrySlv _) implements CountrySlv {
 }
 
 /// A class that represents the El Salvador country.
-class CountrySlv extends WorldCountry {
+final class CountrySlv extends WorldCountry {
   /// {@template sealed_world.country_slv_constructor}
   /// Creates a instance of [CountrySlv] (El Salvador country).
   ///
@@ -51,7 +51,8 @@ class CountrySlv extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 38.8),
         fifa: "SLV",
         car: const Car(sign: "ES"),
-        timezones: const ["UTC-06:00"],
+        utcOffsets: const [UtcOffset(hours: -6)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "CP ####",
           regExpPattern: r"^(?:CP)*(\d{4})$",

@@ -11,7 +11,7 @@ extension type const _SmrFactory._(CountrySmr _) implements CountrySmr {
 }
 
 /// A class that represents the San Marino country.
-class CountrySmr extends WorldCountry {
+final class CountrySmr extends WorldCountry {
   /// {@template sealed_world.country_smr_constructor}
   /// Creates a instance of [CountrySmr] (San Marino country).
   ///
@@ -51,7 +51,7 @@ class CountrySmr extends WorldCountry {
         population: 33938,
         fifa: "SMR",
         car: const Car(sign: "RSM"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "4789#",
           regExpPattern: r"^(4789\d)$",

@@ -5,6 +5,7 @@ extension type const _ModiFactory._(ScriptModi _) implements ScriptModi {
 }
 
 /// A class that represents the Modi, Moḍī script.
+@pragma("vm:deeply-immutable")
 final class ScriptModi extends Script {
   /// {@template sealed_world.script_modi_constructor}
   /// Creates a instance of [ScriptModi] (Modi, Moḍī script).

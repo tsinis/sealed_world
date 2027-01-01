@@ -11,7 +11,7 @@ extension type const _FjiFactory._(CountryFji _) implements CountryFji {
 }
 
 /// A class that represents the Fiji country.
-class CountryFji extends WorldCountry {
+final class CountryFji extends WorldCountry {
   /// {@template sealed_world.country_fji_constructor}
   /// Creates a instance of [CountryFji] (Fiji country).
   ///
@@ -52,7 +52,7 @@ class CountryFji extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 30.7),
         fifa: "FIJ",
         car: const Car(sign: "FJI", isRightSide: false),
-        timezones: const ["UTC+12:00"],
+        utcOffsets: const [UtcOffset(hours: 12)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatFjd()];

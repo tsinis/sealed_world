@@ -5,6 +5,7 @@ extension type const _MarcFactory._(ScriptMarc _) implements ScriptMarc {
 }
 
 /// A class that represents the Marchen script.
+@pragma("vm:deeply-immutable")
 final class ScriptMarc extends Script {
   /// {@template sealed_world.script_marc_constructor}
   /// Creates a instance of [ScriptMarc] (Marchen script).

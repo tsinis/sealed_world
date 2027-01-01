@@ -5,6 +5,7 @@ extension type const _SogoFactory._(ScriptSogo _) implements ScriptSogo {
 }
 
 /// A class that represents the Old Sogdian script.
+@pragma("vm:deeply-immutable")
 final class ScriptSogo extends Script {
   /// {@template sealed_world.script_sogo_constructor}
   /// Creates a instance of [ScriptSogo] (Old Sogdian script).

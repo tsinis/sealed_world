@@ -5,6 +5,7 @@ extension type const _PlrdFactory._(ScriptPlrd _) implements ScriptPlrd {
 }
 
 /// A class that represents the Miao (Pollard) script.
+@pragma("vm:deeply-immutable")
 final class ScriptPlrd extends Script {
   /// {@template sealed_world.script_plrd_constructor}
   /// Creates a instance of [ScriptPlrd] (Miao (Pollard) script).

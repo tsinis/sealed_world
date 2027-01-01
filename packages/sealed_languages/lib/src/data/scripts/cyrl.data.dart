@@ -5,6 +5,7 @@ extension type const _CyrlFactory._(ScriptCyrl _) implements ScriptCyrl {
 }
 
 /// A class that represents the Cyrillic script.
+@pragma("vm:deeply-immutable")
 final class ScriptCyrl extends Script {
   /// {@template sealed_world.script_cyrl_constructor}
   /// Creates a instance of [ScriptCyrl] (Cyrillic script).

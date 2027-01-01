@@ -5,6 +5,7 @@ extension type const _OrkhFactory._(ScriptOrkh _) implements ScriptOrkh {
 }
 
 /// A class that represents the Old Turkic, Orkhon Runic script.
+@pragma("vm:deeply-immutable")
 final class ScriptOrkh extends Script {
   /// {@template sealed_world.script_orkh_constructor}
   /// Creates a instance of [ScriptOrkh] (Old Turkic, Orkhon Runic script).

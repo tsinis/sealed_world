@@ -11,7 +11,7 @@ extension type const _NruFactory._(CountryNru _) implements CountryNru {
 }
 
 /// A class that represents the Naoero (formerly Nauru) country.
-class CountryNru extends WorldCountry {
+final class CountryNru extends WorldCountry {
   /// {@template sealed_world.country_nru_constructor}
   /// Creates a instance of [CountryNru] (Naoero country, formerly Nauru).
   ///
@@ -51,7 +51,7 @@ class CountryNru extends WorldCountry {
         population: 10834,
         gini: const Gini(year: 2012, coefficient: 34.8),
         car: const Car(sign: "NAU", isRightSide: false),
-        timezones: const ["UTC+12:00"],
+        utcOffsets: const [UtcOffset(hours: 12)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAud()];

@@ -5,6 +5,7 @@ extension type const _YeziFactory._(ScriptYezi _) implements ScriptYezi {
 }
 
 /// A class that represents the Yezidi script.
+@pragma("vm:deeply-immutable")
 final class ScriptYezi extends Script {
   /// {@template sealed_world.script_yezi_constructor}
   /// Creates a instance of [ScriptYezi] (Yezidi script).

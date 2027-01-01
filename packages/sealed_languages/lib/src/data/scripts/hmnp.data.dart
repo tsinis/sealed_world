@@ -5,6 +5,7 @@ extension type const _HmnpFactory._(ScriptHmnp _) implements ScriptHmnp {
 }
 
 /// A class that represents the Nyiakeng Puachue Hmong script.
+@pragma("vm:deeply-immutable")
 final class ScriptHmnp extends Script {
   /// {@template sealed_world.script_hmnp_constructor}
   /// Creates a instance of [ScriptHmnp] (Nyiakeng Puachue Hmong script).

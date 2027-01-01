@@ -5,6 +5,7 @@ extension type const _AhomFactory._(ScriptAhom _) implements ScriptAhom {
 }
 
 /// A class that represents the Ahom, Tai Ahom script.
+@pragma("vm:deeply-immutable")
 final class ScriptAhom extends Script {
   /// {@template sealed_world.script_ahom_constructor}
   /// Creates a instance of [ScriptAhom] (Ahom, Tai Ahom script).

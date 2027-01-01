@@ -11,7 +11,7 @@ extension type const _NamFactory._(CountryNam _) implements CountryNam {
 }
 
 /// A class that represents the Namibia country.
-class CountryNam extends WorldCountry {
+final class CountryNam extends WorldCountry {
   /// {@template sealed_world.country_nam_constructor}
   /// Creates a instance of [CountryNam] (Namibia country).
   ///
@@ -47,7 +47,7 @@ class CountryNam extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 59.1),
         fifa: "NAM",
         car: const Car(sign: "NAM", isRightSide: false),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatNad(), FiatZar()];

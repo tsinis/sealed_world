@@ -11,7 +11,7 @@ extension type const _BhrFactory._(CountryBhr _) implements CountryBhr {
 }
 
 /// A class that represents the Bahrain country.
-class CountryBhr extends WorldCountry {
+final class CountryBhr extends WorldCountry {
   /// {@template sealed_world.country_bhr_constructor}
   /// Creates a instance of [CountryBhr] (Bahrain country).
   ///
@@ -45,7 +45,7 @@ class CountryBhr extends WorldCountry {
         population: 1501635,
         fifa: "BHR",
         car: const Car(sign: "BRN"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(
           format: "####|###",

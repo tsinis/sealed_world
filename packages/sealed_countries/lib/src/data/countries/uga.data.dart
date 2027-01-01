@@ -11,7 +11,7 @@ extension type const _UgaFactory._(CountryUga _) implements CountryUga {
 }
 
 /// A class that represents the Uganda country.
-class CountryUga extends WorldCountry {
+final class CountryUga extends WorldCountry {
   /// {@template sealed_world.country_uga_constructor}
   /// Creates a instance of [CountryUga] (Uganda country).
   ///
@@ -48,7 +48,7 @@ class CountryUga extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 42.8),
         fifa: "UGA",
         car: const Car(sign: "EAU", isRightSide: false),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatUgx()];

@@ -11,7 +11,7 @@ extension type const _UmiFactory._(CountryUmi _) implements CountryUmi {
 }
 
 /// A class that represents the United States Minor Outlying Islands country.
-class CountryUmi extends WorldCountry {
+final class CountryUmi extends WorldCountry {
   /// {@template sealed_world.country_umi_constructor}
   /// Creates a instance of [CountryUmi] (United States Minor Outlying Islands
   /// country).
@@ -46,7 +46,12 @@ class CountryUmi extends WorldCountry {
         ),
         population: 300,
         car: const Car(),
-        timezones: const ["UTC-11:00", "UTC-10:00", "UTC+12:00"],
+        utcOffsets: const [
+          UtcOffset(hours: -11),
+          UtcOffset(hours: -10),
+          UtcOffset(hours: 12),
+        ],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
       );
   @override

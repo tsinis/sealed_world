@@ -11,7 +11,7 @@ extension type const _CafFactory._(CountryCaf _) implements CountryCaf {
 }
 
 /// A class that represents the Central African Republic country.
-class CountryCaf extends WorldCountry {
+final class CountryCaf extends WorldCountry {
   /// {@template sealed_world.country_caf_constructor}
   /// Creates a instance of [CountryCaf] (Central African Republic country).
   ///
@@ -52,7 +52,7 @@ class CountryCaf extends WorldCountry {
         gini: const Gini(year: 2008, coefficient: 56.2),
         fifa: "CTA",
         car: const Car(sign: "RCA"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXaf()];

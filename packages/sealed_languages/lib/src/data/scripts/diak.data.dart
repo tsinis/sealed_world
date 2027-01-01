@@ -5,6 +5,7 @@ extension type const _DiakFactory._(ScriptDiak _) implements ScriptDiak {
 }
 
 /// A class that represents the Dives Akuru script.
+@pragma("vm:deeply-immutable")
 final class ScriptDiak extends Script {
   /// {@template sealed_world.script_diak_constructor}
   /// Creates a instance of [ScriptDiak] (Dives Akuru script).

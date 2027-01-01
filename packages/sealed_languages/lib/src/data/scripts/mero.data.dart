@@ -5,6 +5,7 @@ extension type const _MeroFactory._(ScriptMero _) implements ScriptMero {
 }
 
 /// A class that represents the Meroitic Hieroglyphs script.
+@pragma("vm:deeply-immutable")
 final class ScriptMero extends Script {
   /// {@template sealed_world.script_mero_constructor}
   /// Creates a instance of [ScriptMero] (Meroitic Hieroglyphs script).

@@ -5,6 +5,7 @@ extension type const _TaleFactory._(ScriptTale _) implements ScriptTale {
 }
 
 /// A class that represents the Tai Le script.
+@pragma("vm:deeply-immutable")
 final class ScriptTale extends Script {
   /// {@template sealed_world.script_tale_constructor}
   /// Creates a instance of [ScriptTale] (Tai Le script).

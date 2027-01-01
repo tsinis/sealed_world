@@ -11,7 +11,7 @@ extension type const _CanFactory._(CountryCan _) implements CountryCan {
 }
 
 /// A class that represents the Canada country.
-class CountryCan extends WorldCountry {
+final class CountryCan extends WorldCountry {
   /// {@template sealed_world.country_can_constructor}
   /// Creates a instance of [CountryCan] (Canada country).
   ///
@@ -84,13 +84,13 @@ class CountryCan extends WorldCountry {
         gini: const Gini(year: 2020, coefficient: 29.9),
         fifa: "CAN",
         car: const Car(sign: "CDN"),
-        timezones: const [
-          "UTC-08:00",
-          "UTC-07:00",
-          "UTC-06:00",
-          "UTC-05:00",
-          "UTC-04:00",
-          "UTC-03:30",
+        utcOffsets: const [
+          UtcOffset(hours: -8),
+          UtcOffset(hours: -7),
+          UtcOffset(hours: -6),
+          UtcOffset(hours: -5),
+          UtcOffset(hours: -4),
+          UtcOffset(hours: -3, minutes: -30),
         ],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(

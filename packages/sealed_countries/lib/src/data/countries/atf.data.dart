@@ -11,7 +11,7 @@ extension type const _AtfFactory._(CountryAtf _) implements CountryAtf {
 }
 
 /// A class that represents the French Southern and Antarctic Lands country.
-class CountryAtf extends WorldCountry {
+final class CountryAtf extends WorldCountry {
   /// {@template sealed_world.country_atf_constructor}
   /// Creates a instance of [CountryAtf] (French Southern and Antarctic Lands
   /// country).
@@ -45,7 +45,7 @@ class CountryAtf extends WorldCountry {
         ),
         population: 400,
         car: const Car(),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatEur()];

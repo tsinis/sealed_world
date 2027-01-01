@@ -11,7 +11,7 @@ extension type const _PakFactory._(CountryPak _) implements CountryPak {
 }
 
 /// A class that represents the Pakistan country.
-class CountryPak extends WorldCountry {
+final class CountryPak extends WorldCountry {
   /// {@template sealed_world.country_pak_constructor}
   /// Creates a instance of [CountryPak] (Pakistan country).
   ///
@@ -52,7 +52,7 @@ class CountryPak extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 31.6),
         fifa: "PAK",
         car: const Car(sign: "PK", isRightSide: false),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

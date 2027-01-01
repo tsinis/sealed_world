@@ -11,7 +11,7 @@ extension type const _VatFactory._(CountryVat _) implements CountryVat {
 }
 
 /// A class that represents the Vatican City country.
-class CountryVat extends WorldCountry {
+final class CountryVat extends WorldCountry {
   /// {@template sealed_world.country_vat_constructor}
   /// Creates a instance of [CountryVat] (Vatican City country).
   ///
@@ -51,7 +51,7 @@ class CountryVat extends WorldCountry {
         ),
         population: 451,
         car: const Car(sign: "V"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatEur()];

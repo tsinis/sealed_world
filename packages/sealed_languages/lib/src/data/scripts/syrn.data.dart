@@ -5,6 +5,7 @@ extension type const _SyrnFactory._(ScriptSyrn _) implements ScriptSyrn {
 }
 
 /// A class that represents the Syriac (Eastern variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptSyrn extends Script {
   /// {@template sealed_world.script_syrn_constructor}
   /// Creates a instance of [ScriptSyrn] (Syriac (Eastern variant) script).

@@ -5,6 +5,7 @@ extension type const _NagmFactory._(ScriptNagm _) implements ScriptNagm {
 }
 
 /// A class that represents the Nag Mundari script.
+@pragma("vm:deeply-immutable")
 final class ScriptNagm extends Script {
   /// {@template sealed_world.script_nagm_constructor}
   /// Creates a instance of [ScriptNagm] (Nag Mundari script).

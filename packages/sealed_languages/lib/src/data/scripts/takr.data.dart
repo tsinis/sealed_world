@@ -5,6 +5,7 @@ extension type const _TakrFactory._(ScriptTakr _) implements ScriptTakr {
 }
 
 /// A class that represents the Takri, Ṭākrī, Ṭāṅkrī script.
+@pragma("vm:deeply-immutable")
 final class ScriptTakr extends Script {
   /// {@template sealed_world.script_takr_constructor}
   /// Creates a instance of [ScriptTakr] (Takri, Ṭākrī, Ṭāṅkrī script).

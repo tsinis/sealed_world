@@ -36,7 +36,7 @@ final class CountryCustom extends WorldCountry {
     super.regionalBlocs,
     super.startOfWeek,
     super.subregion,
-    super.timezones,
+    super.utcOffsets,
     super.tld,
     super.unMember,
   }) : super._permissive();

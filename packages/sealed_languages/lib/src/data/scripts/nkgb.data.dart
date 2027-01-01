@@ -6,6 +6,7 @@ extension type const _NkgbFactory._(ScriptNkgb _) implements ScriptNkgb {
 
 /// A class that represents the Naxi Geba
 /// (na²¹ɕi³³ gʌ²¹ba²¹, 'Na-'Khi ²Ggŏ-¹baw, Nakhi Geba) script.
+@pragma("vm:deeply-immutable")
 final class ScriptNkgb extends Script {
   /// {@template sealed_world.script_nkgb_constructor}
   /// Creates a instance of [ScriptNkgb]

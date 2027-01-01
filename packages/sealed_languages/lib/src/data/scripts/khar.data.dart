@@ -5,6 +5,7 @@ extension type const _KharFactory._(ScriptKhar _) implements ScriptKhar {
 }
 
 /// A class that represents the Kharoshthi script.
+@pragma("vm:deeply-immutable")
 final class ScriptKhar extends Script {
   /// {@template sealed_world.script_khar_constructor}
   /// Creates a instance of [ScriptKhar] (Kharoshthi script).

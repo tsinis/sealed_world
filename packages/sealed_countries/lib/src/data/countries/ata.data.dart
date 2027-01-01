@@ -11,7 +11,7 @@ extension type const _AtaFactory._(CountryAta _) implements CountryAta {
 }
 
 /// A class that represents the Antarctica country.
-class CountryAta extends WorldCountry {
+final class CountryAta extends WorldCountry {
   /// {@template sealed_world.country_ata_constructor}
   /// Creates a instance of [CountryAta] (Antarctica country).
   ///
@@ -44,15 +44,15 @@ class CountryAta extends WorldCountry {
         ),
         population: 1000,
         car: const Car(),
-        timezones: const [
-          "UTC-03:00",
-          "UTC+03:00",
-          "UTC+05:00",
-          "UTC+06:00",
-          "UTC+07:00",
-          "UTC+08:00",
-          "UTC+10:00",
-          "UTC+12:00",
+        utcOffsets: const [
+          UtcOffset(hours: -3),
+          UtcOffset(hours: 3),
+          UtcOffset(hours: 5),
+          UtcOffset(hours: 6),
+          UtcOffset(hours: 7),
+          UtcOffset(hours: 8),
+          UtcOffset(hours: 10),
+          UtcOffset(hours: 12),
         ],
       );
   @override

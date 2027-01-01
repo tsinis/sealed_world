@@ -11,7 +11,7 @@ extension type const _LaoFactory._(CountryLao _) implements CountryLao {
 }
 
 /// A class that represents the Laos country.
-class CountryLao extends WorldCountry {
+final class CountryLao extends WorldCountry {
   /// {@template sealed_world.country_lao_constructor}
   /// Creates a instance of [CountryLao] (Laos country).
   ///
@@ -53,7 +53,7 @@ class CountryLao extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 38.8),
         fifa: "LAO",
         car: const Car(sign: "LAO"),
-        timezones: const ["UTC+07:00"],
+        utcOffsets: const [UtcOffset(hours: 7)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

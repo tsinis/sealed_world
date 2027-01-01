@@ -5,6 +5,7 @@ extension type const _ShawFactory._(ScriptShaw _) implements ScriptShaw {
 }
 
 /// A class that represents the Shavian (Shaw) script.
+@pragma("vm:deeply-immutable")
 final class ScriptShaw extends Script {
   /// {@template sealed_world.script_shaw_constructor}
   /// Creates a instance of [ScriptShaw] (Shavian (Shaw) script).

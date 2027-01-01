@@ -11,7 +11,7 @@ extension type const _SgpFactory._(CountrySgp _) implements CountrySgp {
 }
 
 /// A class that represents the Singapore country.
-class CountrySgp extends WorldCountry {
+final class CountrySgp extends WorldCountry {
   /// {@template sealed_world.country_sgp_constructor}
   /// Creates a instance of [CountrySgp] (Singapore country).
   ///
@@ -45,7 +45,8 @@ class CountrySgp extends WorldCountry {
         population: 5685807,
         fifa: "SIN",
         car: const Car(sign: "SGP", isRightSide: false),
-        timezones: const ["UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 8)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

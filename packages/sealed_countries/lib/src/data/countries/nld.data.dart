@@ -11,7 +11,7 @@ extension type const _NldFactory._(CountryNld _) implements CountryNld {
 }
 
 /// A class that represents the Netherlands country.
-class CountryNld extends WorldCountry {
+final class CountryNld extends WorldCountry {
   /// {@template sealed_world.country_nld_constructor}
   /// Creates a instance of [CountryNld] (Netherlands country).
   ///
@@ -47,7 +47,7 @@ class CountryNld extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 28.1),
         fifa: "NED",
         car: const Car(sign: "NL"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "#### @@",
           regExpPattern: r"^(\d{4}[A-Z]{2})$",

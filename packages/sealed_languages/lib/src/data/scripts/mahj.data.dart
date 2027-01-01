@@ -5,6 +5,7 @@ extension type const _MahjFactory._(ScriptMahj _) implements ScriptMahj {
 }
 
 /// A class that represents the Mahajani script.
+@pragma("vm:deeply-immutable")
 final class ScriptMahj extends Script {
   /// {@template sealed_world.script_mahj_constructor}
   /// Creates a instance of [ScriptMahj] (Mahajani script).

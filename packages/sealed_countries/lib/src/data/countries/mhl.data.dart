@@ -11,7 +11,7 @@ extension type const _MhlFactory._(CountryMhl _) implements CountryMhl {
 }
 
 /// A class that represents the Marshall Islands country.
-class CountryMhl extends WorldCountry {
+final class CountryMhl extends WorldCountry {
   /// {@template sealed_world.country_mhl_constructor}
   /// Creates a instance of [CountryMhl] (Marshall Islands country).
   ///
@@ -48,7 +48,7 @@ class CountryMhl extends WorldCountry {
         ),
         population: 42418,
         car: const Car(sign: "MH"),
-        timezones: const ["UTC+12:00"],
+        utcOffsets: const [UtcOffset(hours: 12)],
         startOfWeek: Weekday.sunday,
       );
   @override

@@ -5,6 +5,7 @@ extension type const _SindFactory._(ScriptSind _) implements ScriptSind {
 }
 
 /// A class that represents the Khudawadi, Sindhi script.
+@pragma("vm:deeply-immutable")
 final class ScriptSind extends Script {
   /// {@template sealed_world.script_sind_constructor}
   /// Creates a instance of [ScriptSind] (Khudawadi, Sindhi script).

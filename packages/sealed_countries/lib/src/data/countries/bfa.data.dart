@@ -11,7 +11,7 @@ extension type const _BfaFactory._(CountryBfa _) implements CountryBfa {
 }
 
 /// A class that represents the Burkina Faso country.
-class CountryBfa extends WorldCountry {
+final class CountryBfa extends WorldCountry {
   /// {@template sealed_world.country_bfa_constructor}
   /// Creates a instance of [CountryBfa] (Burkina Faso country).
   ///
@@ -48,7 +48,7 @@ class CountryBfa extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 35.3),
         fifa: "BFA",
         car: const Car(sign: "BF"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXof()];

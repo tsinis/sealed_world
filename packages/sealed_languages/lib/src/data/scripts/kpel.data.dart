@@ -5,6 +5,7 @@ extension type const _KpelFactory._(ScriptKpel _) implements ScriptKpel {
 }
 
 /// A class that represents the Kpelle script.
+@pragma("vm:deeply-immutable")
 final class ScriptKpel extends Script {
   /// {@template sealed_world.script_kpel_constructor}
   /// Creates a instance of [ScriptKpel] (Kpelle script).

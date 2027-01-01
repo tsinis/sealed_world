@@ -11,7 +11,7 @@ extension type const _MytFactory._(CountryMyt _) implements CountryMyt {
 }
 
 /// A class that represents the Mayotte country.
-class CountryMyt extends WorldCountry {
+final class CountryMyt extends WorldCountry {
   /// {@template sealed_world.country_myt_constructor}
   /// Creates a instance of [CountryMyt] (Mayotte country).
   ///
@@ -49,7 +49,7 @@ class CountryMyt extends WorldCountry {
         ),
         population: 226915,
         car: const Car(sign: "F"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(),
       );

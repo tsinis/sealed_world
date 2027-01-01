@@ -5,6 +5,7 @@ extension type const _ZsymFactory._(ScriptZsym _) implements ScriptZsym {
 }
 
 /// A class that represents the Symbols script.
+@pragma("vm:deeply-immutable")
 final class ScriptZsym extends Script {
   /// {@template sealed_world.script_zsym_constructor}
   /// Creates a instance of [ScriptZsym] (Symbols script).

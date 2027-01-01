@@ -11,7 +11,7 @@ extension type const _UryFactory._(CountryUry _) implements CountryUry {
 }
 
 /// A class that represents the Uruguay country.
-class CountryUry extends WorldCountry {
+final class CountryUry extends WorldCountry {
   /// {@template sealed_world.country_ury_constructor}
   /// Creates a instance of [CountryUry] (Uruguay country).
   ///
@@ -51,7 +51,7 @@ class CountryUry extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 39.7),
         fifa: "URU",
         car: const Car(sign: "ROU"),
-        timezones: const ["UTC-03:00"],
+        utcOffsets: const [UtcOffset(hours: -3)],
         postalCode: const PostalCode(),
       );
   @override

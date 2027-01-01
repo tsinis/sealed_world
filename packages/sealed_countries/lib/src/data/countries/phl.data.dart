@@ -11,7 +11,7 @@ extension type const _PhlFactory._(CountryPhl _) implements CountryPhl {
 }
 
 /// A class that represents the Philippines country.
-class CountryPhl extends WorldCountry {
+final class CountryPhl extends WorldCountry {
   /// {@template sealed_world.country_phl_constructor}
   /// Creates a instance of [CountryPhl] (Philippines country).
   ///
@@ -50,7 +50,8 @@ class CountryPhl extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 42.3),
         fifa: "PHI",
         car: const Car(sign: "RP"),
-        timezones: const ["UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 8)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

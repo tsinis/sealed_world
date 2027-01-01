@@ -11,7 +11,7 @@ extension type const _McoFactory._(CountryMco _) implements CountryMco {
 }
 
 /// A class that represents the Monaco country.
-class CountryMco extends WorldCountry {
+final class CountryMco extends WorldCountry {
   /// {@template sealed_world.country_mco_constructor}
   /// Creates a instance of [CountryMco] (Monaco country).
   ///
@@ -49,7 +49,7 @@ class CountryMco extends WorldCountry {
         ),
         population: 38423,
         car: const Car(sign: "MC"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(),
       );
   @override

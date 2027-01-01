@@ -11,7 +11,7 @@ extension type const _MdvFactory._(CountryMdv _) implements CountryMdv {
 }
 
 /// A class that represents the Maldives country.
-class CountryMdv extends WorldCountry {
+final class CountryMdv extends WorldCountry {
   /// {@template sealed_world.country_mdv_constructor}
   /// Creates a instance of [CountryMdv] (Maldives country).
   ///
@@ -51,7 +51,7 @@ class CountryMdv extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 31.3),
         fifa: "MDV",
         car: const Car(sign: "MV", isRightSide: false),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
         startOfWeek: Weekday.friday,
         postalCode: const PostalCode(),
       );

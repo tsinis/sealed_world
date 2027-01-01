@@ -11,7 +11,7 @@ extension type const _CckFactory._(CountryCck _) implements CountryCck {
 }
 
 /// A class that represents the Cocos (Keeling) Islands country.
-class CountryCck extends WorldCountry {
+final class CountryCck extends WorldCountry {
   /// {@template sealed_world.country_cck_constructor}
   /// Creates a instance of [CountryCck] (Cocos (Keeling) Islands country).
   ///
@@ -45,7 +45,7 @@ class CountryCck extends WorldCountry {
         ),
         population: 544,
         car: const Car(sign: "AUS", isRightSide: false),
-        timezones: const ["UTC+06:30"],
+        utcOffsets: const [UtcOffset(hours: 6, minutes: 30)],
         hasCoatOfArms: false,
       );
   @override

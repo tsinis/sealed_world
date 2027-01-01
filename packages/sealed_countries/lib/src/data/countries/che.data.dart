@@ -11,7 +11,7 @@ extension type const _CheFactory._(CountryChe _) implements CountryChe {
 }
 
 /// A class that represents the Switzerland country.
-class CountryChe extends WorldCountry {
+final class CountryChe extends WorldCountry {
   /// {@template sealed_world.country_che_constructor}
   /// Creates a instance of [CountryChe] (Switzerland country).
   ///
@@ -55,7 +55,7 @@ class CountryChe extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 33.1),
         fifa: "SUI",
         car: const Car(sign: "CH"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

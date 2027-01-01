@@ -11,7 +11,7 @@ extension type const _SvkFactory._(CountrySvk _) implements CountrySvk {
 }
 
 /// A class that represents the Slovakia country.
-class CountrySvk extends WorldCountry {
+final class CountrySvk extends WorldCountry {
   /// {@template sealed_world.country_svk_constructor}
   /// Creates a instance of [CountrySvk] (Slovakia country).
   ///
@@ -48,7 +48,7 @@ class CountrySvk extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 25),
         fifa: "SVK",
         car: const Car(sign: "SK"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(format: "###  ##"),
       );
   @override

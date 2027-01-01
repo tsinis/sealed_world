@@ -5,6 +5,7 @@ extension type const _ZsyeFactory._(ScriptZsye _) implements ScriptZsye {
 }
 
 /// A class that represents the Symbols (Emoji variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptZsye extends Script {
   /// {@template sealed_world.script_zsye_constructor}
   /// Creates a instance of [ScriptZsye] (Symbols (Emoji variant) script).

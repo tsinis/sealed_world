@@ -11,7 +11,7 @@ extension type const _DmaFactory._(CountryDma _) implements CountryDma {
 }
 
 /// A class that represents the Dominica country.
-class CountryDma extends WorldCountry {
+final class CountryDma extends WorldCountry {
   /// {@template sealed_world.country_dma_constructor}
   /// Creates a instance of [CountryDma] (Dominica country).
   ///
@@ -50,7 +50,7 @@ class CountryDma extends WorldCountry {
         population: 71991,
         fifa: "DMA",
         car: const Car(sign: "WD", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         startOfWeek: Weekday.sunday,
       );
   @override

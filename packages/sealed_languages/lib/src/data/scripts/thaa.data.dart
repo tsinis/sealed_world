@@ -5,6 +5,7 @@ extension type const _ThaaFactory._(ScriptThaa _) implements ScriptThaa {
 }
 
 /// A class that represents the Thaana script.
+@pragma("vm:deeply-immutable")
 final class ScriptThaa extends Script {
   /// {@template sealed_world.script_thaa_constructor}
   /// Creates a instance of [ScriptThaa] (Thaana script).

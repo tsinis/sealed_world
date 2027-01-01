@@ -11,7 +11,7 @@ extension type const _CubFactory._(CountryCub _) implements CountryCub {
 }
 
 /// A class that represents the Cuba country.
-class CountryCub extends WorldCountry {
+final class CountryCub extends WorldCountry {
   /// {@template sealed_world.country_cub_constructor}
   /// Creates a instance of [CountryCub] (Cuba country).
   ///
@@ -45,7 +45,7 @@ class CountryCub extends WorldCountry {
         population: 11089511,
         fifa: "CUB",
         car: const Car(sign: "C"),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
         postalCode: const PostalCode(
           format: "CP #####",
           regExpPattern: r"^(?:CP)*(\d{5})$",

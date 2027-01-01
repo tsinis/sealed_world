@@ -11,7 +11,7 @@ extension type const _HunFactory._(CountryHun _) implements CountryHun {
 }
 
 /// A class that represents the Hungary country.
-class CountryHun extends WorldCountry {
+final class CountryHun extends WorldCountry {
   /// {@template sealed_world.country_hun_constructor}
   /// Creates a instance of [CountryHun] (Hungary country).
   ///
@@ -48,7 +48,7 @@ class CountryHun extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 29.6),
         fifa: "HUN",
         car: const Car(sign: "H"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

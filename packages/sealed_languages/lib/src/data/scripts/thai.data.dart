@@ -5,6 +5,7 @@ extension type const _ThaiFactory._(ScriptThai _) implements ScriptThai {
 }
 
 /// A class that represents the Thai script.
+@pragma("vm:deeply-immutable")
 final class ScriptThai extends Script {
   /// {@template sealed_world.script_thai_constructor}
   /// Creates a instance of [ScriptThai] (Thai script).

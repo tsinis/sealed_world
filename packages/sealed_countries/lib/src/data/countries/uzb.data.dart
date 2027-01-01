@@ -11,7 +11,7 @@ extension type const _UzbFactory._(CountryUzb _) implements CountryUzb {
 }
 
 /// A class that represents the Uzbekistan country.
-class CountryUzb extends WorldCountry {
+final class CountryUzb extends WorldCountry {
   /// {@template sealed_world.country_uzb_constructor}
   /// Creates a instance of [CountryUzb] (Uzbekistan country).
   ///
@@ -53,7 +53,7 @@ class CountryUzb extends WorldCountry {
         gini: const Gini(year: 2003, coefficient: 35.3),
         fifa: "UZB",
         car: const Car(sign: "UZ"),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

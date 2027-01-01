@@ -5,6 +5,7 @@ extension type const _EgydFactory._(ScriptEgyd _) implements ScriptEgyd {
 }
 
 /// A class that represents the Egyptian demotic script.
+@pragma("vm:deeply-immutable")
 final class ScriptEgyd extends Script {
   /// {@template sealed_world.script_egyd_constructor}
   /// Creates a instance of [ScriptEgyd] (Egyptian demotic script).

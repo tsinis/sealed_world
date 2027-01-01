@@ -11,7 +11,7 @@ extension type const _FlkFactory._(CountryFlk _) implements CountryFlk {
 }
 
 /// A class that represents the Falkland Islands country.
-class CountryFlk extends WorldCountry {
+final class CountryFlk extends WorldCountry {
   /// {@template sealed_world.country_flk_constructor}
   /// Creates a instance of [CountryFlk] (Falkland Islands country).
   ///
@@ -49,7 +49,7 @@ class CountryFlk extends WorldCountry {
         ),
         population: 2563,
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatFkp()];

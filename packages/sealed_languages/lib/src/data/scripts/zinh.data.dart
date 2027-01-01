@@ -5,6 +5,7 @@ extension type const _ZinhFactory._(ScriptZinh _) implements ScriptZinh {
 }
 
 /// A class that represents the Code for inherited script script.
+@pragma("vm:deeply-immutable")
 final class ScriptZinh extends Script {
   /// {@template sealed_world.script_zinh_constructor}
   /// Creates a instance of [ScriptZinh] (Code for inherited script script).

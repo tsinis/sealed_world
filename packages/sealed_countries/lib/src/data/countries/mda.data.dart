@@ -11,7 +11,7 @@ extension type const _MdaFactory._(CountryMda _) implements CountryMda {
 }
 
 /// A class that represents the Moldova country.
-class CountryMda extends WorldCountry {
+final class CountryMda extends WorldCountry {
   /// {@template sealed_world.country_mda_constructor}
   /// Creates a instance of [CountryMda] (Moldova country).
   ///
@@ -53,7 +53,7 @@ class CountryMda extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 25.7),
         fifa: "MDA",
         car: const Car(sign: "MD"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "MD-####",
           regExpPattern: r"^(?:MD)*(\d{4})$",

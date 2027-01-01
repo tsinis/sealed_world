@@ -11,7 +11,7 @@ extension type const _PseFactory._(CountryPse _) implements CountryPse {
 }
 
 /// A class that represents the Palestine country.
-class CountryPse extends WorldCountry {
+final class CountryPse extends WorldCountry {
   /// {@template sealed_world.country_pse_constructor}
   /// Creates a instance of [CountryPse] (Palestine country).
   ///
@@ -54,7 +54,7 @@ class CountryPse extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 33.7),
         fifa: "PLE",
         car: const Car(sign: "PS"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         startOfWeek: Weekday.sunday,
       );
   @override

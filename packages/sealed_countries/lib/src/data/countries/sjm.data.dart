@@ -11,7 +11,7 @@ extension type const _SjmFactory._(CountrySjm _) implements CountrySjm {
 }
 
 /// A class that represents the Svalbard and Jan Mayen country.
-class CountrySjm extends WorldCountry {
+final class CountrySjm extends WorldCountry {
   /// {@template sealed_world.country_sjm_constructor}
   /// Creates a instance of [CountrySjm] (Svalbard and Jan Mayen country).
   ///
@@ -45,7 +45,7 @@ class CountrySjm extends WorldCountry {
         ),
         population: 2562,
         car: const Car(sign: "N"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         hasCoatOfArms: false,
       );
   @override

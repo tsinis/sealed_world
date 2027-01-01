@@ -5,6 +5,7 @@ extension type const _PhagFactory._(ScriptPhag _) implements ScriptPhag {
 }
 
 /// A class that represents the Phags-pa script.
+@pragma("vm:deeply-immutable")
 final class ScriptPhag extends Script {
   /// {@template sealed_world.script_phag_constructor}
   /// Creates a instance of [ScriptPhag] (Phags-pa script).

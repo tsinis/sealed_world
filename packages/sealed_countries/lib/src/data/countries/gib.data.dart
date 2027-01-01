@@ -11,7 +11,7 @@ extension type const _GibFactory._(CountryGib _) implements CountryGib {
 }
 
 /// A class that represents the Gibraltar country.
-class CountryGib extends WorldCountry {
+final class CountryGib extends WorldCountry {
   /// {@template sealed_world.country_gib_constructor}
   /// Creates a instance of [CountryGib] (Gibraltar country).
   ///
@@ -47,7 +47,7 @@ class CountryGib extends WorldCountry {
         population: 33691,
         fifa: "GIB",
         car: const Car(sign: "GBZ"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGip()];

@@ -11,7 +11,7 @@ extension type const _FinFactory._(CountryFin _) implements CountryFin {
 }
 
 /// A class that represents the Finland country.
-class CountryFin extends WorldCountry {
+final class CountryFin extends WorldCountry {
   /// {@template sealed_world.country_fin_constructor}
   /// Creates a instance of [CountryFin] (Finland country).
   ///
@@ -53,7 +53,7 @@ class CountryFin extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 27.3),
         fifa: "FIN",
         car: const Car(sign: "FIN"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(regExpPattern: r"^(?:FI)*(\d{5})$"),
       );
   @override

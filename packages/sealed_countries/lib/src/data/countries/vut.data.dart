@@ -11,7 +11,7 @@ extension type const _VutFactory._(CountryVut _) implements CountryVut {
 }
 
 /// A class that represents the Vanuatu country.
-class CountryVut extends WorldCountry {
+final class CountryVut extends WorldCountry {
   /// {@template sealed_world.country_vut_constructor}
   /// Creates a instance of [CountryVut] (Vanuatu country).
   ///
@@ -51,7 +51,7 @@ class CountryVut extends WorldCountry {
         gini: const Gini(year: 2010, coefficient: 37.6),
         fifa: "VAN",
         car: const Car(sign: "VU"),
-        timezones: const ["UTC+11:00"],
+        utcOffsets: const [UtcOffset(hours: 11)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatVuv()];

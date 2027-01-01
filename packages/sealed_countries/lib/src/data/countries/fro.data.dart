@@ -11,7 +11,7 @@ extension type const _FroFactory._(CountryFro _) implements CountryFro {
 }
 
 /// A class that represents the Faroe Islands country.
-class CountryFro extends WorldCountry {
+final class CountryFro extends WorldCountry {
   /// {@template sealed_world.country_fro_constructor}
   /// Creates a instance of [CountryFro] (Faroe Islands country).
   ///
@@ -46,7 +46,7 @@ class CountryFro extends WorldCountry {
         population: 48346,
         fifa: "FRO",
         car: const Car(sign: "FO"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "FO-###",
           regExpPattern: r"^(?:FO)*(\d{3})$",

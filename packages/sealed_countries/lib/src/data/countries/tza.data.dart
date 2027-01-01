@@ -11,7 +11,7 @@ extension type const _TzaFactory._(CountryTza _) implements CountryTza {
 }
 
 /// A class that represents the Tanzania country.
-class CountryTza extends WorldCountry {
+final class CountryTza extends WorldCountry {
   /// {@template sealed_world.country_tza_constructor}
   /// Creates a instance of [CountryTza] (Tanzania country).
   ///
@@ -61,7 +61,7 @@ class CountryTza extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 40.5),
         fifa: "TAN",
         car: const Car(sign: "EAT", isRightSide: false),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatTzs()];

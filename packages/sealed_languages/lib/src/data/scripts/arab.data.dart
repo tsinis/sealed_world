@@ -5,6 +5,7 @@ extension type const _ArabFactory._(ScriptArab _) implements ScriptArab {
 }
 
 /// A class that represents the Arabic script.
+@pragma("vm:deeply-immutable")
 final class ScriptArab extends Script {
   /// {@template sealed_world.script_arab_constructor}
   /// Creates a instance of [ScriptArab] (Arabic script).

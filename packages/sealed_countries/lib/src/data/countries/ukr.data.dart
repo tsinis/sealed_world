@@ -11,7 +11,7 @@ extension type const _UkrFactory._(CountryUkr _) implements CountryUkr {
 }
 
 /// A class that represents the Ukraine country.
-class CountryUkr extends WorldCountry {
+final class CountryUkr extends WorldCountry {
   /// {@template sealed_world.country_ukr_constructor}
   /// Creates a instance of [CountryUkr] (Ukraine country).
   ///
@@ -47,7 +47,7 @@ class CountryUkr extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 26.6),
         fifa: "UKR",
         car: const Car(sign: "UA"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(),
       );
   @override

@@ -5,6 +5,7 @@ extension type const _DogrFactory._(ScriptDogr _) implements ScriptDogr {
 }
 
 /// A class that represents the Dogra script.
+@pragma("vm:deeply-immutable")
 final class ScriptDogr extends Script {
   /// {@template sealed_world.script_dogr_constructor}
   /// Creates a instance of [ScriptDogr] (Dogra script).

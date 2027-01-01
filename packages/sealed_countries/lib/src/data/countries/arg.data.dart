@@ -11,7 +11,7 @@ extension type const _ArgFactory._(CountryArg _) implements CountryArg {
 }
 
 /// A class that represents the Argentina country.
-class CountryArg extends WorldCountry {
+final class CountryArg extends WorldCountry {
   /// {@template sealed_world.country_arg_constructor}
   /// Creates a instance of [CountryArg] (Argentina country).
   ///
@@ -47,7 +47,7 @@ class CountryArg extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 42.9),
         fifa: "ARG",
         car: const Car(sign: "RA"),
-        timezones: const ["UTC-03:00"],
+        utcOffsets: const [UtcOffset(hours: -3)],
         postalCode: const PostalCode(
           format: "@####@@@",
           regExpPattern: r"^([A-Z]\d{4}[A-Z]{3})$",

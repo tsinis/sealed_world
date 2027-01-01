@@ -11,7 +11,7 @@ extension type const _BlrFactory._(CountryBlr _) implements CountryBlr {
 }
 
 /// A class that represents the Belarus country.
-class CountryBlr extends WorldCountry {
+final class CountryBlr extends WorldCountry {
   /// {@template sealed_world.country_blr_constructor}
   /// Creates a instance of [CountryBlr] (Belarus country).
   ///
@@ -54,7 +54,7 @@ class CountryBlr extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 25.3),
         fifa: "BLR",
         car: const Car(sign: "BY"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

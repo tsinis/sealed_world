@@ -6,6 +6,7 @@ extension type const _JpanFactory._(ScriptJpan _) implements ScriptJpan {
 
 /// A class that represents the Japanese (alias for Han + Hiragana + Katakana)
 /// script.
+@pragma("vm:deeply-immutable")
 final class ScriptJpan extends Script {
   /// {@template sealed_world.script_jpan_constructor}
   /// Creates a instance of [ScriptJpan]

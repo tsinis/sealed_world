@@ -5,6 +5,7 @@ extension type const _XsuxFactory._(ScriptXsux _) implements ScriptXsux {
 }
 
 /// A class that represents the Cuneiform, Sumero-Akkadian script.
+@pragma("vm:deeply-immutable")
 final class ScriptXsux extends Script {
   /// {@template sealed_world.script_xsux_constructor}
   /// Creates a instance of [ScriptXsux] (Cuneiform, Sumero-Akkadian script).

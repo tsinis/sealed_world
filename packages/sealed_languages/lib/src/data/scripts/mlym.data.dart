@@ -5,6 +5,7 @@ extension type const _MlymFactory._(ScriptMlym _) implements ScriptMlym {
 }
 
 /// A class that represents the Malayalam script.
+@pragma("vm:deeply-immutable")
 final class ScriptMlym extends Script {
   /// {@template sealed_world.script_mlym_constructor}
   /// Creates a instance of [ScriptMlym] (Malayalam script).

@@ -5,6 +5,7 @@ extension type const _HaniFactory._(ScriptHani _) implements ScriptHani {
 }
 
 /// A class that represents the Han (Hanzi, Kanji, Hanja) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHani extends Script {
   /// {@template sealed_world.script_hani_constructor}
   /// Creates a instance of [ScriptHani] (Han (Hanzi, Kanji, Hanja) script).

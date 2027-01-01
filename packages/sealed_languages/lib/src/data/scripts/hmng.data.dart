@@ -5,6 +5,7 @@ extension type const _HmngFactory._(ScriptHmng _) implements ScriptHmng {
 }
 
 /// A class that represents the Pahawh Hmong script.
+@pragma("vm:deeply-immutable")
 final class ScriptHmng extends Script {
   /// {@template sealed_world.script_hmng_constructor}
   /// Creates a instance of [ScriptHmng] (Pahawh Hmong script).

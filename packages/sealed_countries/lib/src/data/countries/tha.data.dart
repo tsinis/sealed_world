@@ -11,7 +11,7 @@ extension type const _ThaFactory._(CountryTha _) implements CountryTha {
 }
 
 /// A class that represents the Thailand country.
-class CountryTha extends WorldCountry {
+final class CountryTha extends WorldCountry {
   /// {@template sealed_world.country_tha_constructor}
   /// Creates a instance of [CountryTha] (Thailand country).
   ///
@@ -54,7 +54,8 @@ class CountryTha extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 34.9),
         fifa: "THA",
         car: const Car(sign: "T", isRightSide: false),
-        timezones: const ["UTC+07:00"],
+        utcOffsets: const [UtcOffset(hours: 7)],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );
   @override

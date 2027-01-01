@@ -11,7 +11,7 @@ extension type const _KhmFactory._(CountryKhm _) implements CountryKhm {
 }
 
 /// A class that represents the Cambodia country.
-class CountryKhm extends WorldCountry {
+final class CountryKhm extends WorldCountry {
   /// {@template sealed_world.country_khm_constructor}
   /// Creates a instance of [CountryKhm] (Cambodia country).
   ///
@@ -46,7 +46,7 @@ class CountryKhm extends WorldCountry {
         population: 17638801,
         fifa: "CAM",
         car: const Car(sign: "K"),
-        timezones: const ["UTC+07:00"],
+        utcOffsets: const [UtcOffset(hours: 7)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

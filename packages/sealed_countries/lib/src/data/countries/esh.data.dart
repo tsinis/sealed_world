@@ -11,7 +11,7 @@ extension type const _EshFactory._(CountryEsh _) implements CountryEsh {
 }
 
 /// A class that represents the Western Sahara country.
-class CountryEsh extends WorldCountry {
+final class CountryEsh extends WorldCountry {
   /// {@template sealed_world.country_esh_constructor}
   /// Creates a instance of [CountryEsh] (Western Sahara country).
   ///
@@ -46,7 +46,7 @@ class CountryEsh extends WorldCountry {
         ),
         population: 565581,
         car: const Car(),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         hasCoatOfArms: false,
       );
   @override

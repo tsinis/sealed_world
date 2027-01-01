@@ -11,7 +11,7 @@ extension type const _DjiFactory._(CountryDji _) implements CountryDji {
 }
 
 /// A class that represents the Djibouti country.
-class CountryDji extends WorldCountry {
+final class CountryDji extends WorldCountry {
   /// {@template sealed_world.country_dji_constructor}
   /// Creates a instance of [CountryDji] (Djibouti country).
   ///
@@ -55,7 +55,7 @@ class CountryDji extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 41.6),
         fifa: "DJI",
         car: const Car(sign: "DJI"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.saturday,
       );
   @override

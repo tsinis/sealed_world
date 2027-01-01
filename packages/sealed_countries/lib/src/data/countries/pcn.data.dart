@@ -11,7 +11,7 @@ extension type const _PcnFactory._(CountryPcn _) implements CountryPcn {
 }
 
 /// A class that represents the Pitcairn Islands country.
-class CountryPcn extends WorldCountry {
+final class CountryPcn extends WorldCountry {
   /// {@template sealed_world.country_pcn_constructor}
   /// Creates a instance of [CountryPcn] (Pitcairn Islands country).
   ///
@@ -49,7 +49,7 @@ class CountryPcn extends WorldCountry {
         ),
         population: 56,
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-08:00"],
+        utcOffsets: const [UtcOffset(hours: -8)],
         hasCoatOfArms: false,
       );
   @override

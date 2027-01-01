@@ -11,7 +11,7 @@ extension type const _GrdFactory._(CountryGrd _) implements CountryGrd {
 }
 
 /// A class that represents the Grenada country.
-class CountryGrd extends WorldCountry {
+final class CountryGrd extends WorldCountry {
   /// {@template sealed_world.country_grd_constructor}
   /// Creates a instance of [CountryGrd] (Grenada country).
   ///
@@ -45,7 +45,7 @@ class CountryGrd extends WorldCountry {
         population: 114621,
         fifa: "GRN",
         car: const Car(sign: "WG", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

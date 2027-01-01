@@ -5,6 +5,7 @@ extension type const _LimbFactory._(ScriptLimb _) implements ScriptLimb {
 }
 
 /// A class that represents the Limbu script.
+@pragma("vm:deeply-immutable")
 final class ScriptLimb extends Script {
   /// {@template sealed_world.script_limb_constructor}
   /// Creates a instance of [ScriptLimb] (Limbu script).

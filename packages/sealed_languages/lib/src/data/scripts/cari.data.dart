@@ -5,6 +5,7 @@ extension type const _CariFactory._(ScriptCari _) implements ScriptCari {
 }
 
 /// A class that represents the Carian script.
+@pragma("vm:deeply-immutable")
 final class ScriptCari extends Script {
   /// {@template sealed_world.script_cari_constructor}
   /// Creates a instance of [ScriptCari] (Carian script).

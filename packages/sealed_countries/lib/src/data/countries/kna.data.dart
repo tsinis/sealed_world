@@ -11,7 +11,7 @@ extension type const _KnaFactory._(CountryKna _) implements CountryKna {
 }
 
 /// A class that represents the Saint Kitts and Nevis country.
-class CountryKna extends WorldCountry {
+final class CountryKna extends WorldCountry {
   /// {@template sealed_world.country_kna_constructor}
   /// Creates a instance of [CountryKna] (Saint Kitts and Nevis country).
   ///
@@ -45,7 +45,7 @@ class CountryKna extends WorldCountry {
         population: 47606,
         fifa: "SKN",
         car: const Car(sign: "KN", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

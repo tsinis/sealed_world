@@ -5,6 +5,7 @@ extension type const _ZzzzFactory._(ScriptZzzz _) implements ScriptZzzz {
 }
 
 /// A class that represents the Code for uncoded script script.
+@pragma("vm:deeply-immutable")
 final class ScriptZzzz extends Script {
   /// {@template sealed_world.script_zzzz_constructor}
   /// Creates a instance of [ScriptZzzz] (Code for uncoded script script).

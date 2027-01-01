@@ -11,7 +11,7 @@ extension type const _BesFactory._(CountryBes _) implements CountryBes {
 }
 
 /// A class that represents the Caribbean Netherlands country.
-class CountryBes extends WorldCountry {
+final class CountryBes extends WorldCountry {
   /// {@template sealed_world.country_bes_constructor}
   /// Creates a instance of [CountryBes] (Caribbean Netherlands country).
   ///
@@ -45,7 +45,7 @@ class CountryBes extends WorldCountry {
         ),
         population: 30397,
         car: const Car(),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatUsd()];

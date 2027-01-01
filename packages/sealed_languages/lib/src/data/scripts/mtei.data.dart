@@ -5,6 +5,7 @@ extension type const _MteiFactory._(ScriptMtei _) implements ScriptMtei {
 }
 
 /// A class that represents the Meitei Mayek (Meithei, Meetei) script.
+@pragma("vm:deeply-immutable")
 final class ScriptMtei extends Script {
   /// {@template sealed_world.script_mtei_constructor}
   /// Creates a instance of [ScriptMtei] (Meitei Mayek (Meithei, Meetei)

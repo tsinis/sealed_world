@@ -11,7 +11,7 @@ extension type const _GrcFactory._(CountryGrc _) implements CountryGrc {
 }
 
 /// A class that represents the Greece country.
-class CountryGrc extends WorldCountry {
+final class CountryGrc extends WorldCountry {
   /// {@template sealed_world.country_grc_constructor}
   /// Creates a instance of [CountryGrc] (Greece country).
   ///
@@ -52,7 +52,7 @@ class CountryGrc extends WorldCountry {
         gini: const Gini(year: 2024, coefficient: 31.8),
         fifa: "GRE",
         car: const Car(sign: "GR"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(format: "### ##"),
       );
   @override

@@ -11,7 +11,7 @@ extension type const _VctFactory._(CountryVct _) implements CountryVct {
 }
 
 /// A class that represents the Saint Vincent and the Grenadines country.
-class CountryVct extends WorldCountry {
+final class CountryVct extends WorldCountry {
   /// {@template sealed_world.country_vct_constructor}
   /// Creates a instance of [CountryVct] (Saint Vincent and the Grenadines
   /// country).
@@ -46,7 +46,7 @@ class CountryVct extends WorldCountry {
         population: 110947,
         fifa: "VIN",
         car: const Car(sign: "WV", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

@@ -11,7 +11,7 @@ extension type const _AlaFactory._(CountryAla _) implements CountryAla {
 }
 
 /// A class that represents the Åland Islands country.
-class CountryAla extends WorldCountry {
+final class CountryAla extends WorldCountry {
   /// {@template sealed_world.country_ala_constructor}
   /// Creates a instance of [CountryAla] (Åland Islands country).
   ///
@@ -45,7 +45,7 @@ class CountryAla extends WorldCountry {
         ),
         population: 30541,
         car: const Car(sign: "FIN"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatEur()];

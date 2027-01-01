@@ -5,6 +5,7 @@ extension type const _GujrFactory._(ScriptGujr _) implements ScriptGujr {
 }
 
 /// A class that represents the Gujarati script.
+@pragma("vm:deeply-immutable")
 final class ScriptGujr extends Script {
   /// {@template sealed_world.script_gujr_constructor}
   /// Creates a instance of [ScriptGujr] (Gujarati script).

@@ -11,7 +11,7 @@ extension type const _AzeFactory._(CountryAze _) implements CountryAze {
 }
 
 /// A class that represents the Azerbaijan country.
-class CountryAze extends WorldCountry {
+final class CountryAze extends WorldCountry {
   /// {@template sealed_world.country_aze_constructor}
   /// Creates a instance of [CountryAze] (Azerbaijan country).
   ///
@@ -52,7 +52,7 @@ class CountryAze extends WorldCountry {
         gini: const Gini(year: 2008, coefficient: 33.7),
         fifa: "AZE",
         car: const Car(sign: "AZ"),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
         postalCode: const PostalCode(
           format: "AZ ####",
           regExpPattern: r"^(?:AZ)*(\d{4})$",

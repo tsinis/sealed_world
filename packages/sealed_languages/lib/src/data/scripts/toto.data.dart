@@ -5,6 +5,7 @@ extension type const _TotoFactory._(ScriptToto _) implements ScriptToto {
 }
 
 /// A class that represents the Toto script.
+@pragma("vm:deeply-immutable")
 final class ScriptToto extends Script {
   /// {@template sealed_world.script_toto_constructor}
   /// Creates a instance of [ScriptToto] (Toto script).

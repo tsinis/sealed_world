@@ -11,7 +11,7 @@ extension type const _YemFactory._(CountryYem _) implements CountryYem {
 }
 
 /// A class that represents the Yemen country.
-class CountryYem extends WorldCountry {
+final class CountryYem extends WorldCountry {
   /// {@template sealed_world.country_yem_constructor}
   /// Creates a instance of [CountryYem] (Yemen country).
   ///
@@ -51,7 +51,7 @@ class CountryYem extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 36.7),
         fifa: "YEM",
         car: const Car(sign: "YAR"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.sunday,
       );
   @override

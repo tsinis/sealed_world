@@ -11,7 +11,7 @@ extension type const _GbrFactory._(CountryGbr _) implements CountryGbr {
 }
 
 /// A class that represents the United Kingdom country.
-class CountryGbr extends WorldCountry {
+final class CountryGbr extends WorldCountry {
   /// {@template sealed_world.country_gbr_constructor}
   /// Creates a instance of [CountryGbr] (United Kingdom country).
   ///
@@ -46,16 +46,16 @@ class CountryGbr extends WorldCountry {
         population: 67215293,
         gini: const Gini(year: 2017, coefficient: 35.1),
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const [
-          "UTC-08:00",
-          "UTC-05:00",
-          "UTC-04:00",
-          "UTC-03:00",
-          "UTC-02:00",
-          "UTC+00:00",
-          "UTC+01:00",
-          "UTC+02:00",
-          "UTC+06:00",
+        utcOffsets: const [
+          UtcOffset(hours: -8),
+          UtcOffset(hours: -5),
+          UtcOffset(hours: -4),
+          UtcOffset(hours: -3),
+          UtcOffset(hours: -2),
+          UtcOffset(),
+          UtcOffset(hours: 1),
+          UtcOffset(hours: 2),
+          UtcOffset(hours: 6),
         ],
         postalCode: const PostalCode(
           format: "@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA",

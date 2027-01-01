@@ -11,7 +11,7 @@ extension type const _DzaFactory._(CountryDza _) implements CountryDza {
 }
 
 /// A class that represents the Algeria country.
-class CountryDza extends WorldCountry {
+final class CountryDza extends WorldCountry {
   /// {@template sealed_world.country_dza_constructor}
   /// Creates a instance of [CountryDza] (Algeria country).
   ///
@@ -47,7 +47,7 @@ class CountryDza extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 27.6),
         fifa: "ALG",
         car: const Car(sign: "DZ"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );

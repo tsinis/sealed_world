@@ -11,7 +11,7 @@ extension type const _ReuFactory._(CountryReu _) implements CountryReu {
 }
 
 /// A class that represents the Réunion country.
-class CountryReu extends WorldCountry {
+final class CountryReu extends WorldCountry {
   /// {@template sealed_world.country_reu_constructor}
   /// Creates a instance of [CountryReu] (Réunion country).
   ///
@@ -45,7 +45,7 @@ class CountryReu extends WorldCountry {
         ),
         population: 840974,
         car: const Car(sign: "F"),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(regExpPattern: r"^((97|98)(4|7|8)\d{2})$"),
       );

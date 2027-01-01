@@ -5,6 +5,7 @@ extension type const _PelmFactory._(ScriptPelm _) implements ScriptPelm {
 }
 
 /// A class that represents the Proto-Elamite script.
+@pragma("vm:deeply-immutable")
 final class ScriptPelm extends Script {
   /// {@template sealed_world.script_pelm_constructor}
   /// Creates a instance of [ScriptPelm] (Proto-Elamite script).

@@ -6,6 +6,7 @@ extension type const _HanbFactory._(ScriptHanb _) implements ScriptHanb {
 
 /// A class that represents the Han with Bopomofo (alias for Han + Bopomofo)
 /// script.
+@pragma("vm:deeply-immutable")
 final class ScriptHanb extends Script {
   /// {@template sealed_world.script_hanb_constructor}
   /// Creates a instance of [ScriptHanb] (Han with Bopomofo

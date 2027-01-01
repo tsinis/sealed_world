@@ -11,7 +11,7 @@ extension type const _GtmFactory._(CountryGtm _) implements CountryGtm {
 }
 
 /// A class that represents the Guatemala country.
-class CountryGtm extends WorldCountry {
+final class CountryGtm extends WorldCountry {
   /// {@template sealed_world.country_gtm_constructor}
   /// Creates a instance of [CountryGtm] (Guatemala country).
   ///
@@ -47,7 +47,7 @@ class CountryGtm extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 48.3),
         fifa: "GUA",
         car: const Car(sign: "GCA"),
-        timezones: const ["UTC-06:00"],
+        utcOffsets: const [UtcOffset(hours: -6)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

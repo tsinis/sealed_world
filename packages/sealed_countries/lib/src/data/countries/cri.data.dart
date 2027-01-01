@@ -11,7 +11,7 @@ extension type const _CriFactory._(CountryCri _) implements CountryCri {
 }
 
 /// A class that represents the Costa Rica country.
-class CountryCri extends WorldCountry {
+final class CountryCri extends WorldCountry {
   /// {@template sealed_world.country_cri_constructor}
   /// Creates a instance of [CountryCri] (Costa Rica country).
   ///
@@ -51,7 +51,7 @@ class CountryCri extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 48.2),
         fifa: "CRC",
         car: const Car(sign: "CR"),
-        timezones: const ["UTC-06:00"],
+        utcOffsets: const [UtcOffset(hours: -6)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

@@ -5,6 +5,7 @@ extension type const _KitsFactory._(ScriptKits _) implements ScriptKits {
 }
 
 /// A class that represents the Khitan small script script.
+@pragma("vm:deeply-immutable")
 final class ScriptKits extends Script {
   /// {@template sealed_world.script_kits_constructor}
   /// Creates a instance of [ScriptKits] (Khitan small script script).

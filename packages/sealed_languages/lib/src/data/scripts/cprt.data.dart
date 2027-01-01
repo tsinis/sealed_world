@@ -5,6 +5,7 @@ extension type const _CprtFactory._(ScriptCprt _) implements ScriptCprt {
 }
 
 /// A class that represents the Cypriot syllabary script.
+@pragma("vm:deeply-immutable")
 final class ScriptCprt extends Script {
   /// {@template sealed_world.script_cprt_constructor}
   /// Creates a instance of [ScriptCprt] (Cypriot syllabary script).

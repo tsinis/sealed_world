@@ -11,7 +11,7 @@ extension type const _ChlFactory._(CountryChl _) implements CountryChl {
 }
 
 /// A class that represents the Chile country.
-class CountryChl extends WorldCountry {
+final class CountryChl extends WorldCountry {
   /// {@template sealed_world.country_chl_constructor}
   /// Creates a instance of [CountryChl] (Chile country).
   ///
@@ -47,7 +47,7 @@ class CountryChl extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 44.4),
         fifa: "CHI",
         car: const Car(sign: "RCH"),
-        timezones: const ["UTC-06:00", "UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -6), UtcOffset(hours: -4)],
         postalCode: const PostalCode(
           format: "#######",
           regExpPattern: r"^(\d{7})$",

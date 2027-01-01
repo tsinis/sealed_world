@@ -11,7 +11,7 @@ extension type const _EgyFactory._(CountryEgy _) implements CountryEgy {
 }
 
 /// A class that represents the Egypt country.
-class CountryEgy extends WorldCountry {
+final class CountryEgy extends WorldCountry {
   /// {@template sealed_world.country_egy_constructor}
   /// Creates a instance of [CountryEgy] (Egypt country).
   ///
@@ -47,7 +47,7 @@ class CountryEgy extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 31.5),
         fifa: "EGY",
         car: const Car(sign: "ET"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );

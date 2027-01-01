@@ -11,7 +11,7 @@ extension type const _GinFactory._(CountryGin _) implements CountryGin {
 }
 
 /// A class that represents the Guinea country.
-class CountryGin extends WorldCountry {
+final class CountryGin extends WorldCountry {
   /// {@template sealed_world.country_gin_constructor}
   /// Creates a instance of [CountryGin] (Guinea country).
   ///
@@ -51,7 +51,7 @@ class CountryGin extends WorldCountry {
         gini: const Gini(year: 2012, coefficient: 33.7),
         fifa: "GUI",
         car: const Car(sign: "RG"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGnf()];

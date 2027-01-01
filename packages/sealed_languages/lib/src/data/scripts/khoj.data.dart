@@ -5,6 +5,7 @@ extension type const _KhojFactory._(ScriptKhoj _) implements ScriptKhoj {
 }
 
 /// A class that represents the Khojki script.
+@pragma("vm:deeply-immutable")
 final class ScriptKhoj extends Script {
   /// {@template sealed_world.script_khoj_constructor}
   /// Creates a instance of [ScriptKhoj] (Khojki script).

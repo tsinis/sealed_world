@@ -5,6 +5,7 @@ extension type const _OsgeFactory._(ScriptOsge _) implements ScriptOsge {
 }
 
 /// A class that represents the Osage script.
+@pragma("vm:deeply-immutable")
 final class ScriptOsge extends Script {
   /// {@template sealed_world.script_osge_constructor}
   /// Creates a instance of [ScriptOsge] (Osage script).

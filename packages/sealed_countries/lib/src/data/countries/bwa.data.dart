@@ -11,7 +11,7 @@ extension type const _BwaFactory._(CountryBwa _) implements CountryBwa {
 }
 
 /// A class that represents the Botswana country.
-class CountryBwa extends WorldCountry {
+final class CountryBwa extends WorldCountry {
   /// {@template sealed_world.country_bwa_constructor}
   /// Creates a instance of [CountryBwa] (Botswana country).
   ///
@@ -52,7 +52,7 @@ class CountryBwa extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 53.3),
         fifa: "BOT",
         car: const Car(sign: "BW", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         startOfWeek: Weekday.sunday,
       );
   @override

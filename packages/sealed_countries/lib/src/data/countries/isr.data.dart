@@ -11,7 +11,7 @@ extension type const _IsrFactory._(CountryIsr _) implements CountryIsr {
 }
 
 /// A class that represents the Israel country.
-class CountryIsr extends WorldCountry {
+final class CountryIsr extends WorldCountry {
   /// {@template sealed_world.country_isr_constructor}
   /// Creates a instance of [CountryIsr] (Israel country).
   ///
@@ -47,7 +47,7 @@ class CountryIsr extends WorldCountry {
         gini: const Gini(year: 2021, coefficient: 37.9),
         fifa: "ISR",
         car: const Car(sign: "IL"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

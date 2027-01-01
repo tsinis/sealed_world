@@ -32,15 +32,14 @@ part "submodels/subregion.dart";
 /// ```
 /// {@endtemplate}
 @pragma("vm:deeply-immutable")
-final class Region implements Named<String> {
+final class const Region({
+  /// The name of the region.
+  @override required final String name,
+}) implements Named<String> {
   /// Creates a new Region object with the given name.
   ///
   /// The [name] parameter is required and must not be empty.
-  const new({required this.name});
-
-  /// The name of the region.
-  @override
-  final String name;
+  this;
 
   @override
   String toString({bool short = true}) => 'Region(name: "$name")';

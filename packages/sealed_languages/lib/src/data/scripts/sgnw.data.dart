@@ -5,6 +5,7 @@ extension type const _SgnwFactory._(ScriptSgnw _) implements ScriptSgnw {
 }
 
 /// A class that represents the SignWriting script.
+@pragma("vm:deeply-immutable")
 final class ScriptSgnw extends Script {
   /// {@template sealed_world.script_sgnw_constructor}
   /// Creates a instance of [ScriptSgnw] (SignWriting script).

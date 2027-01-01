@@ -11,7 +11,7 @@ extension type const _TonFactory._(CountryTon _) implements CountryTon {
 }
 
 /// A class that represents the Tonga country.
-class CountryTon extends WorldCountry {
+final class CountryTon extends WorldCountry {
   /// {@template sealed_world.country_ton_constructor}
   /// Creates a instance of [CountryTon] (Tonga country).
   ///
@@ -46,7 +46,7 @@ class CountryTon extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 37.6),
         fifa: "TGA",
         car: const Car(sign: "TO", isRightSide: false),
-        timezones: const ["UTC+13:00"],
+        utcOffsets: const [UtcOffset(hours: 13)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatTop()];

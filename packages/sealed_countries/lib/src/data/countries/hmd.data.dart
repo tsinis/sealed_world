@@ -11,7 +11,7 @@ extension type const _HmdFactory._(CountryHmd _) implements CountryHmd {
 }
 
 /// A class that represents the Heard Island and McDonald Islands country.
-class CountryHmd extends WorldCountry {
+final class CountryHmd extends WorldCountry {
   /// {@template sealed_world.country_hmd_constructor}
   /// Creates a instance of [CountryHmd] (Heard Island and McDonald Islands
   /// country).
@@ -45,7 +45,7 @@ class CountryHmd extends WorldCountry {
         ),
         population: 0,
         car: const Car(),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
         hasCoatOfArms: false,
       );
   @override

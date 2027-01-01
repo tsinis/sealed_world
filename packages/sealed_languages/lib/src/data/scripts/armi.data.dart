@@ -5,6 +5,7 @@ extension type const _ArmiFactory._(ScriptArmi _) implements ScriptArmi {
 }
 
 /// A class that represents the Imperial Aramaic script.
+@pragma("vm:deeply-immutable")
 final class ScriptArmi extends Script {
   /// {@template sealed_world.script_armi_constructor}
   /// Creates a instance of [ScriptArmi] (Imperial Aramaic script).

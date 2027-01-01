@@ -11,7 +11,7 @@ extension type const _PngFactory._(CountryPng _) implements CountryPng {
 }
 
 /// A class that represents the Papua New Guinea country.
-class CountryPng extends WorldCountry {
+final class CountryPng extends WorldCountry {
   /// {@template sealed_world.country_png_constructor}
   /// Creates a instance of [CountryPng] (Papua New Guinea country).
   ///
@@ -51,7 +51,7 @@ class CountryPng extends WorldCountry {
         gini: const Gini(year: 2009, coefficient: 41.9),
         fifa: "PNG",
         car: const Car(sign: "PNG", isRightSide: false),
-        timezones: const ["UTC+10:00"],
+        utcOffsets: const [UtcOffset(hours: 10)],
         postalCode: const PostalCode(
           format: "###",
           regExpPattern: r"^(\d{3})$",

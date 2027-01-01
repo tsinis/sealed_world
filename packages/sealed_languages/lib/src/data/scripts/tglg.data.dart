@@ -5,6 +5,7 @@ extension type const _TglgFactory._(ScriptTglg _) implements ScriptTglg {
 }
 
 /// A class that represents the Tagalog (Baybayin, Alibata) script.
+@pragma("vm:deeply-immutable")
 final class ScriptTglg extends Script {
   /// {@template sealed_world.script_tglg_constructor}
   /// Creates a instance of [ScriptTglg] (Tagalog (Baybayin, Alibata) script).

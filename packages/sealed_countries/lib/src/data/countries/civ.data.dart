@@ -11,7 +11,7 @@ extension type const _CivFactory._(CountryCiv _) implements CountryCiv {
 }
 
 /// A class that represents the Ivory Coast country.
-class CountryCiv extends WorldCountry {
+final class CountryCiv extends WorldCountry {
   /// {@template sealed_world.country_civ_constructor}
   /// Creates a instance of [CountryCiv] (Ivory Coast country).
   ///
@@ -53,7 +53,7 @@ class CountryCiv extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 41.5),
         fifa: "CIV",
         car: const Car(sign: "CI"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXof()];

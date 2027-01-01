@@ -5,6 +5,7 @@ extension type const _GothFactory._(ScriptGoth _) implements ScriptGoth {
 }
 
 /// A class that represents the Gothic script.
+@pragma("vm:deeply-immutable")
 final class ScriptGoth extends Script {
   /// {@template sealed_world.script_goth_constructor}
   /// Creates a instance of [ScriptGoth] (Gothic script).

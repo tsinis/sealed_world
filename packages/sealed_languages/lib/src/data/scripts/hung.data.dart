@@ -5,6 +5,7 @@ extension type const _HungFactory._(ScriptHung _) implements ScriptHung {
 }
 
 /// A class that represents the Old Hungarian (Hungarian Runic) script.
+@pragma("vm:deeply-immutable")
 final class ScriptHung extends Script {
   /// {@template sealed_world.script_hung_constructor}
   /// Creates a instance of [ScriptHung] (Old Hungarian (Hungarian Runic)

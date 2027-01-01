@@ -11,7 +11,7 @@ extension type const _GgyFactory._(CountryGgy _) implements CountryGgy {
 }
 
 /// A class that represents the Guernsey country.
-class CountryGgy extends WorldCountry {
+final class CountryGgy extends WorldCountry {
   /// {@template sealed_world.country_ggy_constructor}
   /// Creates a instance of [CountryGgy] (Guernsey country).
   ///
@@ -49,7 +49,7 @@ class CountryGgy extends WorldCountry {
         ),
         population: 63950,
         car: const Car(sign: "GBG", isRightSide: false),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         postalCode: const PostalCode(
           format: "@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA",
           regExpPattern: r"^(([A-Z]\d{2}[A-Z]{2})|([A-Z]\d{3}[A-Z]{2})|([A-Z]{2}\d{2}[A-Z]{2})|([A-Z]{2}\d{3}[A-Z]{2})|([A-Z]\d[A-Z]\d[A-Z]{2})|([A-Z]{2}\d[A-Z]\d[A-Z]{2})|(GIR0AA))$",

@@ -11,7 +11,7 @@ extension type const _CmrFactory._(CountryCmr _) implements CountryCmr {
 }
 
 /// A class that represents the Cameroon country.
-class CountryCmr extends WorldCountry {
+final class CountryCmr extends WorldCountry {
   /// {@template sealed_world.country_cmr_constructor}
   /// Creates a instance of [CountryCmr] (Cameroon country).
   ///
@@ -51,7 +51,7 @@ class CountryCmr extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 46.6),
         fifa: "CMR",
         car: const Car(sign: "CAM"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXaf()];

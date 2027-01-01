@@ -5,6 +5,7 @@ extension type const _BuhdFactory._(ScriptBuhd _) implements ScriptBuhd {
 }
 
 /// A class that represents the Buhid script.
+@pragma("vm:deeply-immutable")
 final class ScriptBuhd extends Script {
   /// {@template sealed_world.script_buhd_constructor}
   /// Creates a instance of [ScriptBuhd] (Buhid script).

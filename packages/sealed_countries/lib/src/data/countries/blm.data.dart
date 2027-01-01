@@ -11,7 +11,7 @@ extension type const _BlmFactory._(CountryBlm _) implements CountryBlm {
 }
 
 /// A class that represents the Saint Barthélemy country.
-class CountryBlm extends WorldCountry {
+final class CountryBlm extends WorldCountry {
   /// {@template sealed_world.country_blm_constructor}
   /// Creates a instance of [CountryBlm] (Saint Barthélemy country).
   ///
@@ -50,7 +50,7 @@ class CountryBlm extends WorldCountry {
         ),
         population: 9961,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(),
       );

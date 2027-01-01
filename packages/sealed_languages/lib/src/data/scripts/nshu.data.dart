@@ -5,6 +5,7 @@ extension type const _NshuFactory._(ScriptNshu _) implements ScriptNshu {
 }
 
 /// A class that represents the Nüshu script.
+@pragma("vm:deeply-immutable")
 final class ScriptNshu extends Script {
   /// {@template sealed_world.script_nshu_constructor}
   /// Creates a instance of [ScriptNshu] (Nüshu script).

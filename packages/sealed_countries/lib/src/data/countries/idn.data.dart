@@ -11,7 +11,7 @@ extension type const _IdnFactory._(CountryIdn _) implements CountryIdn {
 }
 
 /// A class that represents the Indonesia country.
-class CountryIdn extends WorldCountry {
+final class CountryIdn extends WorldCountry {
   /// {@template sealed_world.country_idn_constructor}
   /// Creates a instance of [CountryIdn] (Indonesia country).
   ///
@@ -51,7 +51,11 @@ class CountryIdn extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 38.2),
         fifa: "IDN",
         car: const Car(sign: "RI", isRightSide: false),
-        timezones: const ["UTC+07:00", "UTC+08:00", "UTC+09:00"],
+        utcOffsets: const [
+          UtcOffset(hours: 7),
+          UtcOffset(hours: 8),
+          UtcOffset(hours: 9),
+        ],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(),
       );

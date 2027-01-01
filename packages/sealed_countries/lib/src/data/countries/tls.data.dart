@@ -11,7 +11,7 @@ extension type const _TlsFactory._(CountryTls _) implements CountryTls {
 }
 
 /// A class that represents the Timor-Leste country.
-class CountryTls extends WorldCountry {
+final class CountryTls extends WorldCountry {
   /// {@template sealed_world.country_tls_constructor}
   /// Creates a instance of [CountryTls] (Timor-Leste country).
   ///
@@ -55,7 +55,7 @@ class CountryTls extends WorldCountry {
         gini: const Gini(year: 2014, coefficient: 28.7),
         fifa: "TLS",
         car: const Car(sign: "TL", isRightSide: false),
-        timezones: const ["UTC+09:00"],
+        utcOffsets: const [UtcOffset(hours: 9)],
         hasCoatOfArms: false,
       );
   @override

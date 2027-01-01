@@ -5,6 +5,7 @@ extension type const _ArmnFactory._(ScriptArmn _) implements ScriptArmn {
 }
 
 /// A class that represents the Armenian script.
+@pragma("vm:deeply-immutable")
 final class ScriptArmn extends Script {
   /// {@template sealed_world.script_armn_constructor}
   /// Creates a instance of [ScriptArmn] (Armenian script).

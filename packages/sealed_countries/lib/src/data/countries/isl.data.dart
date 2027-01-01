@@ -11,7 +11,7 @@ extension type const _IslFactory._(CountryIsl _) implements CountryIsl {
 }
 
 /// A class that represents the Iceland country.
-class CountryIsl extends WorldCountry {
+final class CountryIsl extends WorldCountry {
   /// {@template sealed_world.country_isl_constructor}
   /// Creates a instance of [CountryIsl] (Iceland country).
   ///
@@ -51,7 +51,7 @@ class CountryIsl extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 26.1),
         fifa: "ISL",
         car: const Car(sign: "IS"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "###",

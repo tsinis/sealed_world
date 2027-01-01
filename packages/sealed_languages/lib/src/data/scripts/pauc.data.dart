@@ -5,6 +5,7 @@ extension type const _PaucFactory._(ScriptPauc _) implements ScriptPauc {
 }
 
 /// A class that represents the Pau Cin Hau script.
+@pragma("vm:deeply-immutable")
 final class ScriptPauc extends Script {
   /// {@template sealed_world.script_pauc_constructor}
   /// Creates a instance of [ScriptPauc] (Pau Cin Hau script).

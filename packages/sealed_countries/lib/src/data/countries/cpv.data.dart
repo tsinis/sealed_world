@@ -11,7 +11,7 @@ extension type const _CpvFactory._(CountryCpv _) implements CountryCpv {
 }
 
 /// A class that represents the Cape Verde country.
-class CountryCpv extends WorldCountry {
+final class CountryCpv extends WorldCountry {
   /// {@template sealed_world.country_cpv_constructor}
   /// Creates a instance of [CountryCpv] (Cape Verde country).
   ///
@@ -50,7 +50,7 @@ class CountryCpv extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 42.4),
         fifa: "CPV",
         car: const Car(sign: "CV"),
-        timezones: const ["UTC-01:00"],
+        utcOffsets: const [UtcOffset(hours: -1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

@@ -11,7 +11,7 @@ extension type const _RouFactory._(CountryRou _) implements CountryRou {
 }
 
 /// A class that represents the Romania country.
-class CountryRou extends WorldCountry {
+final class CountryRou extends WorldCountry {
   /// {@template sealed_world.country_rou_constructor}
   /// Creates a instance of [CountryRou] (Romania country).
   ///
@@ -47,7 +47,7 @@ class CountryRou extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 35.8),
         fifa: "ROU",
         car: const Car(sign: "RO"),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

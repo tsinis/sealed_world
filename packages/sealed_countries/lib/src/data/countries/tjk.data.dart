@@ -11,7 +11,7 @@ extension type const _TjkFactory._(CountryTjk _) implements CountryTjk {
 }
 
 /// A class that represents the Tajikistan country.
-class CountryTjk extends WorldCountry {
+final class CountryTjk extends WorldCountry {
   /// {@template sealed_world.country_tjk_constructor}
   /// Creates a instance of [CountryTjk] (Tajikistan country).
   ///
@@ -54,7 +54,7 @@ class CountryTjk extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 34),
         fifa: "TJK",
         car: const Car(sign: "TJ"),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

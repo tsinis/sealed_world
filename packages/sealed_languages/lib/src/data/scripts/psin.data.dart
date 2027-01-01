@@ -5,6 +5,7 @@ extension type const _PsinFactory._(ScriptPsin _) implements ScriptPsin {
 }
 
 /// A class that represents the Proto-Sinaitic script.
+@pragma("vm:deeply-immutable")
 final class ScriptPsin extends Script {
   /// {@template sealed_world.script_psin_constructor}
   /// Creates a instance of [ScriptPsin] (Proto-Sinaitic script).

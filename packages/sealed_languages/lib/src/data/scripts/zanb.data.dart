@@ -6,6 +6,7 @@ extension type const _ZanbFactory._(ScriptZanb _) implements ScriptZanb {
 
 /// A class that represents the Zanabazar Square (Zanabazarin Dörböljin Useg,
 /// Xewtee Dörböljin Bicig, Horizontal Square Script) script.
+@pragma("vm:deeply-immutable")
 final class ScriptZanb extends Script {
   /// {@template sealed_world.script_zanb_constructor}
   /// Creates a instance of [ScriptZanb] (Zanabazar Square (Zanabazarin

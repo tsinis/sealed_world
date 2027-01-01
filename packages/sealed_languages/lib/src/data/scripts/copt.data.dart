@@ -5,6 +5,7 @@ extension type const _CoptFactory._(ScriptCopt _) implements ScriptCopt {
 }
 
 /// A class that represents the Coptic script.
+@pragma("vm:deeply-immutable")
 final class ScriptCopt extends Script {
   /// {@template sealed_world.script_copt_constructor}
   /// Creates a instance of [ScriptCopt] (Coptic script).

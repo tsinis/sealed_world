@@ -11,7 +11,7 @@ extension type const _BmuFactory._(CountryBmu _) implements CountryBmu {
 }
 
 /// A class that represents the Bermuda country.
-class CountryBmu extends WorldCountry {
+final class CountryBmu extends WorldCountry {
   /// {@template sealed_world.country_bmu_constructor}
   /// Creates a instance of [CountryBmu] (Bermuda country).
   ///
@@ -52,7 +52,7 @@ class CountryBmu extends WorldCountry {
         population: 63779,
         fifa: "BER",
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         postalCode: const PostalCode(
           format: "@@ ##",
           regExpPattern: r"^([A-Z]{2}\d{2})$",

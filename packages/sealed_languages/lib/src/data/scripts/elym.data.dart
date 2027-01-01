@@ -5,6 +5,7 @@ extension type const _ElymFactory._(ScriptElym _) implements ScriptElym {
 }
 
 /// A class that represents the Elymaic script.
+@pragma("vm:deeply-immutable")
 final class ScriptElym extends Script {
   /// {@template sealed_world.script_elym_constructor}
   /// Creates a instance of [ScriptElym] (Elymaic script).

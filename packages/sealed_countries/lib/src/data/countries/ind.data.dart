@@ -11,7 +11,7 @@ extension type const _IndFactory._(CountryInd _) implements CountryInd {
 }
 
 /// A class that represents the India country.
-class CountryInd extends WorldCountry {
+final class CountryInd extends WorldCountry {
   /// {@template sealed_world.country_ind_constructor}
   /// Creates a instance of [CountryInd] (India country).
   ///
@@ -53,7 +53,7 @@ class CountryInd extends WorldCountry {
         gini: const Gini(year: 2011, coefficient: 35.7),
         fifa: "IND",
         car: const Car(sign: "IND", isRightSide: false),
-        timezones: const ["UTC+05:30"],
+        utcOffsets: const [UtcOffset(hours: 5, minutes: 30)],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "######",

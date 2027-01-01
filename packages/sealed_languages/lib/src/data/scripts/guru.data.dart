@@ -5,6 +5,7 @@ extension type const _GuruFactory._(ScriptGuru _) implements ScriptGuru {
 }
 
 /// A class that represents the Gurmukhi script.
+@pragma("vm:deeply-immutable")
 final class ScriptGuru extends Script {
   /// {@template sealed_world.script_guru_constructor}
   /// Creates a instance of [ScriptGuru] (Gurmukhi script).

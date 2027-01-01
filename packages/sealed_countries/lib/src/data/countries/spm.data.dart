@@ -11,7 +11,7 @@ extension type const _SpmFactory._(CountrySpm _) implements CountrySpm {
 }
 
 /// A class that represents the Saint Pierre and Miquelon country.
-class CountrySpm extends WorldCountry {
+final class CountrySpm extends WorldCountry {
   /// {@template sealed_world.country_spm_constructor}
   /// Creates a instance of [CountrySpm] (Saint Pierre and Miquelon country).
   ///
@@ -48,7 +48,7 @@ class CountrySpm extends WorldCountry {
         ),
         population: 6069,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-03:00"],
+        utcOffsets: const [UtcOffset(hours: -3)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(regExpPattern: r"^(97500)$"),
       );

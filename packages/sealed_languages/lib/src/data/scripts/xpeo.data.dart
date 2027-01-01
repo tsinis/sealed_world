@@ -5,6 +5,7 @@ extension type const _XpeoFactory._(ScriptXpeo _) implements ScriptXpeo {
 }
 
 /// A class that represents the Old Persian script.
+@pragma("vm:deeply-immutable")
 final class ScriptXpeo extends Script {
   /// {@template sealed_world.script_xpeo_constructor}
   /// Creates a instance of [ScriptXpeo] (Old Persian script).

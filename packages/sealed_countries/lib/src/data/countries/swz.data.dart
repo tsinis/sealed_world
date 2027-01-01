@@ -11,7 +11,7 @@ extension type const _SwzFactory._(CountrySwz _) implements CountrySwz {
 }
 
 /// A class that represents the Eswatini country.
-class CountrySwz extends WorldCountry {
+final class CountrySwz extends WorldCountry {
   /// {@template sealed_world.country_swz_constructor}
   /// Creates a instance of [CountrySwz] (Eswatini country).
   ///
@@ -56,7 +56,7 @@ class CountrySwz extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 54.6),
         fifa: "SWZ",
         car: const Car(sign: "SD", isRightSide: false),
-        timezones: const ["UTC+02:00"],
+        utcOffsets: const [UtcOffset(hours: 2)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(
           format: "@###",

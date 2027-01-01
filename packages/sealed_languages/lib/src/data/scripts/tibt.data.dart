@@ -5,6 +5,7 @@ extension type const _TibtFactory._(ScriptTibt _) implements ScriptTibt {
 }
 
 /// A class that represents the Tibetan script.
+@pragma("vm:deeply-immutable")
 final class ScriptTibt extends Script {
   /// {@template sealed_world.script_tibt_constructor}
   /// Creates a instance of [ScriptTibt] (Tibetan script).

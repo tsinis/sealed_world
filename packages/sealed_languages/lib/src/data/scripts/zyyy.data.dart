@@ -5,6 +5,7 @@ extension type const _ZyyyFactory._(ScriptZyyy _) implements ScriptZyyy {
 }
 
 /// A class that represents the Code for undetermined script script.
+@pragma("vm:deeply-immutable")
 final class ScriptZyyy extends Script {
   /// {@template sealed_world.script_zyyy_constructor}
   /// Creates a instance of [ScriptZyyy] (Code for undetermined script script).

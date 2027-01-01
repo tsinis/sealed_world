@@ -5,6 +5,7 @@ extension type const _PhnxFactory._(ScriptPhnx _) implements ScriptPhnx {
 }
 
 /// A class that represents the Phoenician script.
+@pragma("vm:deeply-immutable")
 final class ScriptPhnx extends Script {
   /// {@template sealed_world.script_phnx_constructor}
   /// Creates a instance of [ScriptPhnx] (Phoenician script).

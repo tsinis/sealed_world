@@ -11,7 +11,7 @@ extension type const _BraFactory._(CountryBra _) implements CountryBra {
 }
 
 /// A class that represents the Brazil country.
-class CountryBra extends WorldCountry {
+final class CountryBra extends WorldCountry {
   /// {@template sealed_world.country_bra_constructor}
   /// Creates a instance of [CountryBra] (Brazil country).
   ///
@@ -63,7 +63,12 @@ class CountryBra extends WorldCountry {
         gini: const Gini(year: 2022, coefficient: 52),
         fifa: "BRA",
         car: const Car(sign: "BR"),
-        timezones: const ["UTC-05:00", "UTC-04:00", "UTC-03:00", "UTC-02:00"],
+        utcOffsets: const [
+          UtcOffset(hours: -5),
+          UtcOffset(hours: -4),
+          UtcOffset(hours: -3),
+          UtcOffset(hours: -2),
+        ],
         startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "#####-###",

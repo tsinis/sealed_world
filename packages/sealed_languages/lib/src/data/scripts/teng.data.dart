@@ -5,6 +5,7 @@ extension type const _TengFactory._(ScriptTeng _) implements ScriptTeng {
 }
 
 /// A class that represents the Tengwar script.
+@pragma("vm:deeply-immutable")
 final class ScriptTeng extends Script {
   /// {@template sealed_world.script_teng_constructor}
   /// Creates a instance of [ScriptTeng] (Tengwar script).

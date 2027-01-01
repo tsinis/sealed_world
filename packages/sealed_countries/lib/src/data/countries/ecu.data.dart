@@ -11,7 +11,7 @@ extension type const _EcuFactory._(CountryEcu _) implements CountryEcu {
 }
 
 /// A class that represents the Ecuador country.
-class CountryEcu extends WorldCountry {
+final class CountryEcu extends WorldCountry {
   /// {@template sealed_world.country_ecu_constructor}
   /// Creates a instance of [CountryEcu] (Ecuador country).
   ///
@@ -51,7 +51,7 @@ class CountryEcu extends WorldCountry {
         gini: const Gini(year: 2019, coefficient: 45.7),
         fifa: "ECU",
         car: const Car(sign: "EC"),
-        timezones: const ["UTC-06:00", "UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -6), UtcOffset(hours: -5)],
         postalCode: const PostalCode(
           format: "@####@",
           regExpPattern: r"^([a-zA-Z]\d{4}[a-zA-Z])$",

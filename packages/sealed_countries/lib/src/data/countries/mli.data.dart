@@ -11,7 +11,7 @@ extension type const _MliFactory._(CountryMli _) implements CountryMli {
 }
 
 /// A class that represents the Mali country.
-class CountryMli extends WorldCountry {
+final class CountryMli extends WorldCountry {
   /// {@template sealed_world.country_mli_constructor}
   /// Creates a instance of [CountryMli] (Mali country).
   ///
@@ -48,7 +48,7 @@ class CountryMli extends WorldCountry {
         gini: const Gini(year: 2009, coefficient: 33),
         fifa: "MLI",
         car: const Car(sign: "RMM"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXof()];

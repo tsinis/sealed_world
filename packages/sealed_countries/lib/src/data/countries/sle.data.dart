@@ -11,7 +11,7 @@ extension type const _SleFactory._(CountrySle _) implements CountrySle {
 }
 
 /// A class that represents the Sierra Leone country.
-class CountrySle extends WorldCountry {
+final class CountrySle extends WorldCountry {
   /// {@template sealed_world.country_sle_constructor}
   /// Creates a instance of [CountrySle] (Sierra Leone country).
   ///
@@ -47,7 +47,7 @@ class CountrySle extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 35.7),
         fifa: "SLE",
         car: const Car(sign: "WAL"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatSle()];

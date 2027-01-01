@@ -11,7 +11,7 @@ extension type const _IrqFactory._(CountryIrq _) implements CountryIrq {
 }
 
 /// A class that represents the Iraq country.
-class CountryIrq extends WorldCountry {
+final class CountryIrq extends WorldCountry {
   /// {@template sealed_world.country_irq_constructor}
   /// Creates a instance of [CountryIrq] (Iraq country).
   ///
@@ -47,7 +47,7 @@ class CountryIrq extends WorldCountry {
         gini: const Gini(year: 2012, coefficient: 29.5),
         fifa: "IRQ",
         car: const Car(sign: "IRQ"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.saturday,
         postalCode: const PostalCode(),
       );

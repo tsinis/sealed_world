@@ -5,6 +5,7 @@ extension type const _LyciFactory._(ScriptLyci _) implements ScriptLyci {
 }
 
 /// A class that represents the Lycian script.
+@pragma("vm:deeply-immutable")
 final class ScriptLyci extends Script {
   /// {@template sealed_world.script_lyci_constructor}
   /// Creates a instance of [ScriptLyci] (Lycian script).

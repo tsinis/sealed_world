@@ -5,6 +5,7 @@ extension type const _BaliFactory._(ScriptBali _) implements ScriptBali {
 }
 
 /// A class that represents the Balinese script.
+@pragma("vm:deeply-immutable")
 final class ScriptBali extends Script {
   /// {@template sealed_world.script_bali_constructor}
   /// Creates a instance of [ScriptBali] (Balinese script).

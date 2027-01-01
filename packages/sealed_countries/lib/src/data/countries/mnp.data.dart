@@ -11,7 +11,7 @@ extension type const _MnpFactory._(CountryMnp _) implements CountryMnp {
 }
 
 /// A class that represents the Northern Mariana Islands country.
-class CountryMnp extends WorldCountry {
+final class CountryMnp extends WorldCountry {
   /// {@template sealed_world.country_mnp_constructor}
   /// Creates a instance of [CountryMnp] (Northern Mariana Islands country).
   ///
@@ -50,7 +50,7 @@ class CountryMnp extends WorldCountry {
         ),
         population: 47329,
         car: const Car(sign: "USA"),
-        timezones: const ["UTC+10:00"],
+        utcOffsets: const [UtcOffset(hours: 10)],
         hasCoatOfArms: false,
       );
   @override

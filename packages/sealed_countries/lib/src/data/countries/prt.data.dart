@@ -11,7 +11,7 @@ extension type const _PrtFactory._(CountryPrt _) implements CountryPrt {
 }
 
 /// A class that represents the Portugal country.
-class CountryPrt extends WorldCountry {
+final class CountryPrt extends WorldCountry {
   /// {@template sealed_world.country_prt_constructor}
   /// Creates a instance of [CountryPrt] (Portugal country).
   ///
@@ -52,7 +52,8 @@ class CountryPrt extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 33.5),
         fifa: "POR",
         car: const Car(sign: "P"),
-        timezones: const ["UTC-01:00", "UTC+00:00"],
+        utcOffsets: const [UtcOffset(hours: -1), UtcOffset()],
+        startOfWeek: Weekday.sunday,
         postalCode: const PostalCode(
           format: "####-###",
           regExpPattern: r"^(\d{7})$",

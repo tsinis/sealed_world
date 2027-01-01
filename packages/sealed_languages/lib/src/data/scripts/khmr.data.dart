@@ -5,6 +5,7 @@ extension type const _KhmrFactory._(ScriptKhmr _) implements ScriptKhmr {
 }
 
 /// A class that represents the Khmer script.
+@pragma("vm:deeply-immutable")
 final class ScriptKhmr extends Script {
   /// {@template sealed_world.script_khmr_constructor}
   /// Creates a instance of [ScriptKhmr] (Khmer script).

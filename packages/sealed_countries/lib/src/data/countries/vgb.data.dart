@@ -11,7 +11,7 @@ extension type const _VgbFactory._(CountryVgb _) implements CountryVgb {
 }
 
 /// A class that represents the British Virgin Islands country.
-class CountryVgb extends WorldCountry {
+final class CountryVgb extends WorldCountry {
   /// {@template sealed_world.country_vgb_constructor}
   /// Creates a instance of [CountryVgb] (British Virgin Islands country).
   ///
@@ -47,7 +47,7 @@ class CountryVgb extends WorldCountry {
         population: 30237,
         fifa: "VGB",
         car: const Car(sign: "BVI", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatUsd()];

@@ -5,6 +5,7 @@ extension type const _GonmFactory._(ScriptGonm _) implements ScriptGonm {
 }
 
 /// A class that represents the Masaram Gondi script.
+@pragma("vm:deeply-immutable")
 final class ScriptGonm extends Script {
   /// {@template sealed_world.script_gonm_constructor}
   /// Creates a instance of [ScriptGonm] (Masaram Gondi script).

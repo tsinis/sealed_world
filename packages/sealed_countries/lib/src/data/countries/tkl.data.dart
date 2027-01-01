@@ -11,7 +11,7 @@ extension type const _TklFactory._(CountryTkl _) implements CountryTkl {
 }
 
 /// A class that represents the Tokelau country.
-class CountryTkl extends WorldCountry {
+final class CountryTkl extends WorldCountry {
   /// {@template sealed_world.country_tkl_constructor}
   /// Creates a instance of [CountryTkl] (Tokelau country).
   ///
@@ -45,7 +45,7 @@ class CountryTkl extends WorldCountry {
         ),
         population: 1411,
         car: const Car(isRightSide: false),
-        timezones: const ["UTC+13:00"],
+        utcOffsets: const [UtcOffset(hours: 13)],
         hasCoatOfArms: false,
       );
   @override

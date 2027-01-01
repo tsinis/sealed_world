@@ -5,6 +5,7 @@ extension type const _SyrjFactory._(ScriptSyrj _) implements ScriptSyrj {
 }
 
 /// A class that represents the Syriac (Western variant) script.
+@pragma("vm:deeply-immutable")
 final class ScriptSyrj extends Script {
   /// {@template sealed_world.script_syrj_constructor}
   /// Creates a instance of [ScriptSyrj] (Syriac (Western variant) script).

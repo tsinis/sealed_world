@@ -5,6 +5,7 @@ extension type const _SaraFactory._(ScriptSara _) implements ScriptSara {
 }
 
 /// A class that represents the Sarati script.
+@pragma("vm:deeply-immutable")
 final class ScriptSara extends Script {
   /// {@template sealed_world.script_sara_constructor}
   /// Creates a instance of [ScriptSara] (Sarati script).

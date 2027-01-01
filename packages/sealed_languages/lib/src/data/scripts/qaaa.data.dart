@@ -5,6 +5,7 @@ extension type const _QaaaFactory._(ScriptQaaa _) implements ScriptQaaa {
 }
 
 /// A class that represents the Reserved for private use (start) script.
+@pragma("vm:deeply-immutable")
 final class ScriptQaaa extends Script {
   /// {@template sealed_world.script_qaaa_constructor}
   /// Creates a instance of [ScriptQaaa]

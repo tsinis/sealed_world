@@ -5,6 +5,7 @@ extension type const _SundFactory._(ScriptSund _) implements ScriptSund {
 }
 
 /// A class that represents the Sundanese script.
+@pragma("vm:deeply-immutable")
 final class ScriptSund extends Script {
   /// {@template sealed_world.script_sund_constructor}
   /// Creates a instance of [ScriptSund] (Sundanese script).

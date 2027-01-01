@@ -5,6 +5,7 @@ extension type const _MoonFactory._(ScriptMoon _) implements ScriptMoon {
 }
 
 /// A class that represents the Moon (Moon code, Moon script, Moon type) script.
+@pragma("vm:deeply-immutable")
 final class ScriptMoon extends Script {
   /// {@template sealed_world.script_moon_constructor}
   /// Creates a instance of [ScriptMoon]

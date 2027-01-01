@@ -11,7 +11,7 @@ extension type const _SgsFactory._(CountrySgs _) implements CountrySgs {
 }
 
 /// A class that represents the South Georgia country.
-class CountrySgs extends WorldCountry {
+final class CountrySgs extends WorldCountry {
   /// {@template sealed_world.country_sgs_constructor}
   /// Creates a instance of [CountrySgs] (South Georgia country).
   ///
@@ -47,7 +47,7 @@ class CountrySgs extends WorldCountry {
         ),
         population: 30,
         car: const Car(),
-        timezones: const ["UTC-02:00"],
+        utcOffsets: const [UtcOffset(hours: -2)],
         hasCoatOfArms: false,
       );
   @override

@@ -11,7 +11,7 @@ extension type const _KirFactory._(CountryKir _) implements CountryKir {
 }
 
 /// A class that represents the Kiribati country.
-class CountryKir extends WorldCountry {
+final class CountryKir extends WorldCountry {
   /// {@template sealed_world.country_kir_constructor}
   /// Creates a instance of [CountryKir] (Kiribati country).
   ///
@@ -49,7 +49,11 @@ class CountryKir extends WorldCountry {
         population: 121388,
         gini: const Gini(year: 2006, coefficient: 37),
         car: const Car(sign: "KIR", isRightSide: false),
-        timezones: const ["UTC+12:00", "UTC+13:00", "UTC+14:00"],
+        utcOffsets: const [
+          UtcOffset(hours: 12),
+          UtcOffset(hours: 13),
+          UtcOffset(hours: 14),
+        ],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatAud()];

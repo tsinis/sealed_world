@@ -11,7 +11,7 @@ extension type const _SrbFactory._(CountrySrb _) implements CountrySrb {
 }
 
 /// A class that represents the Serbia country.
-class CountrySrb extends WorldCountry {
+final class CountrySrb extends WorldCountry {
   /// {@template sealed_world.country_srb_constructor}
   /// Creates a instance of [CountrySrb] (Serbia country).
   ///
@@ -54,7 +54,7 @@ class CountrySrb extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 36.2),
         fifa: "SRB",
         car: const Car(sign: "SRB"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

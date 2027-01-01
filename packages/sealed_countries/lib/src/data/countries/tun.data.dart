@@ -11,7 +11,7 @@ extension type const _TunFactory._(CountryTun _) implements CountryTun {
 }
 
 /// A class that represents the Tunisia country.
-class CountryTun extends WorldCountry {
+final class CountryTun extends WorldCountry {
   /// {@template sealed_world.country_tun_constructor}
   /// Creates a instance of [CountryTun] (Tunisia country).
   ///
@@ -51,7 +51,7 @@ class CountryTun extends WorldCountry {
         gini: const Gini(year: 2015, coefficient: 32.8),
         fifa: "TUN",
         car: const Car(sign: "TN"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "####",
           regExpPattern: r"^(\d{4})$",

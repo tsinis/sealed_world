@@ -5,6 +5,7 @@ extension type const _GongFactory._(ScriptGong _) implements ScriptGong {
 }
 
 /// A class that represents the Gunjala Gondi script.
+@pragma("vm:deeply-immutable")
 final class ScriptGong extends Script {
   /// {@template sealed_world.script_gong_constructor}
   /// Creates a instance of [ScriptGong] (Gunjala Gondi script).

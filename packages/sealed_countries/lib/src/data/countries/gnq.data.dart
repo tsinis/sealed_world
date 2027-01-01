@@ -11,7 +11,7 @@ extension type const _GnqFactory._(CountryGnq _) implements CountryGnq {
 }
 
 /// A class that represents the Equatorial Guinea country.
-class CountryGnq extends WorldCountry {
+final class CountryGnq extends WorldCountry {
   /// {@template sealed_world.country_gnq_constructor}
   /// Creates a instance of [CountryGnq] (Equatorial Guinea country).
   ///
@@ -52,7 +52,7 @@ class CountryGnq extends WorldCountry {
         population: 1795834,
         fifa: "EQG",
         car: const Car(sign: "GQ"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXaf()];

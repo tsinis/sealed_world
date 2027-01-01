@@ -11,7 +11,7 @@ extension type const _GhaFactory._(CountryGha _) implements CountryGha {
 }
 
 /// A class that represents the Ghana country.
-class CountryGha extends WorldCountry {
+final class CountryGha extends WorldCountry {
   /// {@template sealed_world.country_gha_constructor}
   /// Creates a instance of [CountryGha] (Ghana country).
   ///
@@ -47,7 +47,7 @@ class CountryGha extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 43.5),
         fifa: "GHA",
         car: const Car(sign: "GH"),
-        timezones: const ["UTC+00:00"],
+        utcOffsets: const [UtcOffset()],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatGhs()];

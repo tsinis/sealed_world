@@ -5,6 +5,7 @@ extension type const _MakaFactory._(ScriptMaka _) implements ScriptMaka {
 }
 
 /// A class that represents the Makasar script.
+@pragma("vm:deeply-immutable")
 final class ScriptMaka extends Script {
   /// {@template sealed_world.script_maka_constructor}
   /// Creates a instance of [ScriptMaka] (Makasar script).

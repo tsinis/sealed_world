@@ -11,7 +11,7 @@ extension type const _TkmFactory._(CountryTkm _) implements CountryTkm {
 }
 
 /// A class that represents the Turkmenistan country.
-class CountryTkm extends WorldCountry {
+final class CountryTkm extends WorldCountry {
   /// {@template sealed_world.country_tkm_constructor}
   /// Creates a instance of [CountryTkm] (Turkmenistan country).
   ///
@@ -48,7 +48,7 @@ class CountryTkm extends WorldCountry {
         gini: const Gini(year: 1998, coefficient: 40.8),
         fifa: "TKM",
         car: const Car(sign: "TM"),
-        timezones: const ["UTC+05:00"],
+        utcOffsets: const [UtcOffset(hours: 5)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

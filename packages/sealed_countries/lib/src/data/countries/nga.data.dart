@@ -11,7 +11,7 @@ extension type const _NgaFactory._(CountryNga _) implements CountryNga {
 }
 
 /// A class that represents the Nigeria country.
-class CountryNga extends WorldCountry {
+final class CountryNga extends WorldCountry {
   /// {@template sealed_world.country_nga_constructor}
   /// Creates a instance of [CountryNga] (Nigeria country).
   ///
@@ -52,7 +52,7 @@ class CountryNga extends WorldCountry {
         gini: const Gini(year: 2018, coefficient: 35.1),
         fifa: "NGA",
         car: const Car(sign: "WAN"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

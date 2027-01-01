@@ -5,6 +5,7 @@ extension type const _RunrFactory._(ScriptRunr _) implements ScriptRunr {
 }
 
 /// A class that represents the Runic script.
+@pragma("vm:deeply-immutable")
 final class ScriptRunr extends Script {
   /// {@template sealed_world.script_runr_constructor}
   /// Creates a instance of [ScriptRunr] (Runic script).

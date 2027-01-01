@@ -11,7 +11,7 @@ extension type const _GlpFactory._(CountryGlp _) implements CountryGlp {
 }
 
 /// A class that represents the Guadeloupe country.
-class CountryGlp extends WorldCountry {
+final class CountryGlp extends WorldCountry {
   /// {@template sealed_world.country_glp_constructor}
   /// Creates a instance of [CountryGlp] (Guadeloupe country).
   ///
@@ -45,7 +45,7 @@ class CountryGlp extends WorldCountry {
         ),
         population: 378561,
         car: const Car(sign: "F"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
         postalCode: const PostalCode(regExpPattern: r"^((97|98)\d{3})$"),
       );
   @override

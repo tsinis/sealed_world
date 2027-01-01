@@ -11,7 +11,7 @@ extension type const _SsdFactory._(CountrySsd _) implements CountrySsd {
 }
 
 /// A class that represents the South Sudan country.
-class CountrySsd extends WorldCountry {
+final class CountrySsd extends WorldCountry {
   /// {@template sealed_world.country_ssd_constructor}
   /// Creates a instance of [CountrySsd] (South Sudan country).
   ///
@@ -48,7 +48,7 @@ class CountrySsd extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 44.1),
         fifa: "SSD",
         car: const Car(),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
         startOfWeek: Weekday.sunday,
       );
   @override

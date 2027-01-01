@@ -11,7 +11,7 @@ extension type const _BlzFactory._(CountryBlz _) implements CountryBlz {
 }
 
 /// A class that represents the Belize country.
-class CountryBlz extends WorldCountry {
+final class CountryBlz extends WorldCountry {
   /// {@template sealed_world.country_blz_constructor}
   /// Creates a instance of [CountryBlz] (Belize country).
   ///
@@ -47,7 +47,7 @@ class CountryBlz extends WorldCountry {
         gini: const Gini(year: 1999, coefficient: 53.3),
         fifa: "BLZ",
         car: const Car(sign: "BH"),
-        timezones: const ["UTC-06:00"],
+        utcOffsets: const [UtcOffset(hours: -6)],
         startOfWeek: Weekday.sunday,
       );
   @override

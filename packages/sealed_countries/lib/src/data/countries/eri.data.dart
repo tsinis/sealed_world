@@ -11,7 +11,7 @@ extension type const _EriFactory._(CountryEri _) implements CountryEri {
 }
 
 /// A class that represents the Eritrea country.
-class CountryEri extends WorldCountry {
+final class CountryEri extends WorldCountry {
   /// {@template sealed_world.country_eri_constructor}
   /// Creates a instance of [CountryEri] (Eritrea country).
   ///
@@ -53,7 +53,7 @@ class CountryEri extends WorldCountry {
         population: 5352000,
         fifa: "ERI",
         car: const Car(sign: "ER"),
-        timezones: const ["UTC+03:00"],
+        utcOffsets: const [UtcOffset(hours: 3)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatErn()];

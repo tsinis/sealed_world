@@ -11,7 +11,7 @@ extension type const _SlbFactory._(CountrySlb _) implements CountrySlb {
 }
 
 /// A class that represents the Solomon Islands country.
-class CountrySlb extends WorldCountry {
+final class CountrySlb extends WorldCountry {
   /// {@template sealed_world.country_slb_constructor}
   /// Creates a instance of [CountrySlb] (Solomon Islands country).
   ///
@@ -46,7 +46,7 @@ class CountrySlb extends WorldCountry {
         gini: const Gini(year: 2012, coefficient: 37.1),
         fifa: "SOL",
         car: const Car(sign: "SOL", isRightSide: false),
-        timezones: const ["UTC+11:00"],
+        utcOffsets: const [UtcOffset(hours: 11)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatSbd()];

@@ -5,6 +5,7 @@ extension type const _BassFactory._(ScriptBass _) implements ScriptBass {
 }
 
 /// A class that represents the Bassa Vah script.
+@pragma("vm:deeply-immutable")
 final class ScriptBass extends Script {
   /// {@template sealed_world.script_bass_constructor}
   /// Creates a instance of [ScriptBass] (Bassa Vah script).

@@ -11,7 +11,7 @@ extension type const _CymFactory._(CountryCym _) implements CountryCym {
 }
 
 /// A class that represents the Cayman Islands country.
-class CountryCym extends WorldCountry {
+final class CountryCym extends WorldCountry {
   /// {@template sealed_world.country_cym_constructor}
   /// Creates a instance of [CountryCym] (Cayman Islands country).
   ///
@@ -47,7 +47,7 @@ class CountryCym extends WorldCountry {
         population: 87866,
         fifa: "CAY",
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-05:00"],
+        utcOffsets: const [UtcOffset(hours: -5)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatKyd()];

@@ -11,7 +11,7 @@ extension type const _VirFactory._(CountryVir _) implements CountryVir {
 }
 
 /// A class that represents the United States Virgin Islands country.
-class CountryVir extends WorldCountry {
+final class CountryVir extends WorldCountry {
   /// {@template sealed_world.country_vir_constructor}
   /// Creates a instance of [CountryVir] (United States Virgin Islands country).
   ///
@@ -47,7 +47,8 @@ class CountryVir extends WorldCountry {
         population: 106290,
         fifa: "VIR",
         car: const Car(sign: "USA"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
+        startOfWeek: Weekday.sunday,
         hasCoatOfArms: false,
       );
   @override

@@ -11,7 +11,7 @@ extension type const _LbyFactory._(CountryLby _) implements CountryLby {
 }
 
 /// A class that represents the Libya country.
-class CountryLby extends WorldCountry {
+final class CountryLby extends WorldCountry {
   /// {@template sealed_world.country_lby_constructor}
   /// Creates a instance of [CountryLby] (Libya country).
   ///
@@ -46,7 +46,7 @@ class CountryLby extends WorldCountry {
         population: 7361263,
         fifa: "LBY",
         car: const Car(sign: "LAR"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         startOfWeek: Weekday.saturday,
       );
   @override

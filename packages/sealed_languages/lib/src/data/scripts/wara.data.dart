@@ -5,6 +5,7 @@ extension type const _WaraFactory._(ScriptWara _) implements ScriptWara {
 }
 
 /// A class that represents the Warang Citi (Varang Kshiti) script.
+@pragma("vm:deeply-immutable")
 final class ScriptWara extends Script {
   /// {@template sealed_world.script_wara_constructor}
   /// Creates a instance of [ScriptWara] (Warang Citi (Varang Kshiti) script).

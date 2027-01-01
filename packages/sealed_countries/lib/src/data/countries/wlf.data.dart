@@ -11,7 +11,7 @@ extension type const _WlfFactory._(CountryWlf _) implements CountryWlf {
 }
 
 /// A class that represents the Wallis and Futuna country.
-class CountryWlf extends WorldCountry {
+final class CountryWlf extends WorldCountry {
   /// {@template sealed_world.country_wlf_constructor}
   /// Creates a instance of [CountryWlf] (Wallis and Futuna country).
   ///
@@ -49,7 +49,7 @@ class CountryWlf extends WorldCountry {
         ),
         population: 11750,
         car: const Car(sign: "F"),
-        timezones: const ["UTC+12:00"],
+        utcOffsets: const [UtcOffset(hours: 12)],
         hasCoatOfArms: false,
         postalCode: const PostalCode(regExpPattern: r"^(986\d{2})$"),
       );

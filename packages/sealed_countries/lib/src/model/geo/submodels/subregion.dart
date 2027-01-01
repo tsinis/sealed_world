@@ -6,9 +6,13 @@ part of "../region.dart";
 /// "Western Europe". Each subregion belongs to a single [continent] and is
 /// modeled as an immutable value object.
 @pragma("vm:deeply-immutable")
-sealed class SubRegion extends Region {
+sealed class const SubRegion(
+  /// The parent continent that owns this subregion.
+  final Continent continent, {
+  required super.name,
+}) extends Region {
   /// Creates a new [SubRegion] with the provided [name] and [continent].
-  const new(this.continent, {required super.name});
+  this;
 
   /// Finds a subregion that matches the provided [name] (case-insensitive).
   // ignore: avoid-non-empty-constructor-bodies, false positive, it's factory...
@@ -19,9 +23,6 @@ sealed class SubRegion extends Region {
       (region) => region.name.toUpperCase() == upperCaseName,
     );
   }
-
-  /// The parent continent that owns this subregion.
-  final Continent continent;
 
   /// Creates a subregion from an arbitrary [value].
   ///

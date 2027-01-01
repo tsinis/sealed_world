@@ -11,7 +11,7 @@ extension type const _AiaFactory._(CountryAia _) implements CountryAia {
 }
 
 /// A class that represents the Anguilla country.
-class CountryAia extends WorldCountry {
+final class CountryAia extends WorldCountry {
   /// {@template sealed_world.country_aia_constructor}
   /// Creates a instance of [CountryAia] (Anguilla country).
   ///
@@ -46,7 +46,7 @@ class CountryAia extends WorldCountry {
         population: 15753,
         fifa: "AIA",
         car: const Car(sign: "GB", isRightSide: false),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcd()];

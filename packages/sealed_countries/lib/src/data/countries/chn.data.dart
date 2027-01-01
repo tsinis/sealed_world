@@ -11,7 +11,7 @@ extension type const _ChnFactory._(CountryChn _) implements CountryChn {
 }
 
 /// A class that represents the China country.
-class CountryChn extends WorldCountry {
+final class CountryChn extends WorldCountry {
   /// {@template sealed_world.country_chn_constructor}
   /// Creates a instance of [CountryChn] (China country).
   ///
@@ -72,7 +72,7 @@ class CountryChn extends WorldCountry {
         gini: const Gini(year: 2016, coefficient: 38.5),
         fifa: "CHN",
         car: const Car(sign: "RC"),
-        timezones: const ["UTC+08:00"],
+        utcOffsets: const [UtcOffset(hours: 8)],
         postalCode: const PostalCode(
           format: "######",
           regExpPattern: r"^(\d{6})$",

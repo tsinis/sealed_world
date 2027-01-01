@@ -11,7 +11,7 @@ extension type const _MusFactory._(CountryMus _) implements CountryMus {
 }
 
 /// A class that represents the Mauritius country.
-class CountryMus extends WorldCountry {
+final class CountryMus extends WorldCountry {
   /// {@template sealed_world.country_mus_constructor}
   /// Creates a instance of [CountryMus] (Mauritius country).
   ///
@@ -50,7 +50,7 @@ class CountryMus extends WorldCountry {
         gini: const Gini(year: 2017, coefficient: 36.8),
         fifa: "MRI",
         car: const Car(sign: "MS", isRightSide: false),
-        timezones: const ["UTC+04:00"],
+        utcOffsets: const [UtcOffset(hours: 4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatMur()];

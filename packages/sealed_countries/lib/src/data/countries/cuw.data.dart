@@ -11,7 +11,7 @@ extension type const _CuwFactory._(CountryCuw _) implements CountryCuw {
 }
 
 /// A class that represents the Curaçao country.
-class CountryCuw extends WorldCountry {
+final class CountryCuw extends WorldCountry {
   /// {@template sealed_world.country_cuw_constructor}
   /// Creates a instance of [CountryCuw] (Curaçao country).
   ///
@@ -53,7 +53,7 @@ class CountryCuw extends WorldCountry {
         population: 155826,
         fifa: "CUW",
         car: const Car(sign: "CW"),
-        timezones: const ["UTC-04:00"],
+        utcOffsets: const [UtcOffset(hours: -4)],
       );
   @override
   List<FiatCurrency> get currencies => const [FiatXcg()];

@@ -5,6 +5,7 @@ extension type const _RohgFactory._(ScriptRohg _) implements ScriptRohg {
 }
 
 /// A class that represents the Hanifi Rohingya script.
+@pragma("vm:deeply-immutable")
 final class ScriptRohg extends Script {
   /// {@template sealed_world.script_rohg_constructor}
   /// Creates a instance of [ScriptRohg] (Hanifi Rohingya script).

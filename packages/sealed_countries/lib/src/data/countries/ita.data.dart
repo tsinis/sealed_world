@@ -11,7 +11,7 @@ extension type const _ItaFactory._(CountryIta _) implements CountryIta {
 }
 
 /// A class that represents the Italy country.
-class CountryIta extends WorldCountry {
+final class CountryIta extends WorldCountry {
   /// {@template sealed_world.country_ita_constructor}
   /// Creates a instance of [CountryIta] (Italy country).
   ///
@@ -47,7 +47,7 @@ class CountryIta extends WorldCountry {
         gini: const Gini(year: 2020, coefficient: 32.5),
         fifa: "ITA",
         car: const Car(sign: "I"),
-        timezones: const ["UTC+01:00"],
+        utcOffsets: const [UtcOffset(hours: 1)],
         postalCode: const PostalCode(),
       );
   @override
