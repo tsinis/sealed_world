@@ -4,7 +4,7 @@ import "package:flutter/services.dart"
     show FilteringTextInputFormatter, TextInputFormatter;
 import "package:flutter/widgets.dart";
 import "package:material_ui/material_ui.dart" show TextField;
-import "package:world_flags/world_flags.dart" hide FlagThemeData;
+import "package:world_flags/world_flags.dart";
 
 import "../../constants/ui_constants.dart";
 import "../../extensions/build_context_extension.dart";

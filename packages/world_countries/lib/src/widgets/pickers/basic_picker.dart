@@ -9,7 +9,7 @@ import "package:flutter/gestures.dart" show DragStartBehavior;
 import "package:flutter/rendering.dart" show ItemExtentBuilder;
 import "package:flutter/services.dart" show TextInputFormatter;
 import "package:material_ui/material_ui.dart";
-import "package:world_flags/world_flags.dart" hide FlagThemeData;
+import "package:world_flags/world_flags.dart";
 
 import "../../constants/ui_constants.dart";
 import "../../extensions/build_context_extension.dart";
@@ -24,7 +24,6 @@ import "../../model/iso/iso_maps.dart";
 import "../../model/item_properties.dart";
 import "../../model/search_data.dart";
 import "../../model/typedefs.dart";
-import "../../theme/flag_theme_data.dart";
 import "../../theme/pickers_theme_data.dart";
 import "../adaptive/adaptive_search_text_field.dart";
 import "../generic_widgets/implicit_search_delegate.dart";
@@ -36,8 +35,88 @@ part "basic_picker_state.dart";
 /// An abstract class that provides a basic picker [Widget], with search
 /// functionality and indexing support.
 @immutable
-abstract class BasicPicker<T extends IsoTranslated, W extends IsoTile<T>>
-    extends SearchableIndexedListViewBuilder<T, W>
+abstract class const BasicPicker<T extends IsoTranslated, W extends IsoTile<T>>(
+  super.items, {
+
+  /// Custom itemBuilder that receives the default tile for customization.
+  ///
+  /// If provided, this itemBuilder receives [ItemProperties] and the default
+  /// [IsoTile<T>] widget. You can return the default tile as-is, or create
+  /// a custom widget using the tile's properties (like `dense`,
+  /// `visualDensity`, etc.) as a reference.
+  ///
+  /// Example:
+  /// ```dart
+  /// import 'package:world_countries/world_countries.dart';
+  ///
+  /// Widget? myItemBuilder(
+  ///   ItemProperties<WorldCountry> props,
+  ///   IsoTile<WorldCountry>? defaultTile,
+  /// ) {
+  ///   return defaultTile;
+  /// }
+  ///
+  /// void main() {
+  ///   assert(myItemBuilder.hashCode != 0);
+  /// }
+  /// ```
+  // ignore: overridden_fields, for documentation purpose.
+  @override final Widget? Function(ItemProperties<T>, IsoTile<T>?)? itemBuilder,
+
+  /// The optional search bar to display.
+  @override final TextField? searchBar,
+
+  /// The padding to apply to the search bar.
+  // EdgeInsetsDirectional.only(start:8, top:8, end:8).
+  @override final EdgeInsetsGeometry? searchBarPadding,
+
+  /// A boolean indicating whether to show a clear button in the search bar.
+  @override final bool? showClearButton = true,
+
+  /// Cached translations/flags bundle to use for rendering.
+  @override final IsoMaps? maps,
+
+  /// Optional [DecoratedFlagInterface] override for the flags of the tiles.
+  ///
+  /// When not provided, the one of the closest [FlagTheme] is used.
+  @override final DecoratedFlagInterface? flagTheme,
+  super.addAutomaticKeepAlives,
+  super.addRepaintBoundaries,
+  super.addSemanticIndexes,
+  super.cacheExtent,
+  super.caseSensitiveSearch,
+  super.chosen,
+  super.clipBehavior,
+  super.crossAxisAlignment,
+  super.direction,
+  super.disabled,
+  super.dragStartBehavior,
+  super.emptyStatePlaceholder,
+  super.key,
+  super.hitTestBehavior,
+  super.itemExtentBuilder,
+  super.keyboardDismissBehavior,
+  super.mainAxisAlignment,
+  super.mainAxisSize,
+  super.onSelect,
+  super.padding,
+  super.physics,
+  super.primary,
+  super.restorationId,
+  super.reverse,
+  super.scrollController,
+  super.searchIn,
+  super.separator,
+  super.showSearchBar,
+  super.shrinkWrap,
+  super.sort,
+  super.startWithSearch = false,
+  super.textBaseline,
+  super.textDirection,
+  super.verticalDirection,
+  super.onSearchResultsBuilder,
+  super.spacing,
+}) extends SearchableIndexedListViewBuilder<T, W>
     with CompareSearchMixin<T>
     implements BasicPickerInterface {
   /// Constructor for the [BasicPicker] class.
@@ -88,100 +167,8 @@ abstract class BasicPicker<T extends IsoTranslated, W extends IsoTile<T>>
   ///   in the search bar.
   /// * [maps] is the optional [IsoMaps] bundle containing pre-computed
   ///   translation caches and optional flag overrides.
-  /// * [flagTheme] is the optional [FlagThemeData] override for flags.
-  const new(
-    super.items, {
-    super.addAutomaticKeepAlives,
-    super.addRepaintBoundaries,
-    super.addSemanticIndexes,
-    super.cacheExtent,
-    super.caseSensitiveSearch,
-    super.chosen,
-    super.clipBehavior,
-    super.crossAxisAlignment,
-    super.direction,
-    super.disabled,
-    super.dragStartBehavior,
-    super.emptyStatePlaceholder,
-    this.itemBuilder,
-    super.key,
-    super.hitTestBehavior,
-    super.itemExtentBuilder,
-    super.keyboardDismissBehavior,
-    super.mainAxisAlignment,
-    super.mainAxisSize,
-    super.onSelect,
-    super.padding,
-    super.physics,
-    super.primary,
-    super.restorationId,
-    super.reverse,
-    super.scrollController,
-    super.searchIn,
-    super.separator,
-    super.showSearchBar,
-    super.shrinkWrap,
-    super.sort,
-    super.startWithSearch = false,
-    super.textBaseline,
-    super.textDirection,
-    super.verticalDirection,
-    super.onSearchResultsBuilder,
-    super.spacing,
-    this.searchBar,
-    this.searchBarPadding, // EdgeInsetsDirectional.only(start:8, top:8, end:8).
-    this.showClearButton = true,
-    this.maps,
-    this.flagTheme,
-  }) : super(header: searchBar, itemBuilder: itemBuilder);
-
-  /// Custom itemBuilder that receives the default tile for customization.
-  ///
-  /// If provided, this itemBuilder receives [ItemProperties] and the default
-  /// [IsoTile<T>] widget. You can return the default tile as-is, or create
-  /// a custom widget using the tile's properties (like `dense`,
-  /// `visualDensity`, etc.) as a reference.
-  ///
-  /// Example:
-  /// ```dart
-  /// import 'package:world_countries/world_countries.dart';
-  ///
-  /// Widget? myItemBuilder(
-  ///   ItemProperties<WorldCountry> props,
-  ///   IsoTile<WorldCountry>? defaultTile,
-  /// ) {
-  ///   return defaultTile;
-  /// }
-  ///
-  /// void main() {
-  ///   assert(myItemBuilder.hashCode != 0);
-  /// }
-  /// ```
-  @override
-  // ignore: overridden_fields, for documentation purpose.
-  final Widget? Function(ItemProperties<T>, IsoTile<T>?)? itemBuilder;
-
-  /// A boolean indicating whether to show a clear button in the search bar.
-  @override
-  final bool? showClearButton;
-
-  /// The optional search bar to display.
-  @override
-  final TextField? searchBar;
-
-  /// The padding to apply to the search bar.
-  @override
-  final EdgeInsetsGeometry? searchBarPadding;
-
-  /// Cached translations/flags bundle to use for rendering.
-  @override
-  final IsoMaps? maps;
-
-  /// Optional [FlagThemeData] override for the flags rendered in tiles.
-  ///
-  /// When not provided, the [FlagThemeData] from the current [Theme] is used.
-  @override
-  final DecoratedFlagInterface? flagTheme;
+  /// * [flagTheme] is the optional [DecoratedFlagInterface] override for flags.
+  this : super(header: searchBar, itemBuilder: itemBuilder);
 
   /// Returns the default tile widget for the items.
   ///
@@ -353,16 +340,16 @@ abstract class BasicPicker<T extends IsoTranslated, W extends IsoTile<T>>
     return result;
   }
 
-  /// Returns the first available [FlagThemeData] from the following sources
+  /// Returns the first available flag theme from the following sources
   /// in order: direct [flagTheme] parameter, theme [PickersThemeData], or the
-  /// current [Theme] extension. Falls back to a default [FlagThemeData.small()]
-  /// flag theme if none of the sources provide a flag theme.
+  /// closest [FlagTheme]. Falls back to a default [DecoratedFlagData.small] if
+  /// none of the sources provide a flag theme.
   @protected
   DecoratedFlagInterface resolvedFlagTheme(BuildContext? context) =>
       flagTheme ??
       context?.pickersTheme?.flagTheme ??
       context?.flagTheme ??
-      const FlagThemeData.small();
+      const DecoratedFlagData.small();
 
   @override
   State<BasicPicker<T, W>> createState() => _BasicPickerState<T, W>();

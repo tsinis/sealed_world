@@ -2,11 +2,10 @@
 
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart" show Text, TextOverflow, Widget;
-import "package:world_flags/world_flags.dart" hide FlagThemeData;
+import "package:world_flags/world_flags.dart";
 
 import "../../extensions/models/iso_semantics_extension.dart";
 import "../../model/item_properties.dart";
-import "../../theme/flag_theme_data.dart";
 import "list_item_tile.dart";
 
 /// A tile widget that displays information about the ISO object.
@@ -18,7 +17,7 @@ class IsoTile<T extends IsoTranslated> extends ListItemTile<T> {
   /// constructor.
   const new(
     super.item, {
-    this.flagTheme = const FlagThemeData.small(),
+    this.flagTheme = const DecoratedFlagData.small(),
     this.title,
     super.autofocus,
     super.chosenIcon,
@@ -70,7 +69,7 @@ class IsoTile<T extends IsoTranslated> extends ListItemTile<T> {
   ///   constructor.
   new fromProperties(
     ItemProperties<T> iso, {
-    this.flagTheme = const FlagThemeData.small(),
+    this.flagTheme = const DecoratedFlagData.small(),
     BasicFlag? leadingFlag,
     Text? title,
     Widget? subtitle,
@@ -136,9 +135,8 @@ class IsoTile<T extends IsoTranslated> extends ListItemTile<T> {
              ),
        );
 
-  /// The theme data for the displayed in the tile, could be also provided
-  /// via [ThemeExtension<FlagThemeData>]. If not provided - flag will not be
-  /// displayed. Defaults to [FlagThemeData.small()].
+  /// The theme data for the flag displayed in the tile. If it's `null`, the
+  /// flag will not be displayed. Defaults to [DecoratedFlagData.small].
   final DecoratedFlagInterface? flagTheme;
 
   /// The title widget to display in the tile, typically a [Text] widget with
@@ -153,7 +151,7 @@ class IsoTile<T extends IsoTranslated> extends ListItemTile<T> {
       DiagnosticsProperty<DecoratedFlagInterface?>(
         "flagTheme",
         flagTheme,
-        defaultValue: const FlagThemeData.small(),
+        defaultValue: const DecoratedFlagData.small(),
       ),
     );
   }

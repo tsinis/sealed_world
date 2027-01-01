@@ -14,16 +14,14 @@ import "theme/theme_provider.dart";
 
 void main() => runApp(const ThemeManager(child: Main()));
 
-class Main extends StatefulWidget {
-  const new({super.key});
-
+class const Main({super.key}) extends StatefulWidget {
   @override
   State<Main> createState() => _MainState();
 }
 
-class _MainState extends State<Main> {
+class _MainState() extends State<Main> {
   /// Also [CurrencyTileThemeData], [LanguageTileThemeData],
-  /// [CountryTileThemeData], `FlagThemeData`, etc.
+  /// [CountryTileThemeData], etc.
   final _pickersExtensions = <ThemeExtension>[
     const PickersThemeData(primary: true),
     CurrencyTileThemeData(
@@ -67,26 +65,28 @@ class _MainState extends State<Main> {
       _flagThemeController,
       child: ListenableBuilder(
         listenable: _flagThemeController,
-        builder: (bc, _) => MaterialApp.router(
-          routerDelegate: _routerDelegate,
-          routeInformationParser: _routeParser,
-          theme: ThemeProvider.maybeOf(bc)?.theme.copyWith(
-            extensions: [..._pickersExtensions, _flagThemeController.theme],
-          ),
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            TypedLocaleDelegate(), // ! Add for pickers L10N & improved search.
-          ],
-          supportedLocales: [
-            ...const [
-              Locale("de", "DE"),
-              Locale("de", "AT"),
-              Locale.fromSubtags(languageCode: "bs", scriptCode: "Cyrl"),
-              Locale.fromSubtags(languageCode: "bs", scriptCode: "Latn"),
-              TypedLocale(LangPor(), country: CountryBra()), // Typed one.
+        builder: (bc, _) => FlagTheme(
+          data: _flagThemeController.theme,
+          child: MaterialApp.router(
+            routerDelegate: _routerDelegate,
+            routeInformationParser: _routeParser,
+            theme: ThemeProvider.maybeOf(bc)?.theme
+                .copyWith(extensions: _pickersExtensions),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              TypedLocaleDelegate(), // ! Add for pickers L10N & better search.
             ],
-            for (final locale in kMaterialSupportedLanguages) Locale(locale),
-          ],
+            supportedLocales: [
+              ...const [
+                Locale("de", "DE"),
+                Locale("de", "AT"),
+                Locale.fromSubtags(languageCode: "bs", scriptCode: "Cyrl"),
+                Locale.fromSubtags(languageCode: "bs", scriptCode: "Latn"),
+                TypedLocale(LangPor(), country: CountryBra()), // Typed one.
+              ],
+              for (final locale in kMaterialSupportedLanguages) Locale(locale),
+            ],
+          ),
         ),
       ),
     ),

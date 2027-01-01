@@ -187,9 +187,9 @@ final class CountryTab extends WorldDataTab<WorldCountry> {
         description: "Right-hand Traffic",
       ),
       DescriptionTile(
-        "Count: ${data.timezones.length}",
+        "Count: ${data.utcOffsets.length}",
         icon: Icons.schedule_outlined,
-        description: "Timezone(s)",
+        description: "UTC offset(s)",
       ),
       DescriptionTile(
         data.startOfWeek.label,

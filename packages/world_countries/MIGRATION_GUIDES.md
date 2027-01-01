@@ -22,7 +22,7 @@ This document lists all the breaking changes in v4 of the `world_countries` pack
 Starting from `world_countries` v4.5.0 and `world_flags` v3.5.0, flag theming is transitioning from Material `ThemeExtension` to widgets-level `FlagTheme` (`InheritedTheme`).
 
 - **For `world_countries` users:** No changes are required. The package automatically bridges Material `ThemeExtension` carrier to the new `FlagTheme` carrier.
-- **For direct `world_flags` users or roadmap details:** See the full [FlagTheme Migration Guide](../world_flags/FLAG_THEME_MIGRATION.md).
+- **For direct `world_flags` users or roadmap details:** See the [migration guide of `world_flags` 4.0.0](https://pub.dev/packages/world_flags/changelog).
 
 ## Generic Type Arguments
 

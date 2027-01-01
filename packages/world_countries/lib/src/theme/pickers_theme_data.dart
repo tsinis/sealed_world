@@ -1,8 +1,5 @@
 // ignore_for_file: prefer-class-destructuring, == and hashCode use all fields.
 
-// Stage 1 bridge: this file intentionally uses the deprecated FlagThemeData
-// shim that bridges Material ThemeExtension to FlagTheme. It will be removed
-// in Stage 2 alongside the shim itself.
 import "package:flutter/gestures.dart";
 import "package:flutter/rendering.dart" show ItemExtentBuilder;
 import "package:flutter/widgets.dart";
@@ -14,7 +11,6 @@ import "../constants/ui_constants.dart";
 import "../interfaces/basic_picker_interface.dart";
 import "../interfaces/indexed_list_view_interface.dart";
 import "../model/iso/iso_maps.dart";
-import "flag_theme_data.dart";
 
 /// Holds the theme data for pickers.
 ///
@@ -72,12 +68,6 @@ class PickersThemeData extends ThemeExtension<PickersThemeData>
     this.flagTheme,
     this.spacing = 0,
   });
-  @override
-  Object get type {
-    FlagThemeData.ensureBridge();
-
-    return PickersThemeData;
-  }
 
   /// Creates a copy of this theme data but with the given fields replaced with
   /// the new values.

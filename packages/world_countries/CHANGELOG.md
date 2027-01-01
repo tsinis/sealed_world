@@ -100,7 +100,7 @@ TEST
 
 DEPRECATIONS
 
-- **`FlagThemeData`**: Deprecated in favor of `DecoratedFlagData` and `FlagTheme(data: ...)`. Will be removed in the next major release to eliminate `package:flutter/material.dart` dependencies (see `FLAG_THEME_MIGRATION.md`).
+- **`FlagThemeData`**: Deprecated in favor of `DecoratedFlagData` and `FlagTheme(data: ...)`. Will be removed in the next major release to eliminate `package:flutter/material.dart` dependencies (see the [migration guide of `world_flags` 4.0.0](https://pub.dev/packages/world_flags/changelog)).
 - **`child` Property**: Deprecated across flag interfaces and constructors in favor of `flagChild` (resolves naming conflict with `InheritedTheme.child`).
 - **Shield Dividers**: Deprecated `SimpleShieldPainter.outlinedWithDividers`, `SimpleShieldPainter.withDividers`, and `UnionJackPainter.halfWithDividers`. Use the corresponding `*WithoutDividers` and `*WithoutOutline` constructors instead.
 

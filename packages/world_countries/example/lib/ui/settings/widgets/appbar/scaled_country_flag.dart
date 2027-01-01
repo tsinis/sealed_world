@@ -29,7 +29,7 @@ class ScaledCountryFlag extends StatelessWidget {
 
       return SliverSettingsAppBar(
         (isSimplified ? fallback : _flag).copyWith(
-          aspectRatio: _controller.theme.specifiedAspectRatio,
+          aspectRatio: _controller.theme.aspectRatio,
           decoration: decoration?.copyWith(
             borderRadius: BorderRadius.all(
               Radius.circular(_controller.borderRadius * scale),
