@@ -92,7 +92,9 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
   ```
 
 - **Flag widgets inherit ambient properties**: When `height`, `width`, or `decoration` are omitted on `CountryFlag`, they fall back to the ambient `FlagTheme` in the widget tree.
+
 - **Small flags**: `DecoratedFlagData.small()` is a ready-made theme with a height of 18 and a border radius of 4.
+
 - **Foreground widget**: Pass it as `flagChild` (of a flag or `DecoratedFlagData`). The `child` of `FlagTheme` is the widget subtree, flags have no `child`.
 
 ## Examples

@@ -25,7 +25,8 @@
 ///   Center(child: buildFlag(FlagConstants.defaultAspectRatio)),
 /// );
 /// ```
-sealed class const FlagConstants() {
+sealed class const FlagConstants() // coverage:ignore-line
+{
   /// The default aspect ratio for flags.
   ///
   /// This value is used as the standard aspect ratio for most flags. The
