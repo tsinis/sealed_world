@@ -1,0 +1,66 @@
+# For details regarding the *Data driven fixes* feature used by `dart fix`, see
+# https://dart.dev/tools/pub/data-driven-fixes. The fixes are tested by the
+# golden files in `test_fixes`: `dart fix test_fixes --compare-to-golden`.
+#
+# Methods of an extension are matched by the class they are called on, so it's
+# `inClass: FiatCurrency` (its subclasses match too), not `inExtension`. The
+# `uris` list every library that exports the method, since a transform is only
+# applied to the files that import one of them.
+version: 1
+transforms:
+  - title: "Replace with 'maybeFormat'"
+    date: 2026-12-31
+    element:
+      uris:
+        - "sealed_currencies.dart"
+        - "package:sealed_countries/sealed_countries.dart"
+        - "package:world_flags/world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: tryFormat
+      inClass: FiatCurrency
+    oneOf:
+      - if: "value == ''" # tryFormat() -> maybeFormat(null).
+        changes:
+          - kind: rename
+            newName: maybeFormat
+          - kind: addParameter
+            index: 0
+            name: value
+            style: required_positional
+            argumentValue:
+              expression: "null"
+      - if: "value != ''" # tryFormat(1, true) -> maybeFormat(1, isRtl: true).
+        changes:
+          - kind: rename
+            newName: maybeFormat
+          - kind: addParameter
+            index: 1
+            name: isRtl
+            style: optional_named
+            argumentValue:
+              expression: "{% isRtl %}"
+              requiredIf: "isRtl != ''"
+          - kind: removeParameter
+            index: 1
+    variables:
+      value:
+        kind: fragment
+        value: "arguments[0]"
+      isRtl:
+        kind: fragment
+        value: "arguments[1]"
+
+  # A method passed as a function (`map(currency.tryFormat)`) is a getter here.
+  - title: "Replace with 'maybeFormat'"
+    date: 2026-12-31
+    element:
+      uris:
+        - "sealed_currencies.dart"
+        - "package:sealed_countries/sealed_countries.dart"
+        - "package:world_flags/world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: tryFormat
+      inClass: FiatCurrency
+    changes:
+      - kind: rename
+        newName: maybeFormat

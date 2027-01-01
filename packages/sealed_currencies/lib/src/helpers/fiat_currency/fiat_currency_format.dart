@@ -16,16 +16,29 @@ extension FiatCurrencyFormat on FiatCurrency {
   static const _five = 0x35; // "5".
   static const _nine = 0x39; // "9".
 
-  /// If value is not `null` - formats the value as a string with
-  /// the currency symbol. Otherwise returns `null`.
+  /// If the [value] is not `null` - formats it as a string with the currency
+  /// symbol, the same way as [format] does. Otherwise returns `null`.
   ///
   /// When [isRtl] is `true`, the unit position is flipped to ensure correct
-  /// display in right-to-left locales. To round the value, call [format] with
-  /// its `fractionDigits` instead.
-  // This is limitation of Dart language + breaking change.
-  // ignore: prefer-named-boolean-parameters
-  String? tryFormat([num? maybeValue, bool isRtl = false]) =>
-      maybeValue == null ? null : format(maybeValue, isRtl: isRtl);
+  /// display in right-to-left locales. Pass [fractionDigits] to round the
+  /// [value], see [format] for details.
+  ///
+  /// Example usage:
+  ///
+  /// ```dart
+  /// import 'package:sealed_currencies/sealed_currencies.dart';
+  ///
+  /// void main() {
+  ///   const euro = FiatEur();
+  ///   assert(euro.maybeFormat(null) == null);
+  ///   assert(euro.maybeFormat(1234.5) == '€ 1.234,5');
+  ///   assert(euro.maybeFormat(1234.5, fractionDigits: 2) == '€ 1.234,50');
+  /// }
+  /// ```
+  String? maybeFormat(num? value, {bool isRtl = false, int? fractionDigits}) =>
+      value == null
+      ? null
+      : format(value, isRtl: isRtl, fractionDigits: fractionDigits);
 
   /// Adds the currency unit to a value.
   ///

@@ -4,11 +4,9 @@ import "../../interfaces/iso_standardized.dart";
 import "../../model/script/submodels/script.dart" show Script;
 import "iso_object_extension_type.dart";
 
-// TODO(tsinis): Hide this extension from the public API in the next major
-// version, together with making the `@Deprecated.subclass` classes `final`.
-// It is exported only because sealed_currencies and sealed_countries use
-// `assertNotEmpty`, `toInstancesString` and `fromIsoList`, but it also adds
-// these methods to every `Iterable` in the consumer's code.
+// Hidden from the public API, since it adds these methods to every `Iterable`.
+// The sealed_currencies and sealed_countries packages import it from `src`, so
+// renaming, moving or removing it (or its methods) is a breaking change.
 /// Extension on [Iterable] class to provide helper methods for working
 /// with Iterables.
 extension SealedWorldIterableExtension<T extends Object> on Iterable<T?> {
@@ -28,7 +26,7 @@ extension SealedWorldIterableExtension<T extends Object> on Iterable<T?> {
   ///
   /// Example:
   /// ```dart
-  /// import 'package:sealed_languages/sealed_languages.dart';
+  /// import 'package:sealed_languages/src/helpers/extensions/sealed_world_iterable_extension.dart';
   ///
   /// void main() {
   ///   final list = [1, null, 'hello', 2.5];

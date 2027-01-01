@@ -1,4 +1,4 @@
-import "package:sealed_languages/src/model/language_family/language_family.dart";
+import "package:sealed_languages/src/model/language_family/submodels/natural_language_family.dart";
 import "package:test/test.dart";
 
 void main() => group("$LanguageFamily", () {

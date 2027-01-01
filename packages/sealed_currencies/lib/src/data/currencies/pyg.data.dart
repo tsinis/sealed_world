@@ -17,6 +17,8 @@ final class FiatPyg extends FiatCurrency {
     : super(
         code: "PYG",
         name: "Paraguayan Guarani",
+        decimalMark: ",",
+        thousandsSeparator: ".",
         symbol: "₲",
         htmlEntity: "&#x20B2;",
         codeNumeric: "600",

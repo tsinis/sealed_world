@@ -1,9 +1,10 @@
 // ignore_for_file: avoid-referencing-subclasses
 
 import "../../../helpers/extensions/iso_object_extension_type.dart";
-import "../language_family.dart";
+import "../../../interfaces/named.dart";
 
 part "../../../data/natural_language_families.data.dart";
+part "../language_family.dart";
 
 /// A class that represents a family of natural languages.
 ///
@@ -12,7 +13,6 @@ part "../../../data/natural_language_families.data.dart";
 /// families include the Indo-European family (which includes languages like
 /// English, Spanish, French, and German) and the Sino-Tibetan family (which
 /// includes languages like Mandarin and Tibetan).
-// ignore: deprecated_subclass, it's TODO to address in the next major version.
 sealed class NaturalLanguageFamily extends LanguageFamily {
   /// Creates a new instance of the [NaturalLanguageFamily] class.
   ///

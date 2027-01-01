@@ -1,3 +1,59 @@
+## 4.0.0
+
+🎉 Fourth anniversary and new major release!
+
+BREAKING CHANGES
+
+- `tryFormat` of `FiatCurrency` was replaced with `maybeFormat`: its value is now required (but still nullable) and `isRtl` is a named parameter.
+
+Inherited from `sealed_languages` 4.0.0:
+
+- `LanguageFamily` and `WritingSystem` are now `final`, so they can no longer be extended or implemented (sub-classing was deprecated in 3.3.0).
+- `SealedWorldIterableExtension` (`fromIsoList`, `toInstancesString`, `toUniqueInstancesString` and `assertNotEmpty` on every `Iterable`) is no longer a part of the public API.
+
+Inherited from `l10n_currencies` 3.0.0 (only relevant if you use its mappers directly, or in a custom `mapper`):
+
+- `IsoLocaleMapper.map` was renamed to `translations` and is now an unmodifiable view, so changing it throws an `UnsupportedError`.
+- `IsoLocaleMapper.extract()` was removed.
+- `localize()` asserts (in debug builds only) that `mainLocale` and `fallbackLocale` are locale identifiers or keys of `other`.
+
+**Migration:**
+
+Update the package and run `dart fix --apply`, it replaces `tryFormat` with `maybeFormat` (and `map` of the mappers with `translations`):
+
+```dart
+// Before: currency.tryFormat(amount, true);
+currency.maybeFormat(amount, isRtl: true);
+
+// Before: currency.tryFormat();
+currency.maybeFormat(null);
+```
+
+The rest has to be migrated manually:
+
+- `dart fix` does not replace `tryFormat` called on the extension itself (`FiatCurrencyFormat(currency).tryFormat(amount)`).
+- For the changes inherited from the other packages, see the migration guides of [`sealed_languages`](https://pub.dev/packages/sealed_languages/changelog) and [`l10n_currencies`](https://pub.dev/packages/l10n_currencies/changelog).
+
+FIX
+
+- Fix the decimal mark and the thousands separator of [PYG](https://github.com/RubyMoney/money/pull/1263): `const FiatPyg().format(1500000)` returns `₲ 1.500.000` instead of `₲ 1,500,000`.
+- Fix the decimal mark and the thousands separator of PEN: `const FiatPen().format(1234.5)` returns `S/ 1,234.5` instead of `S/ 1.234,5`.
+- Fix the decimal mark, the thousands separator and the symbol position of [RSD](https://github.com/RubyMoney/money/pull/1124): `const FiatRsd().format(1234.5)` returns `1.234,5 РСД` instead of `РСД 1,234.5`. It also has more `alternateSymbols`.
+
+NEW FEATURES
+
+- `maybeFormat` of `FiatCurrency` takes an optional `fractionDigits`, as `format` does. It was not possible in `tryFormat`, since Dart does not allow optional positional and named parameters together.
+
+Inherited from `l10n_currencies` 3.0.0:
+
+- Mapper instances can be reused, so a custom `mapper` callback may return the `localize` method of the same instance every time.
+- `IsoLocaleMapper` has an `[]` operator that returns the value of a key.
+
+CHORE
+
+- Updated `sealed_languages` dependency to v4.0.0 and `l10n_currencies` dependency to v3.0.0.
+- The Dart SDK was bumped to v3.14.0, as required by `l10n_currencies` 3.0.0.
+
 ## 3.5.0
 
 > Last non-breaking release: deprecated members will be removed in the next version (December 2026).

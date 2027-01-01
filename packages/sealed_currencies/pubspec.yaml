@@ -1,4 +1,4 @@
-version: 3.5.0
+version: 4.0.0
 name: sealed_currencies
 description: Provides data for world currencies in the form of sealed classes.
 maintainer: Roman Cinis
@@ -27,7 +27,7 @@ environment:
 
 dependencies:
   l10n_currencies: ^3.0.0
-  sealed_languages: ^3.4.2
+  sealed_languages: ^4.0.0
 
 dev_dependencies:
   dart_code_metrics_presets: any # Constrained in the workspace pubspec.yaml

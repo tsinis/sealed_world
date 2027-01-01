@@ -5,8 +5,8 @@ import "../../../helpers/extensions/upper_case_iso_map_extension.dart";
 import "../../../helpers/script/script_json.dart";
 import "../../../interfaces/iso_standardized.dart";
 import "../../../interfaces/json_encodable.dart";
+import "../../../interfaces/named.dart";
 import "../../core/upper_case_iso_map.dart";
-import "../writing_system.dart";
 
 part "../../../data/scripts/adlm.data.dart";
 part "../../../data/scripts/afak.data.dart";
@@ -222,9 +222,9 @@ part "../../../data/scripts/zsym.data.dart";
 part "../../../data/scripts/zxxx.data.dart";
 part "../../../data/scripts/zyyy.data.dart";
 part "../../../data/scripts/zzzz.data.dart";
+part "../writing_system.dart";
 
 /// A sealed class that represents a script used in writing systems.
-// ignore: deprecated_subclass, it's TODO to address in the next major version.
 sealed class Script extends WritingSystem
     implements
         IsoStandardized<String>,
