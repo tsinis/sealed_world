@@ -34,9 +34,6 @@ final class _TestFlag implements DecoratedFlagInterface {
 
   @override
   final Widget? flagChild;
-
-  @override
-  Widget? get child => flagChild;
 }
 
 void main() => group("$DecoratedFlagInterface", () {
@@ -58,6 +55,5 @@ void main() => group("$DecoratedFlagInterface", () {
     expect(flag.height, 100);
     expect(flag.width, 150);
     expect(flag.flagChild, isA<SizedBox>());
-    expect(flag.child, isA<SizedBox>());
   });
 });

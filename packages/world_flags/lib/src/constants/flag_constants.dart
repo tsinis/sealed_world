@@ -10,43 +10,22 @@
 ///
 /// Example usage:
 /// ```dart
-/// import 'package:material_ui/material_ui.dart';
+/// import 'package:flutter/widgets.dart';
 /// import 'package:world_flags/world_flags.dart';
 ///
-/// class FlagAspectRatioSlider extends StatefulWidget {
-///   const FlagAspectRatioSlider({super.key});
+/// Widget buildFlag(double aspectRatio) => CountryFlag.simplified(
+///   const CountryCze(),
+///   aspectRatio: aspectRatio.clamp(
+///     FlagConstants.minAspectRatio,
+///     FlagConstants.maxAspectRatio,
+///   ),
+/// );
 ///
-///   @override
-/// State<FlagAspectRatioSlider> createState() => _FlagAspectRatioSliderState();
-/// }
-///
-/// class _FlagAspectRatioSliderState extends State<FlagAspectRatioSlider> {
-///   double _currentAspectRatio = FlagConstants.defaultAspectRatio;
-///
-///   @override
-///   Widget build(BuildContext context) => Column(
-///     mainAxisAlignment: MainAxisAlignment.center,
-///     children: [
-///       Text('Aspect Ratio: ${_currentAspectRatio.toStringAsFixed(2)}'),
-///       Slider(
-///         value: _currentAspectRatio,
-///         min: FlagConstants.minAspectRatio,
-///         max: FlagConstants.maxAspectRatio,
-///         divisions: 100,
-///         label: _currentAspectRatio.toStringAsFixed(2),
-///         onChanged: (value) => setState(() => _currentAspectRatio = value),
-///       ),
-///     ],
-///   );
-/// }
-///
-/// void main() {
-///   // Tearoff reference keeps the class reachable from main.
-///   // ignore: unnecessary_statements
-///   FlagAspectRatioSlider.new;
-/// }
+/// void main() => runApp(
+///   Center(child: buildFlag(FlagConstants.defaultAspectRatio)),
+/// );
 /// ```
-sealed class FlagConstants {
+sealed class const FlagConstants() {
   /// The default aspect ratio for flags.
   ///
   /// This value is used as the standard aspect ratio for most flags. The

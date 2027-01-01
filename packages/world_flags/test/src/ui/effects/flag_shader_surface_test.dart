@@ -2,7 +2,6 @@ import "package:flutter/foundation.dart";
 import "package:flutter/rendering.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/helpers/extensions/basic_flag_extension_copy_with.dart";
 import "package:world_flags/src/helpers/extensions/flag_properties_copy_with.dart";
@@ -20,11 +19,12 @@ import "../../../helpers/extensions/golden_widget_tester_extension.dart";
 import "../../../helpers/fake_flag_shader_delegate.dart";
 import "../../../helpers/flag_paint.dart";
 import "../../../helpers/straight_pixels.dart";
+import "../../../helpers/test_app.dart";
 
 void main() => group("$FlagShaderSurface", () {
   testWidgets("renders CustomPaint for shader flags", (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: FlagShaderSurface(CountryUsa())),
+      const TestApp(home: FlagShaderSurface(CountryUsa())),
     );
     await tester.pump();
     expect(
@@ -39,7 +39,7 @@ void main() => group("$FlagShaderSurface", () {
   testWidgets("renders orElse when item not found", (tester) async {
     const testWidget = FlutterLogo(key: Key("orElse"));
     await tester.pumpWidget(
-      const MaterialApp(
+      const TestApp(
         home: FlagShaderSurface(FiatEur(), map: {}, orElse: testWidget),
       ),
     );
@@ -51,7 +51,7 @@ void main() => group("$FlagShaderSurface", () {
       FlagProperties([ColorsProperties(Color(0xFFFF0000))]),
     );
     await tester.pumpWidget(
-      const MaterialApp(
+      const TestApp(
         home: FlagShaderSurface(
           CountryUsa(),
           alternativeMap: {CountryUsa(): customFlag},
@@ -63,7 +63,7 @@ void main() => group("$FlagShaderSurface", () {
 
   testWidgets("applies custom dimensions", (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      const TestApp(
         home: FlagShaderSurface(CountryUsa(), width: 200, height: 120),
       ),
     );
@@ -81,9 +81,7 @@ void main() => group("$FlagShaderSurface", () {
 
   testWidgets("applies custom aspect ratio", (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: FlagShaderSurface(CountryUsa(), aspectRatio: 1.5),
-      ),
+      const TestApp(home: FlagShaderSurface(CountryUsa(), aspectRatio: 1.5)),
     );
     final aspectRatio = tester.widget<AspectRatio>(
       find
@@ -137,12 +135,12 @@ void main() => group("$FlagShaderSurface", () {
       options: const FlagShaderOptions(waveAmplitude: 0.05),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      TestApp(
         home: FlagShaderSurface(const CountryUsa(), shader: defaultShader),
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
+      TestApp(
         home: FlagShaderSurface(const CountryUsa(), shader: customShader),
       ),
     );
@@ -154,7 +152,7 @@ void main() => group("$FlagShaderSurface", () {
   testWidgets("uses external shader when provided", (tester) async {
     final shader = WavedFlagShaderDelegate(vsync: tester);
     await tester.pumpWidget(
-      MaterialApp(home: FlagShaderSurface(const CountryUsa(), shader: shader)),
+      TestApp(home: FlagShaderSurface(const CountryUsa(), shader: shader)),
     );
     expect(find.byType(FlagShaderSurface), findsOneWidget);
     shader.dispose();
@@ -162,7 +160,7 @@ void main() => group("$FlagShaderSurface", () {
 
   testWidgets("reuses painter when delegate unchanged", (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: FlagShaderSurface(CountryUsa())),
+      const TestApp(home: FlagShaderSurface(CountryUsa())),
     );
     await tester.pump();
     final firstPaint = tester.widget<CustomPaint>(
@@ -174,7 +172,7 @@ void main() => group("$FlagShaderSurface", () {
           .first,
     );
     await tester.pumpWidget(
-      const MaterialApp(home: FlagShaderSurface(CountryUsa())),
+      const TestApp(home: FlagShaderSurface(CountryUsa())),
     );
     final secondPaint = tester.widget<CustomPaint>(
       find

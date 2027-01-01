@@ -41,7 +41,6 @@ extension BasicFlagExtensionCopyWith<T extends BasicFlag> on T {
   /// - [width]: The width of the flag. If `null`, the width from the flag theme
   ///   is used. Pass a negative value to reset it to `null`.
   /// - [flagChild]: A widget to display in the foreground of the flag.
-  /// - [child]: Deprecated, use [flagChild] instead.
   /// - [semanticLabel]: A description of the flag for accessibility.
   /// - [key]: The key for the widget.
   BasicFlag copyWith({
@@ -58,7 +57,6 @@ extension BasicFlagExtensionCopyWith<T extends BasicFlag> on T {
     double? height,
     double? width,
     Widget? flagChild,
-    @Deprecated("Use flagChild instead.") Widget? child,
     String? semanticLabel,
     Key? key,
   }) => BasicFlag(
@@ -79,7 +77,7 @@ extension BasicFlagExtensionCopyWith<T extends BasicFlag> on T {
     height: (height?.isNegative ?? false) ? null : (height ?? this.height),
     width: (width?.isNegative ?? false) ? null : (width ?? this.width),
     key: key ?? this.key,
-    flagChild: flagChild ?? child ?? this.flagChild,
+    flagChild: flagChild ?? this.flagChild,
     semanticLabel: semanticLabel ?? this.semanticLabel,
   );
 

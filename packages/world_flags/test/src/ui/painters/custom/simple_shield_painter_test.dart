@@ -1,7 +1,3 @@
-// The deprecated constructors are the subject here, so they are used on
-// purpose and the divider drawing they select has to stay covered.
-// ignore_for_file: deprecated_member_use_from_same_package
-
 import "package:flutter/rendering.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:world_flags/src/model/elements/custom_elements_properties.dart";
@@ -56,25 +52,6 @@ void main() {
       ).paintFlagElements(outlined, size);
 
       expect(outlined.ops[#drawPath], (plain.ops[#drawPath] ?? 0) + 1);
-    });
-
-    test("crosses the shield when dividers are asked for", () {
-      for (final painter in [
-        SimpleShieldPainter.withDividers(properties, size.aspectRatio),
-        SimpleShieldPainter.outlinedWithDividers(properties, size.aspectRatio),
-        UnionJackPainter.halfWithDividers(properties, size.aspectRatio),
-      ]) {
-        final canvas = RecordingCanvas();
-
-        painter.paintFlagElements(canvas, size);
-
-        expect(
-          canvas.ops[#drawLine],
-          2,
-          reason: "$painter halves the shield both ways.",
-        );
-        expect(canvas.openSaves, isZero, reason: "$painter balances its saves");
-      }
     });
   });
 

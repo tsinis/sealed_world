@@ -1,0 +1,23 @@
+import "package:flutter/widgets.dart";
+import "package:world_flags/world_flags.dart";
+
+const text = Text("Child");
+
+const theme = DecoratedFlagData(height: 20, flagChild: text);
+const small = DecoratedFlagData.small();
+const customSmall = DecoratedFlagData.small(height: 24, flagChild: text);
+const fallback = DecoratedFlagData();
+
+DecoratedFlagData? between(DecoratedFlagData? a, DecoratedFlagData? b) =>
+    DecoratedFlagData.lerp(a, b, 0.5);
+
+void main() {
+  print(theme.copyWith(flagChild: text));
+  print(theme.flagChild);
+  print(theme.aspectRatio);
+  print([small, customSmall, fallback, between(theme, small)]);
+
+  const flag = CountryFlag.simplified(CountryDeu());
+  print(flag.toData());
+  print(flag.toData(flagChild: text));
+}

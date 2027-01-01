@@ -1,4 +1,4 @@
-version: 3.7.0
+version: 4.0.0
 name: world_flags
 description: The first and only collection of declaratively defined world flags. No assets.
 maintainer: Roman Cinis
@@ -34,8 +34,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Material is no longer a part of Flutter SDK (deprecated in Flutter 3.50).
-  material_ui: ^1.11.0 # Only for the deprecated FlagThemeData (ThemeExtension).
   sealed_countries: ^4.0.0
 
 dev_dependencies:

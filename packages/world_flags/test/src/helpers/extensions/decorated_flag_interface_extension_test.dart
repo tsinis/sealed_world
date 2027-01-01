@@ -37,7 +37,7 @@ void main() => group("DecoratedFlagInterfaceExtension", () {
     });
   });
 
-  group("toData and toThemeData", () {
+  group("toData", () {
     test("toData converts properties to DecoratedFlagData", () {
       const original = IsoFlag(
         FiatEur(),
@@ -58,17 +58,6 @@ void main() => group("DecoratedFlagInterfaceExtension", () {
       expect(data.decorationPosition, original.decorationPosition);
       expect(data.padding, original.padding);
       expect(data.flagChild, isNull);
-
-      // Testing backward compatibility for deprecated toThemeData.
-      // ignore: deprecated_member_use_from_same_package
-      final legacyData = original.toThemeData();
-      expect(legacyData.height, original.height);
-      expect(legacyData.width, original.width);
-      expect(legacyData.aspectRatio, original.aspectRatio);
-      expect(legacyData.decoration, original.decoration);
-      expect(legacyData.decorationPosition, original.decorationPosition);
-      expect(legacyData.padding, original.padding);
-      expect(legacyData.flagChild, isNull);
     });
 
     test("toData overrides flagChild when provided", () {

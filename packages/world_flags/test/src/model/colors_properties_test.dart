@@ -1,20 +1,19 @@
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show Colors;
 import "package:world_flags/src/model/colors_properties.dart";
 
 void main() => group("$ColorsProperties", () {
   const ratio = 1;
-  const color = Colors.blue;
+  const color = Color(0xFF2196F3);
   const invalidRatio = -ratio;
 
   test(
     "toString",
     () => expect(
       const ColorsProperties(color).toString(),
-      "$ColorsProperties(MaterialColor(primary value: Color(alpha: 1.0000, "
+      "$ColorsProperties(Color(alpha: 1.0000, "
       "red: 0.1294, green: 0.5882, blue: 0.9529, colorSpace: "
-      "ColorSpace.sRGB)), ratio: 1)",
+      "ColorSpace.sRGB), ratio: 1)",
     ),
   );
 

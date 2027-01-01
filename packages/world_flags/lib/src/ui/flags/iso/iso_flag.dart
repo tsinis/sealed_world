@@ -66,8 +66,6 @@ class IsoFlag<T extends IsoStandardized, F extends BasicFlag>
     super.decorationPosition,
     super.padding,
     super.flagChild,
-    @Deprecated("Use flagChild instead. Will be removed in next major version.")
-    super.child,
     this.semanticLabel,
     super.key,
   });
@@ -116,7 +114,7 @@ class IsoFlag<T extends IsoStandardized, F extends BasicFlag>
   // ignore: avoid-long-functions, a lot of properties to show.
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    const theme = "not provided, using value from FlagThemeData or";
+    const theme = "not provided, using value from FlagTheme or";
     const ifNull = "$theme null, if theme is also not provided";
 
     properties

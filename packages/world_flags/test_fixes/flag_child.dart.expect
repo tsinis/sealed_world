@@ -1,0 +1,40 @@
+import "package:flutter/widgets.dart";
+import "package:world_flags/world_flags.dart";
+
+const text = Text("Child");
+const properties = FlagProperties([ColorsProperties(Color(0xff000000))]);
+const map = <WorldCountry, BasicFlag>{};
+
+const basic = BasicFlag(properties, flagChild: text);
+const iso = IsoFlag(CountryDeu(), map, flagChild: text);
+const dual = DualFlag(CountryDeu(), map, flagChild: text);
+const simplified = CountryFlag.simplified(CountryDeu(), flagChild: text);
+const custom = CountryFlag.custom(CountryDeu(), map, flagChild: text);
+const language = LanguageFlag.fromFlagMap(LangEng(), flagChild: text);
+const currency = CurrencyFlag.fromFlagMap(FiatEur(), flagChild: text);
+
+void main() {
+  const DecoratedFlagInterface decorated = basic;
+  const DecoratedFlagWidget widget = basic;
+  const data = DecoratedFlagData(flagChild: text);
+
+  print(decorated.flagChild);
+  print(widget.flagChild);
+  print(data.flagChild);
+  print(basic.flagChild);
+  print(iso.flagChild);
+  print(dual.flagChild);
+  print(simplified.flagChild);
+  print(language.flagChild);
+  print(currency.flagChild);
+
+  print(basic.copyWith(flagChild: text));
+  print(iso.copyWith(flagChild: text));
+  print(dual.copyWith(flagChild: text));
+  print(simplified.copyWith(flagChild: text));
+  print(language.copyWith(flagChild: text));
+  print(currency.copyWith(flagChild: text));
+
+  // The subtree of the theme is not the child of a flag.
+  print(const FlagTheme(data: data, child: text).child);
+}

@@ -5,7 +5,7 @@ description: >-
   assets using the world_flags package. Use when displaying country flags
   with CountryFlag, language flags with LanguageFlag, currency flags with
   CurrencyFlag, customizing flag shapes, sizes, decorations, aspect ratios,
-  or configuring ambient flag styling with FlagThemeData.
+  or configuring ambient flag styling with FlagTheme.
 ---
 
 # World Flag Widgets with world_flags
@@ -17,7 +17,7 @@ Guidelines and examples for displaying and styling declaratively drawn, asset-fr
 Add the package to the Flutter project:
 
 ```console
-flutter pub add world_flags material_ui
+flutter pub add world_flags
 ```
 
 Then import the library:
@@ -25,6 +25,8 @@ Then import the library:
 ```dart
 import 'package:world_flags/world_flags.dart';
 ```
+
+The package needs only the widgets layer of Flutter, so it works with any design library (`MaterialApp`, `CupertinoApp`) or without one (`WidgetsApp`).
 
 The package requires no PNG, SVG, or asset bundles — every flag is rendered as a vector `CustomPainter`. It re-exports `package:sealed_countries/sealed_countries.dart` (`WorldCountry`, `FiatCurrency`, `NaturalLanguage`), providing full access to ISO models.
 
@@ -60,7 +62,7 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
     height: 24,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(4),
-      border: Border.all(color: Colors.black12, width: 0.5),
+      border: Border.all(color: const Color(0x1F000000), width: 0.5),
     ),
   )
   ```
@@ -71,7 +73,7 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
 
 - **Always construct flags as `const` where possible**: Every flag is a `CustomPainter`, and `const` widgets let Flutter skip rebuilding and repainting them. All ISO models are const (`CountryDeu()`, `LangEng()`), so `const CountryFlag.simplified(CountryDeu(), height: 24)` is usually achievable. Keep the country list itself `const` too.
 - **Do not add `RepaintBoundary` by reflex in scrolling lists**: `ListView.builder` and `GridView.builder` use a `SliverChildBuilderDelegate`, whose `addRepaintBoundaries` already defaults to `true`, so each flag is isolated for free. Add one manually only where that is absent — a custom delegate passing `addRepaintBoundaries: false`, or a flag repainting inside a hand-built scrolling widget.
-- **Prefer `FlagThemeData` over per-widget decorations in lists**: One ambient decoration avoids allocating an identical `BoxDecoration` per row.
+- **Prefer `FlagTheme` over per-widget decorations in lists**: One ambient decoration avoids allocating an identical `BoxDecoration` per row.
 
 ### App-Wide Flag Theming (`FlagTheme`)
 
@@ -83,32 +85,37 @@ The package requires no PNG, SVG, or asset bundles — every flag is rendered as
       height: 18,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
     ),
-    child: MaterialApp(
+    child: WidgetsApp( // Or MaterialApp, CupertinoApp, etc.
       ...
     ),
   )
   ```
 
 - **Flag widgets inherit ambient properties**: When `height`, `width`, or `decoration` are omitted on `CountryFlag`, they fall back to the ambient `FlagTheme` in the widget tree.
+- **Small flags**: `DecoratedFlagData.small()` is a ready-made theme with a height of 18 and a border radius of 4.
+- **Foreground widget**: Pass it as `flagChild` (of a flag or `DecoratedFlagData`). The `child` of `FlagTheme` is the widget subtree, flags have no `child`.
 
 ## Examples
 
 ### 1. Basic Country Flag
 
 ```dart
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:world_flags/world_flags.dart';
 
 class FlagTile extends StatelessWidget {
   const FlagTile({super.key});
 
   @override
-  Widget build(BuildContext context) => const ListTile(
-    leading: CountryFlag.simplified(
-      CountryDeu(),
-      height: 28,
-    ),
-    title: Text('Germany'),
+  Widget build(BuildContext context) => const Row(
+    spacing: 12,
+    children: [
+      CountryFlag.simplified(
+        CountryDeu(),
+        height: 28,
+      ),
+      Text('Germany'),
+    ],
   );
 }
 ```
@@ -116,7 +123,7 @@ class FlagTile extends StatelessWidget {
 ### 2. Rounded and Circular Flags
 
 ```dart
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:world_flags/world_flags.dart';
 
 Widget buildFlagBadges() => Row(
@@ -127,7 +134,7 @@ Widget buildFlagBadges() => Row(
       height: 32,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.black26, width: 0.5),
+        border: Border.all(color: const Color(0x42000000), width: 0.5),
       ),
     ),
     const SizedBox(width: 12),
@@ -144,7 +151,7 @@ Widget buildFlagBadges() => Row(
 ### 3. Language and Currency Dual Flags
 
 ```dart
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:world_flags/world_flags.dart';
 
 Widget buildLocaleSelectors() => Row(
@@ -167,7 +174,7 @@ Widget buildLocaleSelectors() => Row(
 ### 4. Overriding Aspect Ratios for Uniform Grids
 
 ```dart
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:world_flags/world_flags.dart';
 
 class FlagGrid extends StatelessWidget {
@@ -205,7 +212,7 @@ class FlagGrid extends StatelessWidget {
 ### 5. App-Wide Flag Theming
 
 ```dart
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:world_flags/world_flags.dart';
 
 Widget buildApp() => FlagTheme(
@@ -213,12 +220,11 @@ Widget buildApp() => FlagTheme(
     height: 18,
     decoration: BoxDecoration(borderRadius: BorderRadius.circular(4)),
   ),
-  child: MaterialApp(
-    home: const Scaffold(
-      body: Center(
-        // Automatically receives 18 px height and 4 px border radius from theme
-        child: CountryFlag.simplified(CountryMex()),
-      ),
+  child: WidgetsApp(
+    color: const Color(0xFFFFFFFF),
+    builder: (_, _) => const Center(
+      // Automatically receives 18 px height and 4 px border radius from theme
+      child: CountryFlag.simplified(CountryMex()),
     ),
   ),
 );

@@ -9,7 +9,7 @@ import "../interfaces/decorated_flag_interface.dart";
 /// Implements [DecoratedFlagInterface] to provide consistent visual properties
 /// across flag widgets and flag themes.
 @immutable
-class DecoratedFlagData implements DecoratedFlagInterface {
+final class DecoratedFlagData implements DecoratedFlagInterface {
   /// Creates a new [DecoratedFlagData] instance.
   ///
   /// - [aspectRatio]: The aspect ratio of the flag.
@@ -26,6 +26,35 @@ class DecoratedFlagData implements DecoratedFlagInterface {
     this.decorationPosition,
     this.padding,
     this.height,
+    this.width,
+    this.flagChild,
+  }) : assert(height == null || height > 0, "`height` must be greater than 0"),
+       assert(width == null || width > 0, "`width` must be greater than 0"),
+       assert(
+         aspectRatio == null || aspectRatio > 0,
+         "`aspectRatio` must be greater than 0",
+       );
+
+  /// Creates a new [DecoratedFlagData] instance with the defaults of small
+  /// flags with rounded corners (i.e. in the tiles of a list).
+  ///
+  /// - [aspectRatio]: The aspect ratio of the flag.
+  /// - [decoration]: The decoration to paint around/behind the flag, defaults to
+  ///   a border radius of 4.
+  /// - [decorationPosition]: The position of the decoration.
+  /// - [padding]: The padding around the flag.
+  /// - [height]: The height of the flag, defaults to 18.
+  /// - [width]: The width of the flag.
+  /// - [flagChild]: An optional widget to display in the foreground of the
+  ///   flag.
+  const new small({
+    this.aspectRatio,
+    this.decoration = const BoxDecoration(
+      borderRadius: BorderRadius.all(Radius.circular(4)),
+    ),
+    this.decorationPosition,
+    this.padding,
+    this.height = 18,
     this.width,
     this.flagChild,
   }) : assert(height == null || height > 0, "`height` must be greater than 0"),
@@ -55,13 +84,6 @@ class DecoratedFlagData implements DecoratedFlagInterface {
 
   @override
   final Widget? flagChild;
-
-  @Deprecated(
-    "Use flagChild instead. This resolves a naming collision with "
-    "InheritedTheme.child. Will be removed in next major version.",
-  )
-  @override
-  Widget? get child => flagChild;
 
   /// Creates a copy of this [DecoratedFlagData] with the given fields replaced.
   ///

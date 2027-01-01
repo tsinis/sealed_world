@@ -3,7 +3,6 @@ import "dart:ui";
 import "package:flutter/scheduler.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show Colors;
 import "package:world_flags/src/ui/effects/flag_shader_options.dart";
 import "package:world_flags/src/ui/effects/waved_flag_shader_delegate.dart";
 
@@ -61,7 +60,7 @@ void main() => group("$WavedFlagShaderDelegate", () {
     final recorder = PictureRecorder();
     Canvas(recorder).drawRect(
       const Rect.fromLTWH(0, 0, 100, 100),
-      Paint()..color = Colors.red,
+      Paint()..color = const Color(0xFFF44336),
     );
     final picture = recorder.endRecording();
     final image = await picture.toImage(100, 100);
@@ -104,7 +103,7 @@ void main() => group("$WavedFlagShaderDelegate", () {
     final recorder = PictureRecorder();
     Canvas(recorder).drawRect(
       const Rect.fromLTWH(0, 0, 10, 10),
-      Paint()..color = Colors.green,
+      Paint()..color = const Color(0xFF4CAF50),
     );
     final picture = recorder.endRecording();
     final testImage = await picture.toImage(10, 10);
@@ -147,7 +146,7 @@ void main() => group("$WavedFlagShaderDelegate", () {
     final recorder = PictureRecorder();
     Canvas(recorder).drawRect(
       const Rect.fromLTWH(0, 0, 100, 100),
-      Paint()..color = Colors.blue,
+      Paint()..color = const Color(0xFF2196F3),
     );
     final picture = recorder.endRecording();
     final testImage = await picture.toImage(100, 100);
@@ -230,7 +229,7 @@ void main() => group("$WavedFlagShaderDelegate", () {
     final recorder = PictureRecorder(); // Create a test image.
     Canvas(recorder).drawRect(
       const Rect.fromLTWH(0, 0, 10, 10),
-      Paint()..color = Colors.green,
+      Paint()..color = const Color(0xFF4CAF50),
     );
     final picture = recorder.endRecording();
     final testImage = await picture.toImage(10, 10);

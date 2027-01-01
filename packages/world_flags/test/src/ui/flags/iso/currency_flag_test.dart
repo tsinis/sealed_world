@@ -1,6 +1,5 @@
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/model/colors_properties.dart";
 import "package:world_flags/src/model/flag_properties.dart";
@@ -8,13 +7,14 @@ import "package:world_flags/src/ui/flags/basic_flag.dart";
 import "package:world_flags/src/ui/flags/iso/currency_flag.dart";
 
 import "../../../../helpers/extensions/golden_widget_tester_extension.dart";
+import "../../../../helpers/test_app.dart";
 
 void main() => group("$CurrencyFlag", () {
   testWidgets("renders single flag for currency with no secondary country", (
     tester,
   ) async {
     const flag = CurrencyFlag.fromFlagMap(FiatAfn());
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsNothing);
   });
@@ -23,7 +23,7 @@ void main() => group("$CurrencyFlag", () {
     tester,
   ) async {
     const flag = CurrencyFlag.fromFlagMap(FiatEur());
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsOneWidget);
   });
@@ -38,7 +38,7 @@ void main() => group("$CurrencyFlag", () {
       FiatUsd(),
       alternativeMap: alternativeMap,
     );
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsOneWidget);
   });
@@ -55,7 +55,7 @@ void main() => group("$CurrencyFlag", () {
       clipBehavior: .hardEdge,
     );
 
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     final clipPath = tester.widget<ClipPath>(find.byType(ClipPath));
     expect(clipPath.clipBehavior, Clip.hardEdge);

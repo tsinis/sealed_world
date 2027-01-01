@@ -40,7 +40,7 @@ import "stripe_orientation.dart";
 /// - [baseElementType]: The type of the flag, used to determine the shape
 /// or element.
 @immutable
-class FlagProperties {
+final class FlagProperties {
   /// Creates a new instance of [FlagProperties].
   ///
   /// The [stripeColors] parameter is required and specifies the colors of the

@@ -24,7 +24,7 @@ import "package:flutter/foundation.dart" show immutable, visibleForTesting;
 /// - [color]: The color of the element.
 /// - [ratio]: The ratio associated with the color.
 @immutable
-class ColorsProperties {
+final class ColorsProperties {
   /// Creates a new instance of [ColorsProperties].
   ///
   /// The [color] parameter is required and specifies the color of the element.

@@ -12,12 +12,12 @@ import "elements_properties.dart";
 /// Example usage:
 /// ```dart
 /// import 'package:world_flags/world_flags.dart';
-/// import 'package:material_ui/material_ui.dart';
+/// import 'package:flutter/widgets.dart';
 ///
 /// void main() {
 ///   const customProps = CustomElementsProperties(
-///     Colors.red,
-///     otherColors: [Colors.blue, Colors.green],
+///     Color(0xFFFF0000),
+///     otherColors: [Color(0xFF0000FF), Color(0xFF00FF00)],
 ///     offset: Offset(10, 20),
 ///     heightFactor: 0.5,
 ///     widthFactor: 0.5,
@@ -36,7 +36,7 @@ import "elements_properties.dart";
 /// - [heightFactor]: The height factor of the element.
 /// - [widthFactor]: The width factor of the element.
 /// - [angle]: The rotation angle of the element.
-class CustomElementsProperties extends ElementsProperties {
+final class CustomElementsProperties extends ElementsProperties {
   /// Creates a new instance of [CustomElementsProperties].
   ///
   /// The [mainColor] parameter is required and specifies the primary color of

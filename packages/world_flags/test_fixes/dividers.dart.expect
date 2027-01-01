@@ -1,0 +1,15 @@
+import "package:world_flags/world_flags.dart";
+
+const flag = BasicFlag(
+  flagGbrProperties,
+  elementsBuilder: UnionJackPainter.halfWithoutOutline,
+);
+
+void main() => print([
+  SimpleShieldPainter.outlinedWithoutDividers([], 1),
+  SimpleShieldPainter.withoutDividers([], 1),
+  UnionJackPainter.halfWithoutOutline([], 1),
+  SimpleShieldPainter.outlinedWithoutDividers,
+  SimpleShieldPainter.withoutDividers,
+  flag,
+]);

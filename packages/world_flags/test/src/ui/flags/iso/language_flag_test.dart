@@ -1,6 +1,5 @@
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/model/colors_properties.dart";
 import "package:world_flags/src/model/flag_properties.dart";
@@ -8,13 +7,14 @@ import "package:world_flags/src/ui/flags/basic_flag.dart";
 import "package:world_flags/src/ui/flags/iso/language_flag.dart";
 
 import "../../../../helpers/extensions/golden_widget_tester_extension.dart";
+import "../../../../helpers/test_app.dart";
 
 void main() => group("$LanguageFlag", () {
   testWidgets("renders single flag for language with no secondary country", (
     tester,
   ) async {
     const flag = LanguageFlag.fromFlagMap(LangJpn());
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsNothing);
   });
@@ -23,7 +23,7 @@ void main() => group("$LanguageFlag", () {
     tester,
   ) async {
     const flag = LanguageFlag.fromFlagMap(LangEng());
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsOneWidget);
   });
@@ -38,7 +38,7 @@ void main() => group("$LanguageFlag", () {
       LangDeu(),
       alternativeMap: alternativeMap,
     );
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsOneWidget);
   });
@@ -54,7 +54,7 @@ void main() => group("$LanguageFlag", () {
       alternativeMap: alternativeMap,
       clipBehavior: Clip.hardEdge,
     );
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     final clipPath = tester.widget<ClipPath>(find.byType(ClipPath));
     expect(clipPath.clipBehavior, Clip.hardEdge);

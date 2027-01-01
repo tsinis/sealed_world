@@ -8,3 +8,4 @@ example/benchmarks/**
 example/.vscode/**
 example/.fvmrc
 doc/example.gif
+test_fixes/**

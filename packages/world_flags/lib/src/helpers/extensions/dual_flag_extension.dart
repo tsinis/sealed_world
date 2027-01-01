@@ -30,7 +30,6 @@ extension DualFlagExtension<T extends IsoStandardized, F extends BasicFlag>
   /// - [clipSecondary]: Whether to clip the secondary flag or the primary flag.
   /// - [clipBehavior]: The clip behavior for the split edge.
   /// - [flagChild]: A widget to display in the foreground of the flag.
-  /// - [child]: Deprecated, use [flagChild] instead.
   /// - [semanticLabel]: A description of the flag for accessibility.
   /// - [key]: The key for the widget.
   DualFlag<T, F> copyWith({
@@ -49,7 +48,6 @@ extension DualFlagExtension<T extends IsoStandardized, F extends BasicFlag>
     bool? clipSecondary,
     Clip? clipBehavior,
     Widget? flagChild,
-    @Deprecated("Use flagChild instead.") Widget? child,
     String? semanticLabel,
     Key? key,
   }) => DualFlag<T, F>(
@@ -70,7 +68,7 @@ extension DualFlagExtension<T extends IsoStandardized, F extends BasicFlag>
     shader: shader ?? this.shader,
     splitAngle: splitAngle ?? this.splitAngle,
     width: (width?.isNegative ?? false) ? null : (width ?? this.width),
-    flagChild: flagChild ?? child ?? this.flagChild,
+    flagChild: flagChild ?? this.flagChild,
     semanticLabel: semanticLabel ?? this.semanticLabel,
   );
 }
