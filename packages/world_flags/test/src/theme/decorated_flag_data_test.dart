@@ -1,5 +1,4 @@
 // ignore_for_file: avoid-duplicate-test-assertions
-// ignore_for_file: deprecated_member_use_from_same_package
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:world_flags/src/theme/decorated_flag_data.dart";
@@ -37,9 +36,40 @@ void main() {
       flagChild: Text("flag"),
     );
 
-    test("child getter returns flagChild", () {
-      expect(data1.child, equals(data1.flagChild));
-      expect(data3.child, equals(data3.flagChild));
+    test("small has the defaults of small flags", () {
+      const small = DecoratedFlagData.small();
+
+      expect(small.height, 18);
+      expect(
+        small.decoration,
+        const BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(4))),
+      );
+      expect(small, const DecoratedFlagData.small().copyWith());
+      expect(small.copyWith(height: -1, clearDecoration: true).height, isNull);
+      expect(
+        small.copyWith(height: -1, clearDecoration: true),
+        const DecoratedFlagData(),
+      );
+    });
+
+    test("small overrides its defaults", () {
+      const small = DecoratedFlagData.small(
+        aspectRatio: 1.5,
+        decoration: BoxDecoration(color: Color(0xFF000000)),
+        decorationPosition: DecorationPosition.background,
+        padding: EdgeInsets.all(8),
+        height: 100,
+        width: 150,
+        flagChild: childWidget,
+      );
+
+      expect(small, data1);
+      expect(() => DecoratedFlagData.small(height: 0), throwsAssertionError);
+      expect(() => DecoratedFlagData.small(width: 0), throwsAssertionError);
+      expect(
+        () => DecoratedFlagData.small(aspectRatio: 0),
+        throwsAssertionError,
+      );
     });
 
     test("constructor throws assertion for invalid dimensions", () {

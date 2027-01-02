@@ -1,3 +1,74 @@
+## 4.0.0
+
+🎉 New major release without Material!
+
+BREAKING CHANGES
+
+- The deprecated `child` of all flags, `DecoratedFlagInterface` and `DecoratedFlagWidget` (the parameter of their constructors and `copyWith` methods, and the getter) was removed, use `flagChild`.
+- The deprecated `FlagThemeData` (the Material `ThemeExtension`) was removed with `toThemeData()`, use `FlagTheme` with `DecoratedFlagData` and `toData()`. Flags no longer read anything from the `ThemeData.extensions`.
+- `FlagTheme.fallbackResolvers` and `FlagTheme.debugResetFallbackResolvers` were removed, so `context.flagTheme`, `FlagTheme.of` and `FlagTheme.maybeOf` only return the data of the closest `FlagTheme`.
+- The deprecated `StarFlag`, `MoonFlag`, `EllipseFlag`, `RectangleFlag`, `TriangleFlag` and `MultiElementFlag` were removed, use `BasicFlag`.
+- The deprecated `SimpleShieldPainter.withDividers`, `SimpleShieldPainter.outlinedWithDividers` and `UnionJackPainter.halfWithDividers` were removed. No flag of the package used them.
+- `DecoratedFlagData`, `FlagProperties`, `ColorsProperties`, `CustomElementsProperties` and `FlagShaderOptions` are now `final`, so they can no longer be extended or implemented. New fields can be added to them without a breaking change now.
+- The package no longer depends on [material_ui](https://pub.dev/packages/material_ui). If you use it in your app, add it to your own `pubspec.yaml`.
+- Includes the breaking changes of the underlying Dart packages, see the changelogs of [`sealed_countries`](https://pub.dev/packages/sealed_countries/changelog) 4.0.0, [`sealed_currencies`](https://pub.dev/packages/sealed_currencies/changelog) 4.0.0, [`sealed_languages`](https://pub.dev/packages/sealed_languages/changelog) 4.0.0 and [`l10n_countries`](https://pub.dev/packages/l10n_countries/changelog) 3.0.0 (their new features and fixes are listed there too).
+
+**Migration:**
+
+Update the package and run `dart fix --apply`, it:
+
+- renames `child` to `flagChild`;
+- replaces `FlagThemeData` with `DecoratedFlagData` and `toThemeData` with `toData`;
+- replaces `StarFlag` and the other flags of a single shape with `BasicFlag`;
+- replaces the painters with dividers with the ones without them;
+- applies the fixes of the underlying packages.
+
+The rest has to be migrated manually:
+
+- Move the theme of flags from the `extensions` of your `ThemeData` to a `FlagTheme` above your app. If you had different ones in `theme` and `darkTheme`, choose the `data` of `FlagTheme` by the brightness:
+
+```dart
+// Before:
+MaterialApp(
+  theme: ThemeData(
+    extensions: const [FlagThemeData(height: 18, child: Text("Flag"))],
+  ),
+  home: const Home(),
+);
+
+// After:
+const FlagTheme(
+  data: DecoratedFlagData(height: 18, flagChild: Text("Flag")),
+  child: MaterialApp(home: Home()),
+);
+```
+
+- Replace `Theme.of(context).extension<FlagThemeData>()` with `context.flagTheme`. `dart fix` only renames its type, so it compiles, but always returns `null`.
+- Remove `hide FlagThemeData` from your imports of `world_flags`, if you have it.
+- `MaterialApp` animated `FlagThemeData` when its theme changed, `FlagTheme` applies the new data at once. Use `DecoratedFlagData.lerp` if you need the animation.
+- `dart fix` of Dart 3.14 skips a removed class or constructor right after an explicit `const` or `new`, so replace them yourself: `const StarFlag(` with `const BasicFlag(`, `const FlagThemeData(` with `const DecoratedFlagData(` and so on. Run `dart fix --apply` once more afterwards, it renames their `child`.
+- `BasicFlag` chooses the painter by the `baseElementType` of its `FlagProperties`. If you have your own properties without it (or with another one), set it or pass the painter: `BasicFlag(properties, elementsBuilder: StarPainter.new)`.
+- `DecoratedFlagData.aspectRatio` is `null` if it's not provided, `FlagThemeData.aspectRatio` was calculated from its `height` and `width`. Use `calculatedAspectRatio` for that.
+- The painters without dividers don't paint the lines between the quarters of a shield. Paint them yourself (i.e. with a `foregroundPainter`) if you need them.
+- In your own subclasses of flags replace `super.child` with `super.flagChild`, and remove the `child` getter from your own implementations of `DecoratedFlagInterface`.
+- Replace `FlagTheme.fallbackResolvers` with a `FlagTheme` that gets its data from your own theme.
+- Replace a subclass of a class that is now `final` with its instance, or keep it as a field of your own class if you need additional data.
+- For the changes of the underlying packages, see the changelogs linked above.
+
+NEW FEATURES
+
+- `FlagTheme` implements `DecoratedFlagInterface`, so it can be passed everywhere a theme of flags is expected. Its `child` is still the widget subtree, the foreground of flags is `flagChild`.
+- `DecoratedFlagData.small()` has the defaults of small flags with rounded corners (a height of 18 and a border radius of 4), as `FlagThemeData.small()` had.
+
+DOCUMENTATION
+
+- The README, the agent skill and the code samples use only `package:flutter/widgets.dart`, no design library.
+
+CHORE
+
+- Updated `sealed_countries` dependency to v4.0.0.
+- Removed the [material_ui](https://pub.dev/packages/material_ui) dependency.
+
 ## 3.7.0
 
 > Last non-breaking release: deprecated members will be removed in the next version (December 2026).
@@ -82,7 +153,7 @@ CHORE
 
 DEPRECATIONS
 
-- **`FlagThemeData`**: Deprecated in favor of `DecoratedFlagData` and `FlagTheme(data: ...)`. Will be removed in the next major release to eliminate `package:flutter/material.dart` dependencies (see `FLAG_THEME_MIGRATION.md`).
+- **`FlagThemeData`**: Deprecated in favor of `DecoratedFlagData` and `FlagTheme(data: ...)`. Will be removed in the next major release to eliminate `package:flutter/material.dart` dependencies (see the **Migration** section of 4.0.0).
 - **`child` Property**: Deprecated across flag interfaces and constructors in favor of `flagChild` (resolves naming conflict with `InheritedTheme.child`).
 - **Shield Dividers**: Deprecated `SimpleShieldPainter.outlinedWithDividers`, `SimpleShieldPainter.withDividers`, and `UnionJackPainter.halfWithDividers`. Use the corresponding `*WithoutDividers` and `*WithoutOutline` constructors instead.
 

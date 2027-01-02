@@ -8,50 +8,57 @@ import "decorated_flag_data.dart";
 ///
 /// This provides a widgets-level theme carrier for [DecoratedFlagInterface]
 /// data, decoupled from the Material library.
-final class FlagTheme extends InheritedTheme {
+final class const FlagTheme({
+  /// The flag properties provided down the widget tree.
+  // ignore: prefer-widget-private-members, it's a public API of the theme.
+  required final DecoratedFlagInterface data,
+  required super.child,
+  super.key,
+}) extends InheritedTheme implements DecoratedFlagInterface {
   /// Creates a [FlagTheme] with the given [data].
   ///
-  /// - [data]: The flag properties to provide down the widget tree.
+  /// - [data]: The flag properties to provide down the widget tree. To reuse
+  ///   those of another [FlagTheme], pass its [data] and not the widget itself:
+  ///   widgets are compared by identity, so flags would rebuild needlessly.
   /// - [child]: The widget subtree below this theme in the tree hierarchy.
-  const new({required this.data, required super.child, super.key});
+  this;
 
   /// Returns the [DecoratedFlagInterface] from the closest [FlagTheme]
   /// instance that encloses the given context.
   ///
-  /// If no [FlagTheme] is found, it queries the [fallbackResolvers] in order.
-  /// If no resolver provides a theme, it returns a default all-null instance.
+  /// If no [FlagTheme] is found, it returns a default all-null instance.
   static DecoratedFlagInterface of(BuildContext context) =>
       maybeOf(context) ?? const DecoratedFlagData();
 
   /// Returns the [DecoratedFlagInterface] from the closest [FlagTheme]
-  /// instance that encloses the given context, or from the fallback resolvers.
+  /// instance that encloses the given context.
   ///
-  /// Returns `null` if no theme can be resolved.
-  static DecoratedFlagInterface? maybeOf(BuildContext context) {
-    final inherited = context.dependOnInheritedWidgetOfExactType<FlagTheme>();
-    if (inherited != null) return inherited.data;
+  /// Returns `null` if no [FlagTheme] is found.
+  static DecoratedFlagInterface? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FlagTheme>()?.data;
 
-    for (final resolve in fallbackResolvers) {
-      final resolvedData = resolve(context);
-      if (resolvedData != null) return resolvedData;
-    }
+  @override
+  double? get aspectRatio => data.aspectRatio;
 
-    return null;
-  }
+  @override
+  BoxDecoration? get decoration => data.decoration;
 
-  /// Clears the fallback resolvers. Intended for use in test `tearDown`.
-  @visibleForTesting
-  // ignore: avoid-collection-mutating-methods, intentional for tests.
-  static void debugResetFallbackResolvers() => fallbackResolvers.clear();
+  @override
+  DecorationPosition? get decorationPosition => data.decorationPosition;
 
-  /// Permanent public API for adapter packages (like `world_countries`) to
-  /// bridge their own theme carrier (like Material `ThemeExtension`) into
-  /// `world_flags`.
-  static final fallbackResolvers =
-      <DecoratedFlagInterface? Function(BuildContext)>[];
+  @override
+  EdgeInsetsGeometry? get padding => data.padding;
 
-  /// The flag properties provided down the widget tree.
-  final DecoratedFlagInterface data;
+  @override
+  double? get height => data.height;
+
+  @override
+  double? get width => data.width;
+
+  /// A widget to display in the foreground of the flags, unlike the [child],
+  /// which is the widget subtree below this theme.
+  @override
+  Widget? get flagChild => data.flagChild;
 
   @override
   bool updateShouldNotify(FlagTheme oldWidget) => data != oldWidget.data;

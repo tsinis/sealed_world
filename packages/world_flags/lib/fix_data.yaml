@@ -1,0 +1,475 @@
+# For details regarding the *Data driven fixes* feature used by `dart fix`, see
+# https://dart.dev/tools/pub/data-driven-fixes. The fixes are tested by the
+# golden files in `test_fixes`: `dart fix test_fixes --compare-to-golden`.
+#
+# A transform only matches the class that it names, not its subclasses, so every
+# flag class needs its own one. The `uris` list every library that exports the
+# element, since a transform is only applied to the files that import one of them.
+#
+# Dart 3.14 does not apply the fixes to a removed class or constructor right after
+# an explicit `const` or `new` (`const StarFlag(...)`), newer SDKs do.
+version: 1
+transforms:
+  # The `child` parameter of the constructors.
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: ""
+      inClass: BasicFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: ""
+      inClass: IsoFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: ""
+      inClass: DualFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: "simplified"
+      inClass: CountryFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: "custom"
+      inClass: CountryFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: "fromFlagMap"
+      inClass: LanguageFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: "fromFlagMap"
+      inClass: CurrencyFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: ""
+      inClass: DecoratedFlagData
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: "small"
+      inClass: DecoratedFlagData
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+
+  # The `child` parameter of the `copyWith` methods.
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: copyWith
+      inClass: BasicFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: copyWith
+      inClass: IsoFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: copyWith
+      inClass: DualFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: copyWith
+      inClass: CountryFlag
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: copyWith
+      inClass: DecoratedFlagData
+    changes:
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+
+  # The `child` getter.
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: DecoratedFlagInterface
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: DecoratedFlagWidget
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: DecoratedFlagData
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: BasicFlag
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: IsoFlag
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: DualFlag
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: CountryFlag
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: LanguageFlag
+    changes:
+      - kind: rename
+        newName: flagChild
+  - title: "Rename to 'flagChild'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: child
+      inClass: CurrencyFlag
+    changes:
+      - kind: rename
+        newName: flagChild
+
+  # `FlagThemeData` and `toThemeData`.
+  - title: "Replace with 'DecoratedFlagData'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: FlagThemeData
+    changes:
+      - kind: rename
+        newName: DecoratedFlagData
+  - title: "Replace with 'toData'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: toThemeData
+      inClass: DecoratedFlagInterface
+    changes:
+      - kind: rename
+        newName: toData
+      - kind: renameParameter
+        oldName: child
+        newName: flagChild
+
+  # The members of `FlagThemeData`, once it's renamed to `DecoratedFlagData`.
+  - title: "Replace with 'lerp'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: lerpStatic
+      inClass: DecoratedFlagData
+    changes:
+      - kind: rename
+        newName: lerp
+  - title: "Replace with 'aspectRatio'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: specifiedAspectRatio
+      inClass: DecoratedFlagData
+    changes:
+      - kind: rename
+        newName: aspectRatio
+  - title: "Replace with 'DecoratedFlagData'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      constructor: fallback
+      inClass: DecoratedFlagData
+    changes:
+      - kind: rename
+        newName: ""
+
+  # The flags of a single shape.
+  - title: "Replace with 'BasicFlag'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: StarFlag
+    changes:
+      - kind: rename
+        newName: BasicFlag
+  - title: "Replace with 'BasicFlag'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: MoonFlag
+    changes:
+      - kind: rename
+        newName: BasicFlag
+  - title: "Replace with 'BasicFlag'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: EllipseFlag
+    changes:
+      - kind: rename
+        newName: BasicFlag
+  - title: "Replace with 'BasicFlag'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: RectangleFlag
+    changes:
+      - kind: rename
+        newName: BasicFlag
+  - title: "Replace with 'BasicFlag'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: TriangleFlag
+    changes:
+      - kind: rename
+        newName: BasicFlag
+  - title: "Replace with 'BasicFlag'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      class: MultiElementFlag
+    changes:
+      - kind: rename
+        newName: BasicFlag
+
+  # The painters with dividers. A removed constructor is a method or a getter here.
+  - title: "Replace with 'outlinedWithoutDividers'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: outlinedWithDividers
+      inClass: SimpleShieldPainter
+    changes:
+      - kind: rename
+        newName: outlinedWithoutDividers
+  - title: "Replace with 'outlinedWithoutDividers'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: outlinedWithDividers
+      inClass: SimpleShieldPainter
+    changes:
+      - kind: rename
+        newName: outlinedWithoutDividers
+  - title: "Replace with 'withoutDividers'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: withDividers
+      inClass: SimpleShieldPainter
+    changes:
+      - kind: rename
+        newName: withoutDividers
+  - title: "Replace with 'withoutDividers'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: withDividers
+      inClass: SimpleShieldPainter
+    changes:
+      - kind: rename
+        newName: withoutDividers
+  - title: "Replace with 'halfWithoutOutline'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      method: halfWithDividers
+      inClass: UnionJackPainter
+    changes:
+      - kind: rename
+        newName: halfWithoutOutline
+  - title: "Replace with 'halfWithoutOutline'"
+    date: 2027-01-01
+    element:
+      uris:
+        - "world_flags.dart"
+        - "package:world_countries/world_countries.dart"
+      getter: halfWithDividers
+      inClass: UnionJackPainter
+    changes:
+      - kind: rename
+        newName: halfWithoutOutline

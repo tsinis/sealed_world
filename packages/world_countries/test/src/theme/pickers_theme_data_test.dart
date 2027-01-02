@@ -6,9 +6,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:material_ui/material_ui.dart" show Divider, ThemeData;
 import "package:world_countries/src/constants/ui_constants.dart";
 import "package:world_countries/src/model/iso/iso_maps.dart";
-import "package:world_countries/src/theme/flag_theme_data.dart";
 import "package:world_countries/src/theme/pickers_theme_data.dart";
-import "package:world_flags/world_flags.dart" hide FlagThemeData;
+import "package:world_flags/world_flags.dart";
 
 import "../../helpers/widget_tester_extension.dart";
 
@@ -100,7 +99,7 @@ void main() => group("$PickersThemeData", () {
   test("copyWith updates widget fields", () {
     const header = SizedBox(height: 50);
     const separator = Divider();
-    const flagTheme = FlagThemeData(height: 24);
+    const flagTheme = DecoratedFlagData(height: 24);
 
     final copy = original.copyWith(
       header: header,

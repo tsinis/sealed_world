@@ -38,112 +38,86 @@ import "flag_shader_surface.dart" show FlagShaderSurface;
 /// - Maintain sufficient padding/"breathing space" above and below the flag when
 ///   increasing [waveAmplitude] to minimize clipping artifacts.
 @immutable
-class FlagShaderOptions {
-  /// Creates a new set of shader options.
-  const new({
-    this.animate = true,
-    this.animationSpeed = 1,
-    this.frozenPhase = 0.25,
-    this.waveAmplitude = 0.03,
-    this.waveFrequency = 2,
-    this.wavePhaseShift = 0,
-    this.secondaryAmplitude = 0.02,
-    this.secondaryFrequency = 1.8,
-    this.leftEdgePinned = true,
-    this.rightEdgePinned = false,
-    this.pinSoftness = 0.15,
-    this.poleMargin = 0.02,
-    this.shadingEnabled = true,
-    this.foldStrength = 0.4,
-    this.highlightStrength = 0.3,
-    this.shadowStrength = 0.3,
-    this.sheenStrength = 0.1,
-    this.sheenFrequency = 4,
-    this.perspective = 0.12,
-    this.seed = 1,
-    this.turbulence = 0.8,
-    this.waveDirection = const Offset(0.8, 0.3),
-    this.fabricVisibility = 0,
-    this.clipContent = false,
-    this.overflowScale = 0.9,
-  });
-
+final class const FlagShaderOptions({
   /// Whether animation should advance automatically using a ticker.
-  final bool animate;
+  final bool animate = true,
 
   /// Multiplier applied to time advancement for slower/faster motion.
-  final double animationSpeed;
+  final double animationSpeed = 1,
 
   /// Phase used when [animate] is `false`; determines frozen pose.
-  final double frozenPhase;
+  final double frozenPhase = 0.25,
 
   /// Primary wave amplitude controlling displacement magnitude.
-  final double waveAmplitude;
+  final double waveAmplitude = 0.03,
 
   /// Primary wave frequency; higher values add more folds within the flag.
-  final double waveFrequency;
+  final double waveFrequency = 2,
 
   /// Phase offset applied to the primary wave function.
-  final double wavePhaseShift;
+  final double wavePhaseShift = 0,
 
   /// Secondary wave amplitude for layered, softer motion.
-  final double secondaryAmplitude;
+  final double secondaryAmplitude = 0.02,
 
   /// Secondary wave frequency for the supplemental wave layer.
-  final double secondaryFrequency;
+  final double secondaryFrequency = 1.8,
 
   /// Pins the hoist (left) edge to the flag pole, reducing displacement there.
-  final bool leftEdgePinned;
+  final bool leftEdgePinned = true,
 
   /// Pins the fly (right) edge to dampen movement.
-  final bool rightEdgePinned;
+  final bool rightEdgePinned = false,
 
   /// Distance (0-1) over which the pinning mask eases in.
-  final double pinSoftness;
+  final double pinSoftness = 0.15,
 
   /// Margin reserved near pinned edges where displacement should be minimal.
-  final double poleMargin;
+  final double poleMargin = 0.02,
 
   /// Enables lighting calculations (folds, shading, highlights).
-  final bool shadingEnabled;
+  final bool shadingEnabled = true,
 
   /// Strength of the fold/jitter applied along the vertical axis.
-  final double foldStrength;
+  final double foldStrength = 0.4,
 
   /// Brightness boost applied on lit areas.
-  final double highlightStrength;
+  final double highlightStrength = 0.3,
 
   /// Darkness applied to shadowed folds.
-  final double shadowStrength;
+  final double shadowStrength = 0.3,
 
   /// Intensity of the silky sheen running across the fabric.
-  final double sheenStrength;
+  final double sheenStrength = 0.1,
 
   /// Frequency of the sheen shimmer.
-  final double sheenFrequency;
+  final double sheenFrequency = 4,
 
   /// Fake perspective intensity (use small values, e.g. 0.1).
-  final double perspective;
+  final double perspective = 0.12,
 
   /// Seed that randomizes the noise/turbulence field.
-  final double seed;
+  final double seed = 1,
 
   /// Global turbulence factor that adds organic irregularities.
-  final double turbulence;
+  final double turbulence = 0.8,
 
   /// Default wave direction, normalized by the shader (so only its direction
   /// matters, not its length).
-  final Offset waveDirection;
+  final Offset waveDirection = const Offset(0.8, 0.3),
 
   /// Visibility of the procedural cloth texture (0 = off, 1 = fully visible).
-  final double fabricVisibility;
+  final double fabricVisibility = 0,
 
   /// Whether to clip shader output to flag bounds.
-  final bool clipContent;
+  final bool clipContent = false,
 
   /// Scale applied to the source flag before shader processing when
   /// [clipContent] is false, leaving headroom for overflow.
-  final double overflowScale;
+  final double overflowScale = 0.9,
+}) {
+  /// Creates a new set of shader options.
+  this;
 
   @override
   String toString() =>

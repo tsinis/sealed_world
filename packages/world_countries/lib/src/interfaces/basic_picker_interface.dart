@@ -1,12 +1,12 @@
 import "package:flutter/foundation.dart" show immutable;
 import "package:flutter/widgets.dart" show EdgeInsetsGeometry;
-import "package:material_ui/material_ui.dart" show TextField, Theme;
-import "package:world_flags/world_flags.dart" show DecoratedFlagInterface;
+import "package:material_ui/material_ui.dart" show TextField;
+import "package:world_flags/world_flags.dart"
+    show DecoratedFlagInterface, FlagTheme;
 
 import "../constants/ui_constants.dart";
 import "../helpers/typed_locale_delegate.dart";
 import "../model/iso/iso_maps.dart";
-import "../theme/flag_theme_data.dart";
 
 /// An abstract interface defining the basic contract for picker components.
 ///
@@ -24,7 +24,7 @@ import "../theme/flag_theme_data.dart";
 ///   search bar.
 /// - [maps]: Optional [IsoMaps] bundle supplying cached translations and
 ///   optional flag overrides for the picker component.
-/// - [flagTheme]: Optional [FlagThemeData] override for flags rendering.
+/// - [flagTheme]: Optional [DecoratedFlagInterface] override for the flags.
 ///
 /// Implementing classes should provide behavior for these properties to create
 /// a coherent picker experience.
@@ -57,8 +57,8 @@ abstract interface class BasicPickerInterface {
   /// displayed strings and flag associations.
   final IsoMaps? maps;
 
-  /// Optional [FlagThemeData] override for the flags rendered in tiles.
+  /// Optional [DecoratedFlagInterface] override for the flags of the tiles.
   ///
-  /// When not provided, the [FlagThemeData] from the current [Theme] is used.
+  /// When not provided, the one of the closest [FlagTheme] is used.
   final DecoratedFlagInterface? flagTheme;
 }

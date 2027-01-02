@@ -27,7 +27,6 @@ extension IsoFlagExtension<T extends IsoStandardized, F extends BasicFlag>
   /// - [padding]: The padding around the flag.
   /// - [shader]: An optional shader delegate the flag is painted through.
   /// - [flagChild]: A widget to display in the foreground of the flag.
-  /// - [child]: Deprecated, use [flagChild] instead.
   /// - [semanticLabel]: A description of the flag for accessibility.
   /// - [key]: The key for the widget.
   IsoFlag<T, F> copyWith({
@@ -43,7 +42,6 @@ extension IsoFlagExtension<T extends IsoStandardized, F extends BasicFlag>
     EdgeInsetsGeometry? padding,
     FlagShaderDelegate? shader,
     Widget? flagChild,
-    @Deprecated("Use flagChild instead.") Widget? child,
     String? semanticLabel,
     Key? key,
   }) => IsoFlag(
@@ -61,7 +59,7 @@ extension IsoFlagExtension<T extends IsoStandardized, F extends BasicFlag>
     padding: padding ?? this.padding,
     width: (width?.isNegative ?? false) ? null : (width ?? this.width),
     shader: shader ?? this.shader,
-    flagChild: flagChild ?? child ?? this.flagChild,
+    flagChild: flagChild ?? this.flagChild,
     semanticLabel: semanticLabel ?? this.semanticLabel,
   );
 }

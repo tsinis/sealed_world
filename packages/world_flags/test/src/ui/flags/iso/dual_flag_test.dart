@@ -1,7 +1,6 @@
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp, Scaffold;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/helpers/extensions/box_decoration_extension.dart";
 import "package:world_flags/src/model/colors_properties.dart";
@@ -11,6 +10,7 @@ import "package:world_flags/src/ui/flags/basic_flag.dart";
 import "package:world_flags/src/ui/flags/iso/dual_flag.dart";
 
 import "../../../../helpers/fake_flag_shader_delegate.dart";
+import "../../../../helpers/test_app.dart";
 
 void main() => group("$DualFlag", () {
   const item = FiatEur();
@@ -39,7 +39,7 @@ void main() => group("$DualFlag", () {
 
   testWidgets("renders single flag when no alternativeMap", (tester) async {
     const flag = DualFlag(item, primeMap);
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsNothing);
   });
@@ -49,7 +49,7 @@ void main() => group("$DualFlag", () {
   ) async {
     const sameMap = <FiatCurrency, BasicFlag>{item: primary};
     const flag = DualFlag(item, primeMap, alternativeMap: sameMap);
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsNothing);
   });
@@ -58,7 +58,7 @@ void main() => group("$DualFlag", () {
     final shader = FakeFlagShaderDelegate();
     addTearDown(shader.dispose);
     await tester.pumpWidget(
-      MaterialApp(
+      TestApp(
         home: DualFlag(
           item,
           primeMap,
@@ -78,7 +78,7 @@ void main() => group("$DualFlag", () {
 
   testWidgets("renders dual flag with clip when flags differ", (tester) async {
     const flag = DualFlag(item, primeMap, alternativeMap: alternativeMap);
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsOneWidget);
   });
@@ -87,7 +87,7 @@ void main() => group("$DualFlag", () {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
+      const TestApp(
         home: DualFlag(
           item,
           primeMap,
@@ -110,7 +110,7 @@ void main() => group("$DualFlag", () {
       alternativeMap: alternativeMap,
       clipBehavior: .hardEdge,
     );
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     final clipPath = tester.widget<ClipPath>(find.byType(ClipPath));
     expect(clipPath.clipBehavior, Clip.hardEdge);
@@ -118,7 +118,7 @@ void main() => group("$DualFlag", () {
 
   testWidgets("defaults clipBehavior to Clip.antiAlias", (tester) async {
     const flag = DualFlag(item, primeMap, alternativeMap: alternativeMap);
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     final clipPath = tester.widget<ClipPath>(find.byType(ClipPath));
     expect(clipPath.clipBehavior, Clip.antiAlias);
@@ -133,7 +133,7 @@ void main() => group("$DualFlag", () {
       alternativeMap: alternativeMap,
       clipSecondary: false,
     );
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(ClipPath), findsOneWidget);
   });
@@ -146,7 +146,7 @@ void main() => group("$DualFlag", () {
       alternativeMap: alternativeMap,
       orElse: Text("fallback"),
     );
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: flag)));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.text("fallback"), findsOneWidget);
   });

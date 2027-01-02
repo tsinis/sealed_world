@@ -1,16 +1,13 @@
-// ignore_for_file: deprecated_member_use_from_same_package, stage 1 deprecation
 import "package:flutter/foundation.dart";
+import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart";
+import "package:world_flags/src/helpers/extensions/decorated_flag_interface_extension.dart";
 import "package:world_flags/src/helpers/extensions/world_flags_build_context_extension.dart";
 import "package:world_flags/src/interfaces/decorated_flag_interface.dart";
 import "package:world_flags/src/theme/decorated_flag_data.dart";
 import "package:world_flags/src/theme/flag_theme.dart";
-import "package:world_flags/src/theme/flag_theme_data.dart";
 
 void main() {
-  tearDown(FlagTheme.debugResetFallbackResolvers);
-
   group("$FlagTheme", () {
     testWidgets("of returns fallback when nothing in scope", (tester) async {
       DecoratedFlagInterface? resolved;
@@ -64,75 +61,33 @@ void main() {
       expect(resolved?.height, 50);
     });
 
-    testWidgets("falls back to fallbackResolvers if no FlagTheme", (
-      tester, // Dart 3.8 formatting.
-    ) async {
-      const fallbackData = DecoratedFlagData(height: 42);
-      // Stage 1 test setup mutates static resolvers.
-      // ignore: avoid-collection-mutating-methods
-      FlagTheme.fallbackResolvers.add((_) => fallbackData);
-
-      DecoratedFlagInterface? resolved;
-      await tester.pumpWidget(
-        Builder(
-          builder: (context) {
-            resolved = FlagTheme.maybeOf(context);
-
-            return const SizedBox();
-          },
-        ),
+    test("implements $DecoratedFlagInterface with the values of its data", () {
+      const data = DecoratedFlagData(
+        aspectRatio: 1.5,
+        decoration: BoxDecoration(color: Color(0xFF000000)),
+        decorationPosition: DecorationPosition.background,
+        padding: EdgeInsets.all(8),
+        height: 100,
+        width: 150,
+        flagChild: Text("flag"),
       );
+      const subtree = SizedBox();
+      const theme = FlagTheme(data: data, child: subtree);
 
-      expect(resolved?.height, 42);
+      expect(theme, isA<DecoratedFlagInterface>());
+      expect(theme.toData(), data);
+      expect(theme.flagChild, isNot(theme.child));
+      expect(theme.child, subtree);
     });
 
-    testWidgets("fallbackResolvers queries next if first returns null", (
-      tester,
-    ) async {
-      const fallbackData = DecoratedFlagData(height: 100);
-      // ignore: avoid-collection-mutating-methods, it's just a test.
-      FlagTheme.fallbackResolvers.add((_) => null);
-      // ignore: avoid-collection-mutating-methods, prefer-add-all, just a test.
-      FlagTheme.fallbackResolvers.add((_) => fallbackData);
-
-      DecoratedFlagInterface? resolved;
-      await tester.pumpWidget(
-        Builder(
-          builder: (context) {
-            resolved = FlagTheme.maybeOf(context);
-
-            return const SizedBox();
-          },
-        ),
+    test("is a theme of another flag", () {
+      const theme = FlagTheme(
+        data: DecoratedFlagData.small(),
+        child: SizedBox(),
       );
+      const nested = FlagTheme(data: theme, child: SizedBox());
 
-      expect(resolved?.height, 100);
-    });
-
-    testWidgets("ambient FlagTheme takes precedence over fallbackResolvers", (
-      tester,
-    ) async {
-      const fallbackData = DecoratedFlagData(height: 42);
-      const ambientData = DecoratedFlagData(height: 100);
-      // Stage 1 test setup mutates static resolvers.
-      // ignore: avoid-collection-mutating-methods
-      FlagTheme.fallbackResolvers.add((_) => fallbackData);
-
-      DecoratedFlagInterface? resolved;
-      await tester.pumpWidget(
-        FlagTheme(
-          data: ambientData,
-          child: Builder(
-            builder: (context) {
-              resolved = FlagTheme.of(context);
-
-              return const SizedBox();
-            },
-          ),
-        ),
-      );
-
-      expect(resolved?.height, 100);
+      expect(nested.toData(), const DecoratedFlagData.small());
     });
 
     testWidgets("updateShouldNotify triggers only on data change", (
@@ -206,29 +161,6 @@ void main() {
       expect(resolved?.height, 50);
     });
 
-    testWidgets(
-      "context.flagTheme falls back to Material ThemeExtension during Stage 1",
-      (tester) async {
-        const data = FlagThemeData(height: 35);
-        DecoratedFlagInterface? resolved;
-
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: ThemeData(extensions: const [data]),
-            home: Builder(
-              builder: (context) {
-                resolved = context.flagTheme;
-
-                return const SizedBox();
-              },
-            ),
-          ),
-        );
-
-        expect(resolved?.height, 35);
-      },
-    );
-
     testWidgets("context.flagTheme returns null when no theme in scope", (
       tester,
     ) async {
@@ -247,31 +179,26 @@ void main() {
       expect(resolved, isNull);
     });
 
-    testWidgets(
-      "ambient FlagTheme takes precedence over Material ThemeExtension",
-      (tester) async {
-        const materialData = FlagThemeData(height: 35);
-        const flagThemeData = DecoratedFlagData(height: 70);
-        DecoratedFlagInterface? resolved;
+    testWidgets("context.flagTheme resolves the closest one", (tester) async {
+      DecoratedFlagInterface? resolved;
 
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: ThemeData(extensions: const [materialData]),
-            home: FlagTheme(
-              data: flagThemeData,
-              child: Builder(
-                builder: (context) {
-                  resolved = context.flagTheme;
+      await tester.pumpWidget(
+        FlagTheme(
+          data: const DecoratedFlagData(height: 35),
+          child: FlagTheme(
+            data: const DecoratedFlagData(height: 70),
+            child: Builder(
+              builder: (context) {
+                resolved = context.flagTheme;
 
-                  return const SizedBox();
-                },
-              ),
+                return const SizedBox();
+              },
             ),
           ),
-        );
+        ),
+      );
 
-        expect(resolved?.height, 70);
-      },
-    );
+      expect(resolved?.height, 70);
+    });
   });
 }

@@ -24,10 +24,4 @@ extension DecoratedFlagInterfaceExtension<T extends DecoratedFlagInterface>
     width: width,
     flagChild: flagChild ?? this.flagChild,
   );
-
-  /// Converts this [DecoratedFlagInterface] to a [DecoratedFlagData] instance.
-  ///
-  /// Deprecated in favor of [toData].
-  @Deprecated("Use `toData()` instead.")
-  DecoratedFlagData toThemeData({Widget? child}) => toData(flagChild: child);
 }

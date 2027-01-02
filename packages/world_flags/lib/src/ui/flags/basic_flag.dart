@@ -67,8 +67,6 @@ class BasicFlag extends DecoratedFlagWidget {
     super.height,
     super.width,
     super.flagChild,
-    @Deprecated("Use flagChild instead. Will be removed in next major version.")
-    super.child,
     this.semanticLabel,
     super.key,
   });
@@ -127,7 +125,7 @@ class BasicFlag extends DecoratedFlagWidget {
   // ignore: avoid-shadowing, avoid-long-functions, default debugFillProperties.
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    const theme = "not provided, using value from FlagThemeData or";
+    const theme = "not provided, using value from FlagTheme or";
     const ifNull = "$theme null, if theme is also not provided";
 
     properties

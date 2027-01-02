@@ -3,7 +3,6 @@
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show FlutterLogo, MaterialApp;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/helpers/extensions/flag_extension.dart";
 import "package:world_flags/src/model/colors_properties.dart";
@@ -19,6 +18,7 @@ import "package:world_flags/world_flags.dart"
 
 import "../../../../helpers/extensions/golden_widget_tester_extension.dart";
 import "../../../../helpers/fake_flag_shader_delegate.dart";
+import "../../../../helpers/test_app.dart";
 
 void main() => group("$IsoFlag", () {
   const value = CountryDeu();
@@ -57,9 +57,7 @@ void main() => group("$IsoFlag", () {
       final shader = FakeFlagShaderDelegate();
       addTearDown(shader.dispose);
       await tester.pumpWidget(
-        MaterialApp(
-          home: IsoFlag(value, smallSimplifiedFlagsMap, shader: shader),
-        ),
+        TestApp(home: IsoFlag(value, smallSimplifiedFlagsMap, shader: shader)),
       );
 
       final surface = tester.widget<FlagShaderSurface>(
@@ -73,7 +71,7 @@ void main() => group("$IsoFlag", () {
       final shader = FakeFlagShaderDelegate();
       addTearDown(shader.dispose);
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: IsoFlag(
             value,
             smallSimplifiedFlagsMap,
@@ -92,7 +90,7 @@ void main() => group("$IsoFlag", () {
       addTearDown(shader.dispose);
       const circle = BoxDecoration(shape: BoxShape.circle);
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: IsoFlag(
             value,
             smallSimplifiedFlagsMap,
@@ -115,7 +113,7 @@ void main() => group("$IsoFlag", () {
             decoration: circle,
             flagChild: Text("theme", textDirection: TextDirection.ltr),
           ),
-          child: MaterialApp(
+          child: TestApp(
             home: IsoFlag(value, smallSimplifiedFlagsMap, shader: shader),
           ),
         ),
@@ -136,7 +134,7 @@ void main() => group("$IsoFlag", () {
         ),
       };
       await tester.pumpWidget(
-        MaterialApp(home: IsoFlag(value, builtChildMap, shader: shader)),
+        TestApp(home: IsoFlag(value, builtChildMap, shader: shader)),
       );
       final empty = tester
           .widgetList<CustomPaint>(find.byType(CustomPaint))
@@ -159,7 +157,7 @@ void main() => group("$IsoFlag", () {
         foregroundPainter: foreground,
       );
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: IsoFlag(value, const {value: customFlag}, shader: shader),
         ),
       );
@@ -178,7 +176,7 @@ void main() => group("$IsoFlag", () {
 
     testWidgets("doesn't use a shader surface without shader", (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: IsoFlag(value, smallSimplifiedFlagsMap)),
+        const TestApp(home: IsoFlag(value, smallSimplifiedFlagsMap)),
       );
 
       expect(find.byType(FlagShaderSurface), findsNothing);

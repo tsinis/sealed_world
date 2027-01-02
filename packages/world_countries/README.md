@@ -45,7 +45,9 @@ Or you can just create your own pickers by extending `BasicPicker`.
 
 - `TypedLocaleDelegate` - A locale delegate for automatic translation of pickers. Provides CLDR-like translations including (all [GlobalMaterialLocalizations](https://api.flutter.dev/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html) and [GlobalCupertinoLocalizations](https://api.flutter.dev/flutter/flutter_localizations/GlobalCupertinoLocalizations-class.html) locales and more).
 
-- `PickersThemeData`, `FlagThemeData`, `CountryTileThemeData`, `CurrencyTileThemeData` and `LanguageTileThemeData` are [theme extensions](https://api.flutter.dev/flutter/material/ThemeExtension-class.html) that you can use in your `ThemeData` to specify global theme to your pickers, themes of your tiles (for example country flag adjustments or builders).
+- `PickersThemeData`, `CountryTileThemeData`, `CurrencyTileThemeData` and `LanguageTileThemeData` are [theme extensions](https://api.flutter.dev/flutter/material/ThemeExtension-class.html) that you can use in your `ThemeData` to specify global theme to your pickers, themes of your tiles (for example country flag adjustments or builders).
+
+- `FlagTheme` - A widget that specifies the global theme of your flags (size, decoration, etc.) with its `DecoratedFlagData`. Place it above your app widget.
 
 ## Demo
 
@@ -101,29 +103,32 @@ import "package:material_ui/material_ui.dart";
 import "package:world_countries/world_countries.dart";
 
 void main() => runApp(
-  MaterialApp(
-    home: const MainPage(),
-    theme: ThemeData(
-      /// And also [CurrencyTileThemeData], [LanguageTileThemeData], [CountryTileThemeData]...
-      extensions: const <ThemeExtension>[
-        PickersThemeData(primary: true), // Specify global pickers theme.
-        FlagThemeData(
-          aspectRatio: FlagConstants.defaultAspectRatio,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(4)),
-          ),
-        ),
+  FlagTheme(
+    // Specify global flags theme, place it above your app.
+    data: const DecoratedFlagData(
+      aspectRatio: FlagConstants.defaultAspectRatio,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(4)),
+      ),
+    ),
+    child: MaterialApp(
+      home: const MainPage(),
+      theme: ThemeData(
+        /// And also [CurrencyTileThemeData], [LanguageTileThemeData], [CountryTileThemeData]...
+        extensions: const <ThemeExtension>[
+          PickersThemeData(primary: true), // Specify global pickers theme.
+        ],
+      ),
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        TypedLocaleDelegate(), // <-- ! ESSENTIAL FOR L10N AND OPTIMIZED SEARCH !
+      ],
+      supportedLocales: [
+        for (final locale in kMaterialSupportedLanguages) Locale(locale),
+        const Locale("pt", "PT"),
+        const Locale("pt", "BR"),
       ],
     ),
-    localizationsDelegates: const [
-      ...GlobalMaterialLocalizations.delegates,
-      TypedLocaleDelegate(), // <-- ! ESSENTIAL FOR L10N AND OPTIMIZED SEARCH !
-    ],
-    supportedLocales: [
-      for (final locale in kMaterialSupportedLanguages) Locale(locale),
-      const Locale("pt", "PT"),
-      const Locale("pt", "BR"),
-    ],
   ),
 );
 

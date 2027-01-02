@@ -2,68 +2,67 @@ import "package:flutter/gestures.dart" show DragStartBehavior;
 import "package:flutter/rendering.dart" show ItemExtentBuilder;
 import "package:flutter/widgets.dart";
 import "package:material_ui/material_ui.dart" show TextField;
-import "package:world_flags/world_flags.dart" hide FlagThemeData;
+import "package:world_flags/world_flags.dart";
 
 import "../../model/iso/iso_maps.dart";
 import "../../model/item_properties.dart";
 import "../../model/search_data.dart";
 import "../../model/typedefs.dart";
-import "../../theme/flag_theme_data.dart";
 import "../pickers/basic_picker.dart";
 
 /// A picker widget that displays a list of fiat currencies.
-class CurrencyPicker extends BasicPicker<FiatCurrency, CurrencyTile> {
+class const CurrencyPicker({
+  Iterable<FiatCurrency>? currencies,
+  super.addAutomaticKeepAlives,
+  super.addRepaintBoundaries,
+  super.addSemanticIndexes,
+  super.cacheExtent,
+  super.caseSensitiveSearch,
+  super.chosen,
+  super.clipBehavior,
+  super.crossAxisAlignment,
+  super.direction,
+  super.disabled,
+  super.dragStartBehavior,
+  super.emptyStatePlaceholder,
+  super.itemBuilder,
+  super.key,
+  super.hitTestBehavior,
+  super.itemExtentBuilder,
+  super.keyboardDismissBehavior,
+  super.mainAxisAlignment,
+  super.mainAxisSize,
+  super.onSelect,
+  super.padding,
+  super.physics,
+  super.primary,
+  super.restorationId,
+  super.reverse,
+  super.scrollController,
+  super.searchBar,
+  super.searchBarPadding,
+  super.searchIn,
+  super.onSearchResultsBuilder,
+  super.separator,
+  super.showClearButton,
+  super.showSearchBar,
+  super.shrinkWrap,
+  super.sort,
+  super.startWithSearch,
+  super.textBaseline,
+  super.textDirection,
+  super.verticalDirection,
+  super.spacing,
+  super.maps,
+  super.flagTheme,
+}) extends BasicPicker<FiatCurrency, CurrencyTile> {
   /// Constructor for the [CurrencyPicker] class.
   ///
   /// * [currencies] is the list of fiat currencies to display.
-  /// * [flagTheme] is the optional [FlagThemeData] override for flags.
+  /// * [flagTheme] is the optional [DecoratedFlagInterface] override for flags.
   /// * All other parameters are optional and are passed
   /// to the superclass constructor.
-  const new({
-    Iterable<FiatCurrency>? currencies,
-    super.addAutomaticKeepAlives,
-    super.addRepaintBoundaries,
-    super.addSemanticIndexes,
-    super.cacheExtent,
-    super.caseSensitiveSearch,
-    super.chosen,
-    super.clipBehavior,
-    super.crossAxisAlignment,
-    super.direction,
-    super.disabled,
-    super.dragStartBehavior,
-    super.emptyStatePlaceholder,
-    super.itemBuilder,
-    super.key,
-    super.hitTestBehavior,
-    super.itemExtentBuilder,
-    super.keyboardDismissBehavior,
-    super.mainAxisAlignment,
-    super.mainAxisSize,
-    super.onSelect,
-    super.padding,
-    super.physics,
-    super.primary,
-    super.restorationId,
-    super.reverse,
-    super.scrollController,
-    super.searchBar,
-    super.searchBarPadding,
-    super.searchIn,
-    super.onSearchResultsBuilder,
-    super.separator,
-    super.showClearButton,
-    super.showSearchBar,
-    super.shrinkWrap,
-    super.sort,
-    super.startWithSearch,
-    super.textBaseline,
-    super.textDirection,
-    super.verticalDirection,
-    super.spacing,
-    super.maps,
-    super.flagTheme,
-  }) : super(currencies);
+  this : super(currencies);
 
   @override
   CurrencyTile defaultBuilder(ItemProperties<FiatCurrency> props) =>

@@ -4,13 +4,14 @@ import "dart:ui" as ui;
 
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp, Scaffold;
 import "package:world_flags/src/model/colors_properties.dart";
 import "package:world_flags/src/model/flag_properties.dart";
 import "package:world_flags/src/ui/effects/flag_shader_delegate.dart";
 import "package:world_flags/src/ui/effects/flag_shader_options.dart";
 import "package:world_flags/src/ui/effects/waved_flag_shader_delegate.dart";
 import "package:world_flags/src/ui/painters/basic/shader_stripes_painter.dart";
+
+import "../../../../helpers/test_app.dart";
 
 void main() => group("$ShaderStripesPainter", () {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +26,7 @@ void main() => group("$ShaderStripesPainter", () {
     FlagShaderDelegate? shader;
 
     await tester.pumpWidget(
-      MaterialApp(
+      TestApp(
         home: Builder(
           builder: (_) {
             shader = WavedFlagShaderDelegate(vsync: tester);
@@ -58,9 +59,9 @@ void main() => group("$ShaderStripesPainter", () {
     final painter = ShaderStripesPainter(properties, null, shader: shader);
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(300, 200)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(300, 200)),
         ),
       ),
     );
@@ -155,16 +156,16 @@ void main() => group("$ShaderStripesPainter", () {
     final shader = WavedFlagShaderDelegate(vsync: tester);
     final painter = ShaderStripesPainter(properties, null, shader: shader);
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(300, 200)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(300, 200)),
         ),
       ),
     );
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(400, 300)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(400, 300)),
         ),
       ),
     );
@@ -183,9 +184,9 @@ void main() => group("$ShaderStripesPainter", () {
     final painter = ShaderStripesPainter(properties, null, shader: shader);
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(300, 200)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(300, 200)),
         ),
       ),
     );
@@ -201,9 +202,9 @@ void main() => group("$ShaderStripesPainter", () {
     );
     final painter = ShaderStripesPainter(properties, null, shader: shader);
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(300, 200)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(300, 200)),
         ),
       ),
     );
@@ -216,9 +217,9 @@ void main() => group("$ShaderStripesPainter", () {
     const shader = _ShaderStripesPainterTest();
     final painter = ShaderStripesPainter(properties, null, shader: shader);
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(300, 200)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(300, 200)),
         ),
       ),
     );
@@ -230,9 +231,9 @@ void main() => group("$ShaderStripesPainter", () {
     const shader = _ShaderStripesPainterTest(shouldClipContent: true);
     final painter = ShaderStripesPainter(properties, null, shader: shader);
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: CustomPaint(painter: painter, size: const Size(300, 200)),
+      TestApp(
+        home: Center(
+          child: CustomPaint(painter: painter, size: const Size(300, 200)),
         ),
       ),
     );

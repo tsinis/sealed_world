@@ -19,10 +19,10 @@ This document lists all the breaking changes in v4 of the `world_countries` pack
 
 ## FlagTheme Decoupling & Migration
 
-Starting from `world_countries` v4.5.0 and `world_flags` v3.5.0, flag theming is transitioning from Material `ThemeExtension` to widgets-level `FlagTheme` (`InheritedTheme`).
+Starting from `world_countries` v4.5.0 and `world_flags` v3.5.0, flag theming moved from Material `ThemeExtension` to widgets-level `FlagTheme` (`InheritedTheme`). `FlagThemeData` was bridged to it automatically in `world_countries` v4 only, and is removed together with the bridge since `world_flags` v4.0.0.
 
-- **For `world_countries` users:** No changes are required. The package automatically bridges Material `ThemeExtension` carrier to the new `FlagTheme` carrier.
-- **For direct `world_flags` users or roadmap details:** See the full [FlagTheme Migration Guide](../world_flags/FLAG_THEME_MIGRATION.md).
+- Replace `FlagThemeData` with `DecoratedFlagData`, and move it from `ThemeData.extensions` to `FlagTheme(data: ..., child: ...)` above your app widget.
+- For all the steps (also for reading the theme from a context), see the [migration guide of `world_flags` 4.0.0](https://pub.dev/packages/world_flags/changelog).
 
 ## Generic Type Arguments
 
@@ -359,7 +359,7 @@ CountryTile defaultBuilder(ItemProperties<WorldCountry> props) {
 
 ### Styling Change in `adaptFlags`
 
-The internal `adaptFlags` method no longer provides default styling for flags. Styling is now handled by `FlagThemeData` and the tile widgets.
+The internal `adaptFlags` method no longer provides default styling for flags. Styling is now handled by `FlagTheme` and the tile widgets.
 
 ## Tile Widgets
 

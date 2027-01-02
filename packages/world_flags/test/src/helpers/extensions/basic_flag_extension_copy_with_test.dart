@@ -4,7 +4,7 @@ import "package:world_flags/src/helpers/extensions/basic_flag_extension_copy_wit
 import "package:world_flags/src/model/colors_properties.dart"
     show ColorsProperties;
 import "package:world_flags/src/model/flag_properties.dart";
-import "package:world_flags/src/theme/flag_theme_data.dart";
+import "package:world_flags/src/theme/decorated_flag_data.dart";
 import "package:world_flags/src/ui/flags/basic_flag.dart";
 
 void main() => group("BasicFlagExtensionCopyWith", () {
@@ -39,10 +39,9 @@ void main() => group("BasicFlagExtensionCopyWith", () {
   });
 
   group("copyWithTheme", () {
-    // ignore: deprecated_member_use_from_same_package, stage 1 deprecation.
-    const smallTheme = FlagThemeData.small();
+    const smallTheme = DecoratedFlagData.small();
 
-    test("applies FlagThemeData.small properties", () {
+    test("applies DecoratedFlagData.small properties", () {
       const original = BasicFlag(
         FlagProperties([ColorsProperties(Color(0xFFFFFFFF))]),
       );

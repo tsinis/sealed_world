@@ -1,0 +1,15 @@
+import "package:flutter/widgets.dart";
+import "package:world_flags/world_flags.dart";
+
+const text = Text("Child");
+
+const star = BasicFlag(flagVnmProperties);
+const moon = BasicFlag(flagMdvProperties, aspectRatio: 2);
+const ellipse = BasicFlag(flagJpnProperties, flagChild: text);
+const rectangle = BasicFlag(flagCheProperties);
+const triangle = BasicFlag(flagCzeProperties, padding: EdgeInsets.zero);
+const multi = BasicFlag(flagTurProperties, key: Key("multi"));
+
+const List<BasicFlag> stars = [star];
+
+void main() => print([star, moon, ellipse, rectangle, triangle, multi, stars]);

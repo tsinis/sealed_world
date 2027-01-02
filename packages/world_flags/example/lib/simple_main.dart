@@ -14,7 +14,7 @@ void main() => runApp(
     home: const FlagTheme(
       data: DecoratedFlagData(
         aspectRatio: 1,
-        flagChild: Text("Old child in theme"),
+        flagChild: Text("Flag child in theme"),
       ),
       child: ColoredBox(
         color: AppColors.surface,

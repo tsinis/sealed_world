@@ -1,0 +1,2 @@
+# Not excluded here, unlike in the package options, so `dart fix` sees the files.
+analyzer:

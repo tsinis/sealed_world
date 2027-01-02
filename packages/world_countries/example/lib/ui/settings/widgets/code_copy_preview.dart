@@ -29,7 +29,7 @@ class CodeCopyPreview extends StatelessWidget {
   }
 
   // ignore: avoid-long-functions, it's just an example.
-  String _flagThemeSnippet(FlagThemeData? theme) {
+  String _flagThemeSnippet(DecoratedFlagData? theme) {
     if (theme == null) return "";
 
     final buffer = StringBuffer()
@@ -39,7 +39,7 @@ class CodeCopyPreview extends StatelessWidget {
     void add(String line) => buffer.writeln("  $line");
     String fmt(num v) => v.toStringAsFixed(2);
 
-    final aspect = theme.specifiedAspectRatio;
+    final aspect = theme.aspectRatio;
     if (aspect != null) add("aspectRatio: ${fmt(aspect)},");
 
     final decoration = theme.decoration;

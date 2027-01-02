@@ -1,8 +1,9 @@
 import "package:flutter/foundation.dart" show DiagnosticPropertiesBuilder;
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show Icons, MaterialApp;
 import "package:world_flags/src/ui/other/maybe_widget.dart";
+
+import "../../../helpers/test_app.dart";
 
 void main() => group("$MaybeWidget", () {
   const fallbackText = "Fallback";
@@ -199,7 +200,7 @@ void main() => group("$MaybeWidget", () {
 
     testWidgets("renders widget when value is not null", (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: MaybeWidget.offstage(testValue, Text.new)),
+        const TestApp(home: MaybeWidget.offstage(testValue, Text.new)),
       );
       expect(find.text(testValue), findsOneWidget);
       expect(
@@ -212,7 +213,7 @@ void main() => group("$MaybeWidget", () {
 
     testWidgets("uses custom orElse widget when provided", (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: MaybeWidget<String>.offstage(
             null,
             Text.new,
@@ -249,7 +250,7 @@ void main() => group("$MaybeWidget", () {
     test("returns multiple widgets when using children callback", () {
       final result = MaybeWidget.list(
         testValue,
-        children: (text) => [Text(text), const Icon(Icons.star)],
+        children: (text) => [Text(text), const Icon(null)],
       );
       expect(result.length, 2);
       expect(result.first, isA<Text>());

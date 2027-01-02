@@ -31,7 +31,6 @@ extension CountryFlagExtension on CountryFlag {
     EdgeInsetsGeometry? padding,
     FlagShaderDelegate? shader,
     Widget? flagChild,
-    @Deprecated("Use flagChild instead.") Widget? child,
     String? semanticLabel,
     Key? key,
   }) {
@@ -62,7 +61,7 @@ extension CountryFlagExtension on CountryFlag {
       decorationPosition: decorationPosition,
       padding: padding,
       shader: shader,
-      flagChild: flagChild ?? child,
+      flagChild: flagChild,
       semanticLabel: semanticLabel,
       key: key,
     );

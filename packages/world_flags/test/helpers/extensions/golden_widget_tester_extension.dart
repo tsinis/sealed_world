@@ -1,10 +1,10 @@
 import "package:flutter/widgets.dart";
 import "package:gleon/gleon.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp, ThemeData;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/constants/flag_constants.dart";
 import "package:world_flags/src/helpers/extensions/flag_extension.dart";
-import "package:world_flags/src/theme/flag_theme_data.dart";
+import "package:world_flags/src/theme/decorated_flag_data.dart";
+import "package:world_flags/src/theme/flag_theme.dart";
 import "package:world_flags/src/ui/effects/flag_shader_surface.dart";
 import "package:world_flags/src/ui/flags/basic_flag.dart";
 import "package:world_flags/src/ui/flags/iso/iso_flag.dart";
@@ -15,6 +15,7 @@ import "package:world_flags/world_flags.dart"
         smallSimplifiedLanguageFlagsMap;
 
 import "../flag_type.dart";
+import "../test_app.dart";
 
 // ignore: avoid-top-level-members-in-tests, it's not a test, but extension.
 extension GoldenWidgetTesterExtension on WidgetTester {
@@ -47,12 +48,9 @@ extension GoldenWidgetTesterExtension on WidgetTester {
             : IsoFlag(iso, _items));
 
     await pumpWidget(
-      MaterialApp(
-        home: flagWidget,
-        theme: ThemeData(
-          // ignore: deprecated_member_use_from_same_package, stage 1 deprecate.
-          extensions: [FlagThemeData(decoration: type.decoration)],
-        ),
+      FlagTheme(
+        data: DecoratedFlagData(decoration: type.decoration),
+        child: TestApp(home: flagWidget),
       ),
     );
     if (isWaved) await pump(const Duration(milliseconds: 100));

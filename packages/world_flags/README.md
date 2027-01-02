@@ -35,11 +35,10 @@ Each flag is a vector-based `CustomPainter`, ensuring precise, scalable, and stu
 
 ## Getting Started
 
-To use this package, you will need a stable Flutter (3.50 or newer). Add `world_flags` as a dependency in your `pubspec.yaml` file. The example below also uses [material_ui](https://pub.dev/packages/material_ui), as Material is no longer a part of Flutter SDK.
+To use this package, you will need a stable Flutter (3.50 or newer). Add `world_flags` as a dependency in your `pubspec.yaml` file. It works with any design library (or without one), since it only needs the widgets layer of Flutter.
 
 ```yaml
 dependencies:
-  material_ui: any
   world_flags: any
 ```
 
@@ -48,95 +47,56 @@ dependencies:
 All you need is a compile-time [WorldCountry](https://github.com/tsinis/sealed_world/tree/main/packages/sealed_countries#usage) instance (either create with factories of that class or just pick some specific one, i.e. `const CountryDeu()`). Use it in the `CountryFlag` widget. For example:
 
 ```dart
-import "package:material_ui/material_ui.dart";
+import "package:flutter/widgets.dart";
 import "package:world_flags/world_flags.dart";
-import "cupertino_emoji_shader_delegate.dart";
 
-const isComplexExample = bool.fromEnvironment("isComplex");
-void main() async {
-  if (isComplexExample) {
-    WidgetsFlutterBinding.ensureInitialized();
-    await CupertinoEmojiShaderDelegate.warmUp();
-    await WavedFlagShaderDelegate.warmUp();
-  }
-  const extensions = [ // Custom flag theming.
-    FlagThemeData(decoration: BoxDecoration(borderRadius: .all(.circular(4)))),
-  ];
-
-  runApp(
-    MaterialApp(
-      home: const Main(isSimpleExample: !isComplexExample),
-      theme: ThemeData(extensions: extensions, brightness: Brightness.light),
-      darkTheme: ThemeData(extensions: extensions, brightness: Brightness.dark),
+void main() => runApp(
+  FlagTheme( // Custom flag theming, place it above your app.
+    data: const DecoratedFlagData(
+      decoration: BoxDecoration(borderRadius: .all(.circular(4))),
     ),
-  );
-}
+    child: WidgetsApp( // Or MaterialApp, CupertinoApp, etc.
+      color: const Color(0xFFFFFFFF),
+      builder: (_, _) => const ColoredBox(
+        color: Color(0xFFFFFFFF),
+        child: SafeArea(child: FlagsList()),
+      ),
+    ),
+  ),
+);
 
-class Main extends StatefulWidget {
-  const Main({required this.isSimpleExample, super.key});
+class FlagsList extends StatelessWidget {
+  const FlagsList({super.key});
 
-  final bool isSimpleExample;
-
-  @override
-  State<Main> createState() => _MainState();
-}
-
-class _MainState extends State<Main> {
-  static const _size = kMinInteractiveDimension / 2.0;
   static const _items = <IsoTranslated, BasicFlag>{
     ...smallSimplifiedFlagsMap,
     ...smallSimplifiedCurrencyFlagsMap,
     ...smallSimplifiedLanguageFlagsMap,
   };
 
-  final _shaderDelegate = CupertinoEmojiShaderDelegate(); // Custom shader flag.
-  late final _aspectRatio = ValueNotifier<double?>(
-    widget.isSimpleExample ? null : 7 / 5,
-  );
-
   @override
-  void dispose() {
-    _shaderDelegate.dispose();
-    _aspectRatio.dispose();
-    super.dispose();
-  }
+  Widget build(BuildContext context) => ListView.builder(
+    itemBuilder: (_, index) {
+      final item = _items.keys.elementAt(index);
 
-  @override
-  Widget build(BuildContext context) => Material(
-    color: Theme.of(context).scaffoldBackgroundColor,
-    child: ListView.separated(
-      itemBuilder: (bc, index) {
-        final item = _items.keys.elementAt(index);
-        final isSimplified = _items[item]?.properties.isSimplified ?? true;
-
-        return ListTile(
-          enabled: !isSimplified,
-          title: Text(item.internationalName),
-          subtitle: Text("${item.namesNative?.first}"),
-          onTap: () => FlagSettingsPage.show(_aspectRatio, bc, item),
-          trailing: ValueListenableBuilder(
-            valueListenable: _aspectRatio,
-            builder: (_, aspectRatio, flag) =>
-                widget.isSimpleExample && flag is IsoFlag
-                ? flag.copyWith(aspectRatio: aspectRatio)
-                : FlagShaderSurface( // Supported on every platform.
-                    item,
-                    height: _size,
-                    aspectRatio: aspectRatio,
-                    shader: _shaderDelegate,
-                  ),
+      return Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          spacing: 12,
+          children: [
             // You can also use [CountryFlag], [CurrencyFlag] or [LanguageFlag].
-            child: IsoFlag(item, _items, height: _size),
-          ),
-        );
-      },
-      separatorBuilder: (bc, _) => Divider(
-        color: Theme.of(bc).disabledColor.withValues(alpha: 0.1),
-        height: 1,
-      ),
-      itemCount: _items.length,
-      clipBehavior: Clip.none,
-    ),
+            IsoFlag(item, _items, height: 24),
+            Expanded(
+              child: Text(
+                item.internationalName,
+                style: const TextStyle(color: Color(0xFF000000)),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+    itemCount: _items.length,
   );
 }
 ```

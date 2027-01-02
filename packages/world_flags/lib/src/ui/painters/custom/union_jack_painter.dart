@@ -23,18 +23,6 @@ final class UnionJackPainter extends SimpleShieldPainter {
     : _isFull = false,
       super.withoutDividers();
 
-  /// Creates a [UnionJackPainter] with a half Union Jack with dividers.
-  ///
-  /// The [properties] parameter specifies the properties of the shield. The
-  /// [aspectRatio] parameter specifies the aspect ratio of the shield.
-  @Deprecated(
-    "Use UnionJackPainter.halfWithoutOutline instead. No flag in the package "
-    "draws the dividers and they will be removed in the next major version.",
-  )
-  const new halfWithDividers(super._properties, super.aspectRatio)
-    : _isFull = false,
-      super.withDividers();
-
   /// Creates a [UnionJackPainter] with a full Union Jack without dividers.
   ///
   /// The full Union Jack is the whole flag, so it's painted with its official

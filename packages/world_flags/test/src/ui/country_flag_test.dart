@@ -1,10 +1,11 @@
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:material_ui/material_ui.dart" show MaterialApp;
 import "package:sealed_countries/sealed_countries.dart";
 import "package:world_flags/src/helpers/extensions/basic_flag_extension_copy_with.dart";
 import "package:world_flags/src/ui/country_flag.dart";
+
+import "../../helpers/test_app.dart";
 
 void main() => group("$CountryFlag", () {
   const value = CountryDeu();
@@ -74,31 +75,27 @@ void main() => group("$CountryFlag", () {
     expect(builder.properties.any((prop) => prop.name == "padding"), isTrue);
   });
 
-  test("child getter returns flagChild", () {
-    // ignore: deprecated_member_use_from_same_package, testing deprecated getter.
-    expect(flag.child, isNull);
+  test("flagChild is null unless provided", () {
+    expect(flag.flagChild, isNull);
     const withChild = CountryFlag.simplified(value, flagChild: FlutterLogo());
-    // ignore: deprecated_member_use_from_same_package, testing deprecated getter.
-    expect(withChild.child, isA<FlutterLogo>());
+    expect(withChild.flagChild, isA<FlutterLogo>());
   });
 
   testWidgets("custom constructor", (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: flag));
+    await tester.pumpWidget(const TestApp(home: flag));
 
     expect(find.byType(FlutterLogo), findsOneWidget);
   });
 
   testWidgets("simplified constructor", (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: CountryFlag.simplified(value)),
-    );
+    await tester.pumpWidget(const TestApp(home: CountryFlag.simplified(value)));
 
     expect(find.byType(FlutterLogo), findsNothing);
   });
 
   testWidgets("circle flag decoration", (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      TestApp(
         home: const CountryFlag.simplified(value).basicFlag
             ?.copyWith(decoration: const BoxDecoration(shape: BoxShape.circle)),
       ),

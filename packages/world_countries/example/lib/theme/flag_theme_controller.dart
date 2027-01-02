@@ -1,20 +1,18 @@
-// Example app manages the deprecated FlagThemeData bridge during Stage 1.
 // ignore_for_file: prefer-class-destructuring
 
 import "package:flutter/widgets.dart";
 import "package:world_countries/world_countries.dart";
 
-/// Controller that holds a mutable [FlagThemeData] as [ChangeNotifier].
-class FlagThemeController extends ChangeNotifier {
-  new([this._theme = _defaultTheme]);
-
+/// Controller that holds a mutable [DecoratedFlagData] as [ChangeNotifier].
+class FlagThemeController([var DecoratedFlagData _theme = _defaultTheme])
+    extends ChangeNotifier {
   static const defaultBorder = BorderSide(
     strokeAlign: BorderSide.strokeAlignOutside,
   );
 
   // ignore: avoid-explicit-type-declaration, vs specify_nonobvious_property_types.
   static const BorderRadius defaultBorderRadius = BorderRadius.zero;
-  static const _defaultTheme = FlagThemeData(
+  static const _defaultTheme = DecoratedFlagData(
     decorationPosition: DecorationPosition.background,
     aspectRatio: FlagConstants.defaultAspectRatio,
     height: 18,
@@ -24,11 +22,9 @@ class FlagThemeController extends ChangeNotifier {
     ),
   );
 
-  FlagThemeData _theme;
-
   double get aspectRatio =>
-      _theme.specifiedAspectRatio ?? FlagConstants.defaultAspectRatio;
-  FlagThemeData get theme => _theme;
+      _theme.aspectRatio ?? FlagConstants.defaultAspectRatio;
+  DecoratedFlagData get theme => _theme;
 
   void reset() => _setTheme();
 
@@ -39,7 +35,7 @@ class FlagThemeController extends ChangeNotifier {
   void setDecoration(BoxDecoration? decoration) =>
       _setTheme(_theme.copyWith(decoration: decoration));
 
-  void _setTheme([FlagThemeData newTheme = _defaultTheme]) {
+  void _setTheme([DecoratedFlagData newTheme = _defaultTheme]) {
     if (newTheme == _theme) return;
     _theme = newTheme;
     notifyListeners();
